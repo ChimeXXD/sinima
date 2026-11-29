@@ -327,6 +327,22 @@
       ],
       "checkedAt": "2026-11-28T05:33:51Z"
     },
+    "verity": {
+      "tmdbId": 1283515,
+      "tmdbTitle": "Verity",
+      "runtimeMin": 117,
+      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
+      "trailerKey": "xdPMKhjMSFs",
+      "keywordIds": [
+        818,
+        12565,
+        155251,
+        180724,
+        207767,
+        210726
+      ],
+      "checkedAt": "2026-11-24T05:30:03Z"
+    },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
       "tmdbTitle": "Alahun: The Weaver",
@@ -448,22 +464,6 @@
         283085,
         360949,
         388461
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "verity": {
-      "tmdbId": 1283515,
-      "tmdbTitle": "Verity",
-      "runtimeMin": 117,
-      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
-      "trailerKey": "xdPMKhjMSFs",
-      "keywordIds": [
-        818,
-        12565,
-        155251,
-        180724,
-        207767,
-        210726
       ],
       "checkedAt": "2026-11-24T05:30:03Z"
     },
