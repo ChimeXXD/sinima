@@ -102,21 +102,6 @@
       "keywordIds": [],
       "checkedAt": "2026-11-24T05:30:03Z"
     },
-    "focker-in-law": {
-      "tmdbId": 1400336,
-      "tmdbTitle": "Focker In-Law",
-      "runtimeMin": 105,
-      "posterPath": "/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-      "trailerKey": "9CKu3WoMYCg",
-      "keywordIds": [
-        9799,
-        10235,
-        9663,
-        154796,
-        252875
-      ],
-      "checkedAt": "2026-11-23T05:29:05Z"
-    },
     "ghost-soldier": {
       "tmdbId": 1562642,
       "tmdbTitle": "Ghost Soldier",
@@ -136,21 +121,6 @@
         361421
       ],
       "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "hershey": {
-      "tmdbId": 1461490,
-      "tmdbTitle": "Hershey",
-      "runtimeMin": 110,
-      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-      "trailerKey": "NsHJw58wWRg",
-      "keywordIds": [
-        715,
-        5683,
-        9672,
-        340972,
-        343974
-      ],
-      "checkedAt": "2026-11-23T05:29:05Z"
     },
     "how-to-rob-a-bank": {
       "tmdbId": 1437511,
@@ -184,15 +154,6 @@
         33721
       ],
       "checkedAt": "2026-11-26T05:31:49Z"
-    },
-    "phoenix-fury": {
-      "tmdbId": 1532702,
-      "tmdbTitle": "Phoenix Fury",
-      "runtimeMin": 131,
-      "posterPath": "/g6orCbnrC5xcuLIqiKhHHVhlxnq.jpg",
-      "trailerKey": "n1H5zThWiyQ",
-      "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
     },
     "ramayana": {
       "tmdbId": 656908,
@@ -327,6 +288,22 @@
       ],
       "checkedAt": "2026-11-28T05:33:51Z"
     },
+    "verity": {
+      "tmdbId": 1283515,
+      "tmdbTitle": "Verity",
+      "runtimeMin": 117,
+      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
+      "trailerKey": "xdPMKhjMSFs",
+      "keywordIds": [
+        818,
+        12565,
+        155251,
+        180724,
+        207767,
+        210726
+      ],
+      "checkedAt": "2026-11-24T05:30:03Z"
+    },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
       "tmdbTitle": "Alahun: The Weaver",
@@ -416,6 +393,15 @@
       ],
       "checkedAt": "2026-11-24T05:30:03Z"
     },
+    "phoenix-fury": {
+      "tmdbId": 1532702,
+      "tmdbTitle": "Phoenix Fury",
+      "runtimeMin": 131,
+      "posterPath": "/g6orCbnrC5xcuLIqiKhHHVhlxnq.jpg",
+      "trailerKey": "n1H5zThWiyQ",
+      "keywordIds": [],
+      "checkedAt": "2026-11-24T05:30:03Z"
+    },
     "resident-evil": {
       "tmdbId": 1423191,
       "tmdbTitle": "Resident Evil",
@@ -442,22 +428,6 @@
       ],
       "checkedAt": "2026-11-24T05:30:03Z"
     },
-    "verity": {
-      "tmdbId": 1283515,
-      "tmdbTitle": "Verity",
-      "runtimeMin": 117,
-      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
-      "trailerKey": "xdPMKhjMSFs",
-      "keywordIds": [
-        818,
-        12565,
-        155251,
-        180724,
-        207767,
-        210726
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
     "whalefall": {
       "tmdbId": 1255833,
       "tmdbTitle": "Whalefall",
@@ -477,6 +447,56 @@
         336497
       ],
       "checkedAt": "2026-11-24T05:30:03Z"
+    },
+    "focker-in-law": {
+      "tmdbId": 1400336,
+      "tmdbTitle": "Focker In-Law",
+      "runtimeMin": 105,
+      "posterPath": "/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+      "trailerKey": "9CKu3WoMYCg",
+      "keywordIds": [
+        6038,
+        9799,
+        10235,
+        9663,
+        154796,
+        252875,
+        319397,
+        325814
+      ],
+      "checkedAt": "2026-11-30T05:33:34Z"
+    },
+    "hershey": {
+      "tmdbId": 1461490,
+      "tmdbTitle": "Hershey",
+      "runtimeMin": 110,
+      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
+      "trailerKey": "NsHJw58wWRg",
+      "keywordIds": [
+        715,
+        5683,
+        9672,
+        340972,
+        343974
+      ],
+      "checkedAt": "2026-11-30T05:33:34Z"
+    },
+    "violent-night-2": {
+      "tmdbId": 1078446,
+      "tmdbTitle": "Violent Night 2",
+      "runtimeMin": 110,
+      "posterPath": "/7HPvgItDw9NgW3iy4tFRRuGNbuN.jpg",
+      "trailerKey": "FmM2giDwLAE",
+      "keywordIds": [
+        65,
+        1991,
+        10123,
+        2035,
+        9663,
+        207317,
+        322496
+      ],
+      "checkedAt": "2026-11-30T05:33:34Z"
     }
   }
 }
