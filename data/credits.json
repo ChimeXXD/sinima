@@ -2,27 +2,6 @@
   "schemaVersion": 1,
   "about": "Written by scripts/tmdb.ts. TMDB ids, runtimes and keyword ids for the films showing, keyed by film id. Kept at most 6 months (D-31). This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "tmdb": {
-    "agbara-nla-the-return": {
-      "tmdbId": 1792115,
-      "tmdbTitle": "Agbara Nla: The Return",
-      "runtimeMin": 155,
-      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
-      "trailerKey": "sTJ3ZKxIePQ",
-      "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "arnie-and-barney": {
-      "tmdbId": 1365598,
-      "tmdbTitle": "Arnie & Barney",
-      "runtimeMin": 77,
-      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
-      "trailerKey": "vbhTyM5E9QE",
-      "keywordIds": [
-        3126,
-        15285
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
     "avengers-doomsday": {
       "tmdbId": 1003596,
       "tmdbTitle": "Avengers: Doomsday",
@@ -39,39 +18,6 @@
         336874
       ],
       "checkedAt": "2026-11-26T05:31:49Z"
-    },
-    "clayface": {
-      "tmdbId": 1400940,
-      "tmdbTitle": "Clayface",
-      "runtimeMin": 109,
-      "posterPath": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
-      "trailerKey": "f7jlCqdtwdM",
-      "keywordIds": [
-        1299,
-        1370,
-        9717,
-        9748,
-        10614,
-        11578,
-        10048,
-        157676,
-        183133,
-        228384,
-        240435,
-        283085,
-        312528,
-        367031
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "dear-ajayi": {
-      "tmdbId": 1709982,
-      "tmdbTitle": "Dear Ajayi",
-      "runtimeMin": 116,
-      "posterPath": "/alRqFPXa5G9FHBvA9DWf5HYtCVS.jpg",
-      "trailerKey": "AZGMQnJEyFM",
-      "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
     },
     "dune-part-three": {
       "tmdbId": 1170608,
@@ -93,15 +39,6 @@
       ],
       "checkedAt": "2026-11-26T05:31:49Z"
     },
-    "five-figurines": {
-      "tmdbId": 1755500,
-      "tmdbTitle": "Five Figurines",
-      "runtimeMin": 120,
-      "posterPath": "/kbCVv6IoxSEK6857ZS1lIkMbBtc.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
     "focker-in-law": {
       "tmdbId": 1400336,
       "tmdbTitle": "Focker In-Law",
@@ -120,26 +57,6 @@
       ],
       "checkedAt": "2026-11-30T05:33:34Z"
     },
-    "ghost-soldier": {
-      "tmdbId": 1562642,
-      "tmdbTitle": "Ghost Soldier",
-      "runtimeMin": 90,
-      "posterPath": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
-      "trailerKey": "UKaWzMf9Ybc",
-      "keywordIds": [
-        11259,
-        13116,
-        179867,
-        181112,
-        185994,
-        214910,
-        223539,
-        297751,
-        337188,
-        361421
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
     "hershey": {
       "tmdbId": 1461490,
       "tmdbTitle": "Hershey",
@@ -154,23 +71,6 @@
         343974
       ],
       "checkedAt": "2026-11-30T05:33:34Z"
-    },
-    "how-to-rob-a-bank": {
-      "tmdbId": 1437511,
-      "tmdbTitle": "How to Rob a Bank",
-      "runtimeMin": 122,
-      "posterPath": "/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
-      "trailerKey": "MVvWKh336m4",
-      "keywordIds": [
-        10051,
-        15363,
-        196917,
-        230061,
-        247799,
-        309270,
-        370881
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
     },
     "jumanji-open-world": {
       "tmdbId": 1260649,
@@ -187,82 +87,6 @@
         33721
       ],
       "checkedAt": "2026-11-26T05:31:49Z"
-    },
-    "spider-man-brand-new-day": {
-      "tmdbId": 969681,
-      "tmdbTitle": "Spider-Man: Brand New Day",
-      "runtimeMin": 145,
-      "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-      "trailerKey": "P3uI5sLosKU",
-      "keywordIds": [
-        9678,
-        242,
-        1701,
-        2766,
-        1308,
-        9715,
-        3986,
-        3289,
-        9717,
-        9663,
-        12375,
-        33637,
-        158456,
-        169909,
-        179430,
-        180547,
-        180734,
-        193946,
-        233300
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "street-fighter": {
-      "tmdbId": 1153576,
-      "tmdbTitle": "Street Fighter",
-      "runtimeMin": 120,
-      "posterPath": "/ccxdepKqORLwccbzvO4eAGkN0IC.jpg",
-      "trailerKey": "U6sbm1OaJb8",
-      "keywordIds": [
-        779,
-        41645,
-        156159,
-        179431,
-        184656,
-        188955,
-        200234,
-        210608,
-        285633,
-        288793,
-        295504,
-        325765
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "the-cat-in-the-hat": {
-      "tmdbId": 1117898,
-      "tmdbTitle": "The Cat in the Hat",
-      "runtimeMin": 108,
-      "posterPath": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
-      "trailerKey": "tkZpcypT8Z4",
-      "keywordIds": [
-        380,
-        818,
-        2656,
-        977,
-        15101,
-        40846,
-        188745,
-        188748,
-        204905,
-        288816,
-        309974,
-        317964,
-        320420,
-        324713,
-        325844
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
     },
     "the-hunger-games-sunrise-on-the-reaping": {
       "tmdbId": 1300968,
@@ -321,6 +145,218 @@
       ],
       "checkedAt": "2026-11-30T05:33:34Z"
     },
+    "agbara-nla-the-return": {
+      "tmdbId": 1792115,
+      "tmdbTitle": "Agbara Nla: The Return",
+      "runtimeMin": 155,
+      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
+      "trailerKey": "sTJ3ZKxIePQ",
+      "keywordIds": [],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "arnie-and-barney": {
+      "tmdbId": 1365598,
+      "tmdbTitle": "Arnie & Barney",
+      "runtimeMin": 77,
+      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
+      "trailerKey": "vbhTyM5E9QE",
+      "keywordIds": [
+        3126,
+        15285
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "clayface": {
+      "tmdbId": 1400940,
+      "tmdbTitle": "Clayface",
+      "runtimeMin": 109,
+      "posterPath": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+      "trailerKey": "f7jlCqdtwdM",
+      "keywordIds": [
+        1299,
+        1370,
+        9717,
+        9748,
+        10614,
+        11578,
+        10048,
+        12396,
+        156801,
+        157676,
+        183133,
+        228384,
+        240435,
+        283085,
+        367031,
+        389647
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "dear-ajayi": {
+      "tmdbId": 1709982,
+      "tmdbTitle": "Dear Ajayi",
+      "runtimeMin": 116,
+      "posterPath": "/alRqFPXa5G9FHBvA9DWf5HYtCVS.jpg",
+      "trailerKey": "AZGMQnJEyFM",
+      "keywordIds": [],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "five-figurines": {
+      "tmdbId": 1755500,
+      "tmdbTitle": "Five Figurines",
+      "runtimeMin": 120,
+      "posterPath": "/kbCVv6IoxSEK6857ZS1lIkMbBtc.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "ghost-soldier": {
+      "tmdbId": 1562642,
+      "tmdbTitle": "Ghost Soldier",
+      "runtimeMin": 90,
+      "posterPath": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "trailerKey": "UKaWzMf9Ybc",
+      "keywordIds": [
+        11259,
+        13116,
+        179867,
+        181112,
+        185994,
+        214910,
+        223539,
+        297751,
+        337188,
+        361421
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "how-to-rob-a-bank": {
+      "tmdbId": 1437511,
+      "tmdbTitle": "How to Rob a Bank",
+      "runtimeMin": 122,
+      "posterPath": "/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+      "trailerKey": "MVvWKh336m4",
+      "keywordIds": [
+        10051,
+        15363,
+        196917,
+        230061,
+        247799,
+        309270,
+        370881
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "ramayana": {
+      "tmdbId": 656908,
+      "tmdbTitle": "Ramayana: Rise of a Legend",
+      "runtimeMin": 193,
+      "posterPath": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "trailerKey": "AYkPRN874m8",
+      "keywordIds": [
+        185316,
+        185343,
+        192159,
+        211227,
+        330168,
+        375250,
+        377433
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "spider-man-brand-new-day": {
+      "tmdbId": 969681,
+      "tmdbTitle": "Spider-Man: Brand New Day",
+      "runtimeMin": 145,
+      "posterPath": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+      "trailerKey": "P3uI5sLosKU",
+      "keywordIds": [
+        9678,
+        242,
+        1701,
+        2766,
+        1308,
+        9715,
+        3986,
+        3289,
+        9717,
+        9663,
+        12375,
+        33637,
+        158456,
+        169909,
+        179430,
+        180547,
+        180734,
+        193946,
+        233300
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "street-fighter": {
+      "tmdbId": 1153576,
+      "tmdbTitle": "Street Fighter",
+      "runtimeMin": 120,
+      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "trailerKey": "U6sbm1OaJb8",
+      "keywordIds": [
+        779,
+        1721,
+        14643,
+        41645,
+        156159,
+        179431,
+        184656,
+        188955,
+        210608,
+        285633
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "the-cat-in-the-hat": {
+      "tmdbId": 1117898,
+      "tmdbTitle": "The Cat in the Hat",
+      "runtimeMin": 108,
+      "posterPath": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+      "trailerKey": "tkZpcypT8Z4",
+      "keywordIds": [
+        380,
+        818,
+        2656,
+        977,
+        15101,
+        40846,
+        188745,
+        188748,
+        204905,
+        286995,
+        288816,
+        309974,
+        317964,
+        320420,
+        324713,
+        325809,
+        325844,
+        386609
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "verity": {
+      "tmdbId": 1283515,
+      "tmdbTitle": "Verity",
+      "runtimeMin": 117,
+      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
+      "trailerKey": "xdPMKhjMSFs",
+      "keywordIds": [
+        818,
+        12565,
+        155251,
+        180724,
+        207767,
+        210726
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
       "tmdbTitle": "Alahun: The Weaver",
@@ -328,7 +364,7 @@
       "posterPath": "/8R361wK5IXN4pYws7PQTposlJgF.jpg",
       "trailerKey": "dnicUk2Ym7k",
       "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "forgotten-island": {
       "tmdbId": 1465063,
@@ -364,7 +400,7 @@
         381928,
         381930
       ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "heart-of-the-beast": {
       "tmdbId": 1263337,
@@ -380,12 +416,10 @@
         190899,
         239821,
         249530,
-        291153,
-        325765,
         336497,
         372834
       ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "other-mommy": {
       "tmdbId": 1400837,
@@ -406,9 +440,10 @@
         240303,
         240315,
         256183,
-        272553
+        272553,
+        295907
       ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "phoenix-fury": {
       "tmdbId": 1532702,
@@ -417,29 +452,12 @@
       "posterPath": "/g6orCbnrC5xcuLIqiKhHHVhlxnq.jpg",
       "trailerKey": "n1H5zThWiyQ",
       "keywordIds": [],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "ramayana": {
-      "tmdbId": 656908,
-      "tmdbTitle": "Ramayana: Rise of a Legend",
-      "runtimeMin": 195,
-      "posterPath": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
-      "trailerKey": "AYkPRN874m8",
-      "keywordIds": [
-        185316,
-        185343,
-        192159,
-        211227,
-        330168,
-        375250,
-        377433
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "resident-evil": {
       "tmdbId": 1423191,
       "tmdbTitle": "Resident Evil",
-      "runtimeMin": 94,
+      "runtimeMin": 95,
       "posterPath": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
       "trailerKey": "mNd1gb19A-c",
       "keywordIds": [
@@ -457,46 +475,39 @@
         188839,
         188957,
         283085,
+        290395,
         360949,
         388461
       ],
-      "checkedAt": "2026-11-24T05:30:03Z"
-    },
-    "verity": {
-      "tmdbId": 1283515,
-      "tmdbTitle": "Verity",
-      "runtimeMin": 117,
-      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
-      "trailerKey": "xdPMKhjMSFs",
-      "keywordIds": [
-        818,
-        12565,
-        155251,
-        180724,
-        207767,
-        210726
-      ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     },
     "whalefall": {
       "tmdbId": 1255833,
       "tmdbTitle": "Whalefall",
       "runtimeMin": 106,
       "posterPath": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
-      "trailerKey": "Dw-5ZGapGTQ",
+      "trailerKey": "1dyCLoB0-nA",
       "keywordIds": [
         4776,
+        387,
         818,
+        10685,
+        270,
+        4676,
         560,
+        11112,
         10201,
         10349,
+        13073,
+        188952,
+        209135,
         226153,
         325780,
         325805,
         326009,
         336497
       ],
-      "checkedAt": "2026-11-24T05:30:03Z"
+      "checkedAt": "2026-12-01T05:33:54Z"
     }
   }
 }
