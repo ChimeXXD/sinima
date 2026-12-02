@@ -213,6 +213,23 @@
       ],
       "checkedAt": "2026-12-01T11:32:55Z"
     },
+    "ramayana": {
+      "tmdbId": 656908,
+      "tmdbTitle": "Ramayana: Rise of a Legend",
+      "runtimeMin": 193,
+      "posterPath": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "trailerKey": "AYkPRN874m8",
+      "keywordIds": [
+        185316,
+        185343,
+        192159,
+        211227,
+        330168,
+        375250,
+        377433
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
     "spider-man-brand-new-day": {
       "tmdbId": 969681,
       "tmdbTitle": "Spider-Man: Brand New Day",
@@ -330,6 +347,22 @@
       ],
       "checkedAt": "2026-11-28T05:33:51Z"
     },
+    "verity": {
+      "tmdbId": 1283515,
+      "tmdbTitle": "Verity",
+      "runtimeMin": 117,
+      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
+      "trailerKey": "xdPMKhjMSFs",
+      "keywordIds": [
+        818,
+        12565,
+        155251,
+        180724,
+        207767,
+        210726
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
     "violent-night-2": {
       "tmdbId": 1078446,
       "tmdbTitle": "Violent Night 2",
@@ -444,23 +477,6 @@
       "keywordIds": [],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
-    "ramayana": {
-      "tmdbId": 656908,
-      "tmdbTitle": "Ramayana: Rise of a Legend",
-      "runtimeMin": 193,
-      "posterPath": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
-      "trailerKey": "AYkPRN874m8",
-      "keywordIds": [
-        185316,
-        185343,
-        192159,
-        211227,
-        330168,
-        375250,
-        377433
-      ],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
     "resident-evil": {
       "tmdbId": 1423191,
       "tmdbTitle": "Resident Evil",
@@ -485,22 +501,6 @@
         290395,
         360949,
         388461
-      ],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
-    "verity": {
-      "tmdbId": 1283515,
-      "tmdbTitle": "Verity",
-      "runtimeMin": 117,
-      "posterPath": "/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
-      "trailerKey": "xdPMKhjMSFs",
-      "keywordIds": [
-        818,
-        12565,
-        155251,
-        180724,
-        207767,
-        210726
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
@@ -531,6 +531,15 @@
         336497
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "eetha": {
+      "tmdbId": 1489396,
+      "tmdbTitle": "Eetha",
+      "runtimeMin": 150,
+      "posterPath": "/fWyiD2s9bxwbpEv18FRDNNwStp4.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-02T05:34:24Z"
     }
   }
 }
