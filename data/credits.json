@@ -216,6 +216,26 @@
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
+    "street-fighter": {
+      "tmdbId": 1153576,
+      "tmdbTitle": "Street Fighter",
+      "runtimeMin": 120,
+      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "trailerKey": "U6sbm1OaJb8",
+      "keywordIds": [
+        779,
+        1721,
+        14643,
+        41645,
+        156159,
+        179431,
+        184656,
+        188955,
+        210608,
+        285633
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
     "the-cat-in-the-hat": {
       "tmdbId": 1117898,
       "tmdbTitle": "The Cat in the Hat",
@@ -481,26 +501,6 @@
         290395,
         360949,
         388461
-      ],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
-    "street-fighter": {
-      "tmdbId": 1153576,
-      "tmdbTitle": "Street Fighter",
-      "runtimeMin": 120,
-      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
-      "trailerKey": "U6sbm1OaJb8",
-      "keywordIds": [
-        779,
-        1721,
-        14643,
-        41645,
-        156159,
-        179431,
-        184656,
-        188955,
-        210608,
-        285633
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
