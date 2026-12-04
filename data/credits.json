@@ -40,15 +40,6 @@
       ],
       "checkedAt": "2026-12-03T05:34:31Z"
     },
-    "dear-ajayi": {
-      "tmdbId": 1709982,
-      "tmdbTitle": "Dear Ajayi",
-      "runtimeMin": 116,
-      "posterPath": "/alRqFPXa5G9FHBvA9DWf5HYtCVS.jpg",
-      "trailerKey": "AZGMQnJEyFM",
-      "keywordIds": [],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
     "dune-part-three": {
       "tmdbId": 1170608,
       "tmdbTitle": "Dune: Part Three",
@@ -225,26 +216,6 @@
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
-    "street-fighter": {
-      "tmdbId": 1153576,
-      "tmdbTitle": "Street Fighter",
-      "runtimeMin": 120,
-      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
-      "trailerKey": "U6sbm1OaJb8",
-      "keywordIds": [
-        779,
-        1721,
-        14643,
-        41645,
-        156159,
-        179431,
-        184656,
-        188955,
-        210608,
-        285633
-      ],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
     "the-cat-in-the-hat": {
       "tmdbId": 1117898,
       "tmdbTitle": "The Cat in the Hat",
@@ -370,6 +341,15 @@
         367031,
         389647
       ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "dear-ajayi": {
+      "tmdbId": 1709982,
+      "tmdbTitle": "Dear Ajayi",
+      "runtimeMin": 116,
+      "posterPath": "/alRqFPXa5G9FHBvA9DWf5HYtCVS.jpg",
+      "trailerKey": "AZGMQnJEyFM",
+      "keywordIds": [],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
     "forgotten-island": {
@@ -501,6 +481,26 @@
         290395,
         360949,
         388461
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "street-fighter": {
+      "tmdbId": 1153576,
+      "tmdbTitle": "Street Fighter",
+      "runtimeMin": 120,
+      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "trailerKey": "U6sbm1OaJb8",
+      "keywordIds": [
+        779,
+        1721,
+        14643,
+        41645,
+        156159,
+        179431,
+        184656,
+        188955,
+        210608,
+        285633
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
