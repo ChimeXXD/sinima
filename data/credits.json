@@ -219,6 +219,26 @@
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
+    "street-fighter": {
+      "tmdbId": 1153576,
+      "tmdbTitle": "Street Fighter",
+      "runtimeMin": 120,
+      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "trailerKey": "U6sbm1OaJb8",
+      "keywordIds": [
+        779,
+        1721,
+        14643,
+        41645,
+        156159,
+        179431,
+        184656,
+        188955,
+        210608,
+        285633
+      ],
+      "checkedAt": "2026-12-01T05:33:54Z"
+    },
     "the-cat-in-the-hat": {
       "tmdbId": 1117898,
       "tmdbTitle": "The Cat in the Hat",
@@ -275,6 +295,24 @@
         372064
       ],
       "checkedAt": "2026-12-02T15:32:00Z"
+    },
+    "the-secret-lives-of-baba-segis-wives": {
+      "tmdbId": 1744003,
+      "tmdbTitle": "The Secret Lives of Baba Segi's Wives",
+      "runtimeMin": 119,
+      "posterPath": "/7qdPexxBHG8XWbyqGmYzxDIJqp8.jpg",
+      "trailerKey": "he-8lGWptak",
+      "keywordIds": [
+        818,
+        4677,
+        7587,
+        11829,
+        155794,
+        186849,
+        284361,
+        337236
+      ],
+      "checkedAt": "2026-12-05T05:34:47Z"
     },
     "violent-night-2": {
       "tmdbId": 1078446,
@@ -434,26 +472,6 @@
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
-    "street-fighter": {
-      "tmdbId": 1153576,
-      "tmdbTitle": "Street Fighter",
-      "runtimeMin": 120,
-      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
-      "trailerKey": "U6sbm1OaJb8",
-      "keywordIds": [
-        779,
-        1721,
-        14643,
-        41645,
-        156159,
-        179431,
-        184656,
-        188955,
-        210608,
-        285633
-      ],
-      "checkedAt": "2026-12-01T05:33:54Z"
-    },
     "verity": {
       "tmdbId": 1283515,
       "tmdbTitle": "Verity",
@@ -497,33 +515,6 @@
         336497
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
-    },
-    "rally-from-paris-to-the-pyramids": {
-      "tmdbId": 1016069,
-      "tmdbTitle": "Rally - From Paris to the Pyramids",
-      "runtimeMin": 82,
-      "posterPath": "/cTPoiZZq2z8IcgXPF8Ddcc6vSpE.jpg",
-      "trailerKey": "xgsSepiMhoY",
-      "keywordIds": [],
-      "checkedAt": "2026-12-05T05:34:47Z"
-    },
-    "the-secret-lives-of-baba-segis-wives": {
-      "tmdbId": 1744003,
-      "tmdbTitle": "The Secret Lives of Baba Segi's Wives",
-      "runtimeMin": 119,
-      "posterPath": "/7qdPexxBHG8XWbyqGmYzxDIJqp8.jpg",
-      "trailerKey": "he-8lGWptak",
-      "keywordIds": [
-        818,
-        4677,
-        7587,
-        11829,
-        155794,
-        186849,
-        284361,
-        337236
-      ],
-      "checkedAt": "2026-12-05T05:34:47Z"
     }
   }
 }
