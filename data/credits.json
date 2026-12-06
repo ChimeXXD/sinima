@@ -190,6 +190,15 @@
       ],
       "checkedAt": "2026-12-03T05:34:31Z"
     },
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": null,
+      "posterPath": null,
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-06T11:33:04Z"
+    },
     "spider-man-brand-new-day": {
       "tmdbId": 969681,
       "tmdbTitle": "Spider-Man: Brand New Day",
@@ -515,15 +524,6 @@
         336497
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
-    },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": null,
-      "posterPath": null,
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-06T11:33:04Z"
     }
   }
 }
