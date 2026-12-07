@@ -104,24 +104,6 @@
       "keywordIds": [],
       "checkedAt": "2026-12-01T05:33:54Z"
     },
-    "focker-in-law": {
-      "tmdbId": 1400336,
-      "tmdbTitle": "Focker In-Law",
-      "runtimeMin": 105,
-      "posterPath": "/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
-      "trailerKey": "9CKu3WoMYCg",
-      "keywordIds": [
-        6038,
-        9799,
-        10235,
-        9663,
-        154796,
-        252875,
-        319397,
-        325814
-      ],
-      "checkedAt": "2026-11-30T05:33:34Z"
-    },
     "ghost-soldier": {
       "tmdbId": 1562642,
       "tmdbTitle": "Ghost Soldier",
@@ -141,21 +123,6 @@
         361421
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
-    },
-    "hershey": {
-      "tmdbId": 1461490,
-      "tmdbTitle": "Hershey",
-      "runtimeMin": 110,
-      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-      "trailerKey": "NsHJw58wWRg",
-      "keywordIds": [
-        715,
-        5683,
-        9672,
-        340972,
-        343974
-      ],
-      "checkedAt": "2026-11-30T05:33:34Z"
     },
     "how-to-rob-a-bank": {
       "tmdbId": 1437511,
@@ -322,23 +289,6 @@
         337236
       ],
       "checkedAt": "2026-12-05T05:34:47Z"
-    },
-    "violent-night-2": {
-      "tmdbId": 1078446,
-      "tmdbTitle": "Violent Night 2",
-      "runtimeMin": 110,
-      "posterPath": "/7HPvgItDw9NgW3iy4tFRRuGNbuN.jpg",
-      "trailerKey": "FmM2giDwLAE",
-      "keywordIds": [
-        65,
-        1991,
-        10123,
-        2035,
-        9663,
-        207317,
-        322496
-      ],
-      "checkedAt": "2026-11-30T05:33:34Z"
     },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
@@ -524,6 +474,71 @@
         336497
       ],
       "checkedAt": "2026-12-01T05:33:54Z"
+    },
+    "focker-in-law": {
+      "tmdbId": 1400336,
+      "tmdbTitle": "Focker In-Law",
+      "runtimeMin": 105,
+      "posterPath": "/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+      "trailerKey": "9CKu3WoMYCg",
+      "keywordIds": [
+        6038,
+        9799,
+        10235,
+        9663,
+        154796,
+        252875,
+        319397,
+        325814
+      ],
+      "checkedAt": "2026-12-07T05:34:11Z"
+    },
+    "hershey": {
+      "tmdbId": 1461490,
+      "tmdbTitle": "Hershey",
+      "runtimeMin": 110,
+      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
+      "trailerKey": "NsHJw58wWRg",
+      "keywordIds": [
+        715,
+        5683,
+        9672,
+        340972,
+        343974
+      ],
+      "checkedAt": "2026-12-07T05:34:11Z"
+    },
+    "violent-night-2": {
+      "tmdbId": 1078446,
+      "tmdbTitle": "Violent Night 2",
+      "runtimeMin": 110,
+      "posterPath": "/7HPvgItDw9NgW3iy4tFRRuGNbuN.jpg",
+      "trailerKey": "FmM2giDwLAE",
+      "keywordIds": [
+        65,
+        1991,
+        10123,
+        2035,
+        9663,
+        207317,
+        322496
+      ],
+      "checkedAt": "2026-12-07T05:34:11Z"
+    },
+    "zero-a-d-the-birth-of-christ": {
+      "tmdbId": 1408207,
+      "tmdbTitle": "Zero A.D.: The Birth of Christ",
+      "runtimeMin": 115,
+      "posterPath": "/dUeEofJFpp04OjRr2hatZGCFrlR.jpg",
+      "trailerKey": "lRF1Etsd4wo",
+      "keywordIds": [
+        3574,
+        11001,
+        11222,
+        178611,
+        282071
+      ],
+      "checkedAt": "2026-12-07T05:34:11Z"
     }
   }
 }
