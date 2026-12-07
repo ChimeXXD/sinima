@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sinima.vercel.app">sinima.vercel.app</a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://sinima.com.ng">sinima.com.ng</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="docs/PRD.md">PRD</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="docs/SPEC.md">Spec</a>&nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="docs/DECISIONS.md">Decisions</a>
