@@ -231,26 +231,6 @@
       ],
       "checkedAt": "2026-12-08T05:34:08Z"
     },
-    "street-fighter": {
-      "tmdbId": 1153576,
-      "tmdbTitle": "Street Fighter",
-      "runtimeMin": 120,
-      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
-      "trailerKey": "U6sbm1OaJb8",
-      "keywordIds": [
-        779,
-        1721,
-        14643,
-        41645,
-        156159,
-        179431,
-        184656,
-        188955,
-        210608,
-        285633
-      ],
-      "checkedAt": "2026-12-08T05:34:08Z"
-    },
     "the-cat-in-the-hat": {
       "tmdbId": 1117898,
       "tmdbTitle": "The Cat in the Hat",
@@ -287,26 +267,6 @@
       "trailerKey": null,
       "keywordIds": [],
       "checkedAt": "2026-12-03T11:34:42Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-02T15:32:00Z"
     },
     "the-secret-lives-of-baba-segis-wives": {
       "tmdbId": 1744003,
@@ -485,6 +445,26 @@
       ],
       "checkedAt": "2026-12-08T05:34:08Z"
     },
+    "street-fighter": {
+      "tmdbId": 1153576,
+      "tmdbTitle": "Street Fighter",
+      "runtimeMin": 120,
+      "posterPath": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "trailerKey": "U6sbm1OaJb8",
+      "keywordIds": [
+        779,
+        1721,
+        14643,
+        41645,
+        156159,
+        179431,
+        184656,
+        188955,
+        210608,
+        285633
+      ],
+      "checkedAt": "2026-12-08T05:34:08Z"
+    },
     "verity": {
       "tmdbId": 1283515,
       "tmdbTitle": "Verity",
@@ -529,6 +509,29 @@
         336497
       ],
       "checkedAt": "2026-12-08T05:34:08Z"
+    },
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
+      "keywordIds": [
+        818,
+        4565,
+        4458,
+        3104,
+        9663,
+        9675,
+        246466,
+        286995,
+        293198,
+        315053,
+        325775,
+        325786,
+        372064
+      ],
+      "checkedAt": "2026-12-09T15:34:42Z"
     }
   }
 }
