@@ -268,6 +268,29 @@
       "keywordIds": [],
       "checkedAt": "2026-12-03T11:34:42Z"
     },
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
+      "keywordIds": [
+        818,
+        4565,
+        4458,
+        3104,
+        9663,
+        9675,
+        246466,
+        286995,
+        293198,
+        315053,
+        325775,
+        325786,
+        372064
+      ],
+      "checkedAt": "2026-12-09T15:34:42Z"
+    },
     "the-secret-lives-of-baba-segis-wives": {
       "tmdbId": 1744003,
       "tmdbTitle": "The Secret Lives of Baba Segi's Wives",
@@ -509,29 +532,6 @@
         336497
       ],
       "checkedAt": "2026-12-08T05:34:08Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        315053,
-        325775,
-        325786,
-        372064
-      ],
-      "checkedAt": "2026-12-09T15:34:42Z"
     }
   }
 }
