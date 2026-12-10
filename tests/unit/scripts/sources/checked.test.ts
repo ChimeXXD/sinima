@@ -78,7 +78,9 @@ describe("readChecked (D-200)", () => {
 
   it("the committed file reads cleanly", () => {
     const root = join(import.meta.dirname, "../../../..");
-    const page = parseChecked(JSON.parse(readFileSync(join(root, "data/filmhouse-checked.json"), "utf8")), "2026-11-25T12:30:00Z");
+    // Read an hour after its own check: the file is redone every day or two (D-200), so a fixed clock goes stale.
+    const file = JSON.parse(readFileSync(join(root, "data/filmhouse-checked.json"), "utf8")) as { checkedAt: string };
+    const page = parseChecked(file, new Date(Date.parse(file.checkedAt) + 3_600_000).toISOString().replace(/\.000Z$/, "Z"));
     expect(page.showings.length).toBeGreaterThan(0);
   });
 });
