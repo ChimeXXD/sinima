@@ -629,6 +629,37 @@
       "verify": "npx playwright test tests/e2e/presales.spec.ts",
       "passes": true,
       "evidence": "24 Nov 2026 (D-194): `npx playwright test tests/e2e/presales.spec.ts` 6 pass on the sample (red with the opening section or the seller switched off); unit tests for the read, the pipeline split, the link cut and the build data pass (1047 in all). Live: from the next refresh. 25 Nov 2026 (D-200): seven days on sale; Filmhouse's days and Closed marks from a hand check of its own site (data/filmhouse-checked.json); unit 1073 pass; dry run 363 hand-checked rows, 8 closed; Doomsday page seven tiles, no sideways scroll at 390/360 px."
+    },
+    {
+      "id": "D201-1",
+      "day": "after-day-7",
+      "priority": "must",
+      "title": "Every booking link lands on its showing, or on its cinema's day",
+      "criteria": [
+        "a Filmhouse link carries its cinema (?location=), also on rows kept from an older read",
+        "a Viva or Nova film-page link opens on the evening the showing is listed under",
+        "a Magnificent time links its own book.php?s=<sid> page",
+        "THC (counter sales only) says Tickets at the sinima, with no Book link"
+      ],
+      "verify": "npx vitest run tests/unit/scripts/sources/lagocine.test.ts tests/unit/scripts/sources/reach.test.ts tests/unit/scripts/sources/magnificent.test.ts tests/unit/scripts/presales.test.ts",
+      "passes": true,
+      "evidence": "10 Dec 2026 (D-201): the four test files pass (lagocine seen red without the fix); validator over the 05:17Z live file: 198 of 423 Filmhouse rows without a cinema, 0 after; live Doomsday page on sinima.com.ng after dcf09d6 (Vercel success): 0 Filmhouse links without ?location=; Lekki IMAX 18 Dec link opened in Chrome on the right cinema."
+    },
+    {
+      "id": "D204-1",
+      "day": "after-day-7",
+      "priority": "must",
+      "title": "A sold-out time wears a Sold out sticker; its sheet says so and still opens the cinema's page",
+      "criteria": [
+        "a showing marked closed shows a 'Sold out' sticker on its time chip, the time greyed, never the soonest",
+        "screen readers hear '<time>, sold out'",
+        "its sheet's first row says 'Sold out at <chain>' with when it was read, and links the cinema's page",
+        "on Starting soon its pill says 'Sold out' where Book goes",
+        "no sideways scroll at 390 and 360 px"
+      ],
+      "verify": "npx playwright test tests/e2e/sold-out.spec.ts",
+      "passes": true,
+      "evidence": "10 Dec 2026 (D-204): `npx playwright test tests/e2e/sold-out.spec.ts` 2 pass (sticker, label, sheet wording and link, no sideways scroll at 390 px, Starting soon pill); with tests/e2e/featured.spec.ts 6 pass. Unit 1083 pass (rows carry sold; soonest skips sold; sheet wording with and without a link). Built pages captured at 390x844 and 360x800, light and dark: sticker as mockup C, open and sold times level on a shared row, scrollWidth - innerWidth -12 / -9 px (no sideways scroll). proof:verifier PASS on all criteria."
     }
   ]
 }

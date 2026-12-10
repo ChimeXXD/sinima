@@ -88,4 +88,8 @@ describe("soonest", () => {
     expect(soonest(rows, NOW).size).toBe(0);
     expect(soonest([row(0, "2026-11-13T17:00:00Z")], null).size).toBe(0);
   });
+  it("skips a sold-out first time: the next one open is the soonest (D-204)", () => {
+    const rows = [{ ...row(0, "2026-11-13T17:00:00Z"), sold: true as const }, row(0, "2026-11-13T17:15:00Z")];
+    expect(rows.map((r) => soonest(rows, NOW).has(r))).toEqual([false, true]);
+  });
 });

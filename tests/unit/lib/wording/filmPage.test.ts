@@ -70,6 +70,12 @@ describe("the showing sheet", () => {
     expect(bookOption({ kind: "sample", chain: "Filmhouse" }).title).toBe("Sample only");
     expect(bookOption({ kind: "old", chain: "Filmhouse", site: true }).title).toBe("Check on Filmhouse's site");
     expect(bookOption({ kind: "old", chain: "Filmhouse", site: false }).title).toBe("Check with the sinima");
+    // D-204: sold out says so, when it was seen, and still opens their page (tickets come back).
+    expect(bookOption({ kind: "sold", chain: "Filmhouse", seen: "Read from Filmhouse's site (checked by hand) 2 hours ago", link: true })).toEqual({
+      title: "Sold out at Filmhouse",
+      desc: "Read from Filmhouse's site (checked by hand) 2 hours ago. Tickets sometimes come back, so this opens their page.",
+    });
+    expect(bookOption({ kind: "sold", chain: "Grand", seen: "Read 1 hour ago", link: false }).desc).toBe("Read 1 hour ago. Tickets sometimes come back, so ask at the box office.");
     expect(bookOption({ kind: "door", chain: "Grand", address: "Lekki" })).toEqual({ title: "Tickets at the sinima", desc: "Lekki" });
   });
   it("explains a started showing and points to the next times", () => {

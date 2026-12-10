@@ -2,6 +2,16 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 10 Dec 2026 (afternoon, Lagos) — a sold-out time wears a "Sold out" sticker (D-204); Filmhouse checked by hand (D-202)
+
+- **Asked:** Chime picked **C** (sticker) on the sold-out pick page; earlier: "Hand check now".
+- **Hand check (fork, Chime's Chrome, 12:51–13:07 Lagos):** 157 Filmhouse day pages; 555 times (The Four 240, Doomsday 180, Dune 135), 63 sold out, all Doomsday (Thu 17 previews 9, Fri 18 22, Sat 19 16, Sun 20 13, Mon 21 3). Matched Claude's own midday read of Surulere and Lekki IMAX time for time. Committed `18180cc`; the committed-file test now reads the file an hour after its own `checkedAt` (it was pinned to 25 Nov, so any newer check failed it): changed on purpose, flagged to Chime.
+- **Changed:** `sold?: true` on list rows from `closed`; TimeChip sticker (`.sold`, tokens `--sticker-ink`, `--fx-sticker-sold`), never the soonest, label "…, sold out" before the start; TimePill "Sold out" where Book goes; sheet "Sold out at <chain>" + freshness line, links the booking page or the cinema's site. The review added: soonest pickers and the started sheet's next times skip sold rows; `.times` rows align to the bottom so open chips sit level with sold ones.
+- **Motion (D-102):** find-animation-opportunities ran on the sticker and pill caption: no motion (data you read, arrives with its list; sold-out never changes while the page is open; the chip's press scale carries the sticker).
+- **Checked:** `tests/e2e/sold-out.spec.ts` 2 pass (with featured 6); unit 1083; lint (0 errors), typecheck, tokens. Captures at 390×844 and 360×800, light and dark, no sideways scroll. /code-review medium --fix: 7 findings, 6 fixed, search's next time left (the index shape). proof:verifier PASS.
+- **Found, not this change:** a gate e2e run failed when the review's `npm run build` replaced the sample build with live data mid-run (featured spec saw Palms Lekki times); re-run green. Capture edits that change a page's data but not its HTML break the theme (React re-renders on the mismatch); real builds render both from one file.
+- **Not verified:** the live site with real marks until the 16:17 refresh; chips on the area page, Starting soon's later rows and the sheet's next list sit ~5 px lower when sold (their rows centre; verifier's note). Search, Your cinemas and film cards may name a sold-out time as "next" (no booking claim).
+
 ## 10 Dec 2026 (afternoon, Lagos) — a countdown a day or more out says days (D-203); sold-out pick page (D-202)
 
 - **Found:** Doomsday's 12:30 PM on Fri 18 Dec said "Starts in 191 h 30 min" in its sheet (seen while drawing the sold-out options).

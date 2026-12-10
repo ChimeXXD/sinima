@@ -14,7 +14,7 @@ import s from "./film.module.css";
 /** One cinema's times: its name, address when known, logo sticker, and a chip per time. */
 export function CinemaCard({ data, times, now, onOpen }: { data: ListData; times: CinemaTimes; now: string | null; onOpen: (row: ListRow) => void }) {
   const cinema = data.cinemas[times.cinema]!;
-  const first = now === null ? null : times.rows.find((row) => minutesFromStart(row.at, now).state !== "started");
+  const first = now === null ? null : times.rows.find((row) => !row.sold && minutesFromStart(row.at, now).state !== "started");
   return (
     <article className={s.cinema} data-testid={`venue.${cinema.id}`}>
       <div className={s.cinemaHead}>
@@ -34,6 +34,7 @@ export function CinemaCard({ data, times, now, onOpen }: { data: ListData; times
             format={formatLabel(row.format)}
             now={now}
             soonest={row === first && now !== null && minutesFromStart(row.at, now).minutes <= 60}
+            sold={row.sold}
             onOpen={() => onOpen(row)}
             testId={`time.${cinema.id}.${row.at}`}
           />

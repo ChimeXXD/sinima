@@ -46,6 +46,7 @@ export function toListData(file: ShowtimesFile, only: { filmId?: string; cinemaI
       format: showing.format,
       book: showing.bookingUrl,
       fresh: freshAt.get(key) as number,
+      ...(showing.closed ? { sold: true as const } : {}),
     };
   });
   // Real times win: the list goes only to cinemas with no showing in the whole file, not just in this cut.

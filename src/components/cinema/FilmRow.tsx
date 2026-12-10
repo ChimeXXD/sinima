@@ -41,7 +41,7 @@ export function FilmRow({ film, times, now, earlier, onOpen }: { film: ListFilm;
         {times.rows.length > 0 ? (
           <div className={s.times}>
             {times.rows.map((row) => (
-              <TimeChip key={`${row.at}|${row.format}`} startsAt={row.at} format={formatLabel(row.format)} now={now} soonest={first.has(row)} onOpen={() => onOpen(row)} testId={`time.${film.id}.${row.at}`} />
+              <TimeChip key={`${row.at}|${row.format}`} startsAt={row.at} format={formatLabel(row.format)} now={now} sold={row.sold} soonest={first.has(row)} onOpen={() => onOpen(row)} testId={`time.${film.id}.${row.at}`} />
             ))}
           </div>
         ) : (

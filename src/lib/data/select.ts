@@ -12,7 +12,7 @@ import { freshness, type FreshnessBand } from "@/lib/wording/freshness";
 /** One source read at one time, optionally through the cinema's own site. */
 export type ListFresh = { source: string; method: SourceMethod; url: string; fetchedAt: string; via?: Via };
 /** `film`, `cinema` and `fresh` are positions in ListData's lists. */
-export type ListRow = { at: string; film: number; cinema: number; format: string | null; book: string | null; fresh: number };
+export type ListRow = { at: string; film: number; cinema: number; format: string | null; book: string | null; fresh: number; /** The cinema's own page marks it sold out (D-204); left out otherwise. */ sold?: true };
 export type ListFilm = { id: string; title: string; /** TMDB's image path, or null. */ poster: string | null; /** The trailer's YouTube id, or null (D-117). */ trailer: string | null; rating: string | null; runtimeMin: number | null; stay: { verdict: CreditsVerdict; chip: string; detail: string } };
 export type ListCinema = { id: string; name: string; area: string; chain: string; /** Has a booking page of its own. */ online: boolean; address: string | null; website: string | null };
 export type ListData = {

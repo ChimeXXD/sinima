@@ -64,8 +64,8 @@ export function FilmCard(props: { href: string; title: string; meta: string; pos
  * pill sits at the bottom. Once started the poster dims, the badge says so, and there is no
  * booking (D-05).
  */
-export function ShowingCard(props: { title: string; cinema: string; meta: string; poster: React.ReactNode; startsAt: string; now: string | null; bookUrl: string | null; bookLabel: string; testId?: string; /** Opens the showing sheet: a tap anywhere on the card but Book. */ onOpen?: () => void; /** One line each for the title, cinema and meta, as on the Starting soon screen. */ oneLine?: boolean }) {
-  const { title, cinema, meta, poster, startsAt, now, bookUrl, bookLabel, testId, onOpen, oneLine } = props;
+export function ShowingCard(props: { title: string; cinema: string; meta: string; poster: React.ReactNode; startsAt: string; now: string | null; bookUrl: string | null; bookLabel: string; /** The cinema marks it sold out (D-204). */ sold?: boolean; testId?: string; /** Opens the showing sheet: a tap anywhere on the card but Book. */ onOpen?: () => void; /** One line each for the title, cinema and meta, as on the Starting soon screen. */ oneLine?: boolean }) {
+  const { title, cinema, meta, poster, startsAt, now, bookUrl, bookLabel, sold, testId, onOpen, oneLine } = props;
   const started = now !== null && !isBeforeStart(showingState(startsAt, now));
   return (
     <article className={onOpen ? `${s.showing} ${h.lift}` : s.showing} data-started={started || undefined} data-one-line={oneLine || undefined} data-testid={testId}>
@@ -92,7 +92,7 @@ export function ShowingCard(props: { title: string; cinema: string; meta: string
         <p className={s.meta}>{meta}</p>
       </div>
       {/* No Book link until the clock is known: the static HTML cannot tell whether it has started (D-05). */}
-      <TimePill startsAt={startsAt} now={now} bookUrl={bookUrl} bookLabel={bookLabel} />
+      <TimePill startsAt={startsAt} now={now} bookUrl={bookUrl} bookLabel={bookLabel} sold={sold} />
     </article>
   );
 }

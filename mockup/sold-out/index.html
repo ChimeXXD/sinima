@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sold-out look · pick one</title>
+<style>
+  :root {
+    --page: #fafafa; --card: #ffffff; --ink: #18181b; --muted: #71717a; --line: #e4e4e7; --accent: #3b82f6;
+    font: 500 15px/1.45 "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --page: #0b0b0c; --card: #161618; --ink: #fafafa; --muted: #a1a1aa; --line: #27272a; --accent: #5b8def; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 32px; font-weight: 600; margin: 0 0 8px; }
+  h2 { font-size: 22px; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 70ch; }
+  .lead + .lead { margin-top: 8px; }
+  section { margin-top: 40px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; }
+  .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .letter { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .rec { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .why { color: var(--muted); max-width: 75ch; margin-bottom: 18px; }
+  .row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; }
+  figure { margin: 0; flex: 0 0 auto; }
+  figure img { display: block; width: 346px; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .sheet img { width: 300px; }
+  ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  li + li { margin-top: 4px; }
+  @media (max-width: 720px) { figure img { width: 300px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>How should a sold-out time look?</h1>
+  <p class="lead">Avengers: Doomsday, Fri 18 Dec, on Sinima's real Film page. The marked times are the ones Filmhouse's own site showed as Sold Out at midday today (Surulere: 7 of 8; Lekki IMAX: every one we list).</p>
+  <p class="lead">In every option a sold-out time stays in the list, still opens its sheet, and the sheet's first row says so and still links to Filmhouse's page, because tickets sometimes come back. Screen readers hear "12:30 PM, sold out".</p>
+
+  <section data-screen="a">
+    <div class="head"><span class="letter">A</span><h2>Quiet note</h2></div>
+    <p class="why">The time turns grey and "Sold out" sits after it, where the format note goes (like "MX4D"). The calmest change; the card looks the same at a glance.</p>
+    <div class="row">
+      <figure><img src="shots/a-surulere-light.png" alt="Option A, light, Filmhouse Surulere"><figcaption>Light · Surulere</figcaption></figure>
+      <figure><img src="shots/a-surulere-dark.png" alt="Option A, dark, Filmhouse Surulere"><figcaption>Dark · Surulere</figcaption></figure>
+      <figure><img src="shots/a-lekki-imax-light.png" alt="Option A, light, Filmhouse Lekki IMAX"><figcaption>Light · Lekki IMAX, all sold out</figcaption></figure>
+    </div>
+  </section>
+
+  <section data-screen="b">
+    <div class="head"><span class="letter">B</span><h2>Tag on top</h2><span class="rec">Claude's pick</span></div>
+    <p class="why">The time loses its fill and becomes an outline, with a small "Sold out" tag on its top edge, the way Filmhouse's own page marks it. The one bookable time (10:50 PM) is the only filled one, so it stands out.</p>
+    <div class="row">
+      <figure><img src="shots/b-surulere-light.png" alt="Option B, light, Filmhouse Surulere"><figcaption>Light · Surulere</figcaption></figure>
+      <figure><img src="shots/b-surulere-dark.png" alt="Option B, dark, Filmhouse Surulere"><figcaption>Dark · Surulere</figcaption></figure>
+      <figure><img src="shots/b-lekki-imax-light.png" alt="Option B, light, Filmhouse Lekki IMAX"><figcaption>Light · Lekki IMAX, all sold out</figcaption></figure>
+    </div>
+  </section>
+
+  <section data-screen="c">
+    <div class="head"><span class="letter">C</span><h2>Sticker</h2></div>
+    <p class="why">A small white "Sold out" sticker, tilted, on the corner of each time: Sinima's sticker style (the logo tiles, the 3D glasses). The most fun, and the busiest when most of a day is gone.</p>
+    <div class="row">
+      <figure><img src="shots/c-surulere-light.png" alt="Option C, light, Filmhouse Surulere"><figcaption>Light · Surulere</figcaption></figure>
+      <figure><img src="shots/c-surulere-dark.png" alt="Option C, dark, Filmhouse Surulere"><figcaption>Dark · Surulere</figcaption></figure>
+      <figure><img src="shots/c-lekki-imax-light.png" alt="Option C, light, Filmhouse Lekki IMAX"><figcaption>Light · Lekki IMAX, all sold out</figcaption></figure>
+    </div>
+  </section>
+
+  <section data-screen="d">
+    <div class="head"><span class="letter">D</span><h2>Empty slot</h2></div>
+    <p class="why">An outline with no fill, a grey time and "Sold out" after it: reads as an empty seat. Between A and B: clearer than A, quieter than B.</p>
+    <div class="row">
+      <figure><img src="shots/d-surulere-light.png" alt="Option D, light, Filmhouse Surulere"><figcaption>Light · Surulere</figcaption></figure>
+      <figure><img src="shots/d-surulere-dark.png" alt="Option D, dark, Filmhouse Surulere"><figcaption>Dark · Surulere</figcaption></figure>
+      <figure><img src="shots/d-lekki-imax-light.png" alt="Option D, light, Filmhouse Lekki IMAX"><figcaption>Light · Lekki IMAX, all sold out</figcaption></figure>
+    </div>
+  </section>
+
+  <section data-screen="sheet">
+    <div class="head"><h2>The sheet, in every option</h2></div>
+    <p class="why">Tapping a sold-out time opens its sheet. The first row says it is sold out and when we last saw that, and still opens Filmhouse's page.</p>
+    <div class="row">
+      <figure class="sheet"><img src="shots/sheet-light.png" alt="Showing sheet for a sold-out time, light"><figcaption>Light</figcaption></figure>
+      <figure class="sheet"><img src="shots/sheet-dark.png" alt="Showing sheet for a sold-out time, dark"><figcaption>Dark</figcaption></figure>
+    </div>
+    <ul>
+      <li>On Starting soon, a sold-out card says "Sold out" where the round Book button goes, like "No booking" after a start.</li>
+      <li>"Starts in 191 h 30 min" in the sheet is a separate bug spotted here; it will read in days.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

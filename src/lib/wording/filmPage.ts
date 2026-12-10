@@ -63,7 +63,7 @@ export function calendarLine(at: string, runtimeMin: number | null): string {
   return `${span}, with an alert 30 min before.`;
 }
 
-export type BookCase = { kind: "book"; chain: string } | { kind: "sample"; chain: string } | { kind: "old"; chain: string; site: boolean } | { kind: "door"; chain: string; address?: string | null };
+export type BookCase = { kind: "book"; chain: string } | { kind: "sample"; chain: string } | { kind: "old"; chain: string; site: boolean } | { kind: "door"; chain: string; address?: string | null } | { kind: "sold"; chain: string; /** The freshness line: when the mark was read. */ seen: string; /** There is a page of theirs to open. */ link: boolean };
 
 /** The sheet's first row. Booking is only ever on the cinema's own site; sample and old times can't be booked (D-25). */
 export function bookOption(book: BookCase): { title: string; desc: string } {
@@ -76,6 +76,8 @@ export function bookOption(book: BookCase): { title: string; desc: string } {
       return { title: book.site ? `Check on ${book.chain}'s site` : "Check with the sinima", desc: "These times are old. Check them before you go." };
     case "door":
       return { title: "Tickets at the sinima", desc: book.address ?? "Buy them at the box office." };
+    case "sold":
+      return { title: `Sold out at ${book.chain}`, desc: `${book.seen}. Tickets sometimes come back, ${book.link ? "so this opens their page" : "so ask at the box office"}.` };
   }
 }
 

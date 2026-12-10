@@ -67,7 +67,7 @@ const NEXT_COUNT = 3;
  */
 export function nextNearby(rows: ListRow[], picked: ListRow, now: string, areaOf: (cinema: number) => string, near: (area: string) => string[]): { rows: ListRow[]; near: boolean } {
   // The picked showing's own evening (a 00:30 show belongs to the evening before), not the clock's.
-  const left = rows.filter((row) => row !== picked && eveningDayKey(row.at) === eveningDayKey(picked.at) && upcoming(row, now));
+  const left = rows.filter((row) => row !== picked && eveningDayKey(row.at) === eveningDayKey(picked.at) && upcoming(row, now) && !row.sold); // a sold-out time is no next time to go to (D-204)
   const firsts = byCinema(left).map((group) => group.rows[0]!);
   const here = areaOf(picked.cinema);
   const area = near(here);

@@ -197,6 +197,30 @@ button.chip:active {
 .chip[data-state="soonest"] .chipNote {
   color: var(--text-on-action);
 }
+/* D-204 (Chime's pick C): a sold-out time keeps its place and its tap; its time greys and a small
+   white sticker sits tilted on its top-right corner, with room above the chip for it. */
+.chip[data-state="sold"] {
+  position: relative;
+  margin-top: 10px;
+}
+.chip[data-state="sold"] .chipTime,
+.chip[data-state="sold"] .day {
+  color: var(--state-started);
+}
+.sold {
+  position: absolute;
+  top: -12px;
+  right: 2px;
+  rotate: 6deg;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--sticker-outline);
+  color: var(--sticker-ink);
+  font: 800 11px/1.2 var(--font-sans);
+  box-shadow: var(--fx-sticker-sold);
+  white-space: nowrap;
+  pointer-events: none;
+}
 .chip[data-state="started"] .chipTime {
   color: var(--state-started);
   text-decoration: line-through;

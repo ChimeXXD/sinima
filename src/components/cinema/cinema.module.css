@@ -219,6 +219,8 @@
 .times {
   display: flex;
   flex-wrap: wrap;
+  /* A sold-out chip has room above for its sticker (D-204): the line's other chips sit level with it. */
+  align-items: flex-end;
   gap: var(--space-8);
 }
 .earlier {

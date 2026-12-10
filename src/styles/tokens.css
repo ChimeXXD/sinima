@@ -95,6 +95,7 @@
   --city-abuja: light-dark(#10b981, #10b981);
   --city-abuja-soft: light-dark(#e7f8f1, #0b1b3f);
   --sticker-outline: light-dark(#ffffff, #ffffff);
+  --sticker-ink: light-dark(#18181b, #18181b); /* Text on a white sticker, either theme (D-204). */
   --state-started: light-dark(#71717a, #d4d4d8);
   --state-countdown-track: light-dark(#dce6fb, #0b1b3f);
 
@@ -158,6 +159,7 @@
   --fx-shadow-tabbar: 0 8px 24px #18181b1f;
   --fx-shadow-navbar: 0 6px 20px #18181b14;
   --fx-sticker-count: 0 1.5px 3px #82828240;
+  --fx-sticker-sold: 0 1px 2px #0000002e, 0 4px 10px #0000001a; /* The Sold out sticker on a time (D-204, as drawn). */
   --fx-shadow-panel: 0 16px 40px #18181b24; /* Search panel (Figma Search and city). */
   --fx-shadow-poster: 0 4px 10px #0000001f; /* A poster in a film row (Figma Cinema, unbound). */
   --fx-focus-ring: 0 0 0 3px var(--bg-accent-soft);

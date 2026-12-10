@@ -94,10 +94,11 @@ export function CountdownBadge({ startsAt, now }: { startsAt: string; now: strin
 /**
  * 11.3 Time pill, full width at the bottom of a showing card. Bookable: the time and a round Book
  * link to the cinema's own page. Started, or with no booking page: the time alone, and "No booking"
- * once started (D-05: a started showing is never bookable). Until the page knows the time (`now`
- * null, the static HTML) it cannot know the showing has not started, so there is no Book link yet.
+ * once started (D-05: a started showing is never bookable). Sold out (D-204): "Sold out" where Book
+ * goes. Until the page knows the time (`now` null, the static HTML) it cannot know the showing has
+ * not started, so there is no Book link yet.
  */
-export function TimePill({ startsAt, now, bookUrl, bookLabel }: { startsAt: string; now: string | null; bookUrl: string | null; bookLabel: string }) {
+export function TimePill({ startsAt, now, bookUrl, bookLabel, sold = false }: { startsAt: string; now: string | null; bookUrl: string | null; bookLabel: string; sold?: boolean }) {
   const just = useJustStarted(startsAt, now);
   const started = now !== null && !isBeforeStart(showingState(startsAt, now));
   return (
@@ -118,6 +119,10 @@ export function TimePill({ startsAt, now, bookUrl, bookLabel }: { startsAt: stri
             </span>
           )}
         </>
+      ) : sold ? (
+        <span className={s.caption} data-testid="time-pill.sold">
+          Sold out
+        </span>
       ) : (
         bookUrl &&
         now !== null && (
@@ -135,12 +140,12 @@ export function TimePill({ startsAt, now, bookUrl, bookLabel }: { startsAt: stri
  * The soonest says "in 30 min" after its format; a started one is struck through, says "Started 5 min ago", and is
  * not a button (D-05). Read out as one sentence: "6:00 PM, IMAX, starts in 30 minutes".
  */
-export function TimeChip({ startsAt, format, now, soonest = false, onOpen, testId = "time-chip" }: { startsAt: string; format: string | null; now: string | null; soonest?: boolean; onOpen: () => void; testId?: string }) {
+export function TimeChip({ startsAt, format, now, soonest = false, sold = false, onOpen, testId = "time-chip" }: { startsAt: string; format: string | null; now: string | null; soonest?: boolean; /** The cinema marks it sold out: a sticker, and never the soonest (D-204). */ sold?: boolean; onOpen: () => void; testId?: string }) {
   const just = useJustStarted(startsAt, now);
   const started = now !== null && !isBeforeStart(showingState(startsAt, now));
   const time = formatTime(startsAt);
   const spoken = now === null ? null : spokenCountdown(startsAt, now);
-  const label = [spokenTime(startsAt), format, spoken].filter(Boolean).join(", ");
+  const label = [spokenTime(startsAt), format, sold && !started ? "sold out" : null, spoken].filter(Boolean).join(", ");
   if (started) {
     return (
       <span className={s.chip} data-state="started" data-testid={testId}>
@@ -156,16 +161,21 @@ export function TimeChip({ startsAt, format, now, soonest = false, onOpen, testI
       </span>
     );
   }
-  const soon = soonest && now !== null;
+  const soon = soonest && !sold && now !== null;
   // Figma Film: "IMAX · in 30 min" on the soonest, "IMAX" on the others.
   const note = [format, soon ? shortCountdown(startsAt, now) : null].filter(Boolean).join(" · ") || null;
   return (
-    <button type="button" className={s.chip} data-state={soon ? "soonest" : undefined} aria-label={label} onClick={onOpen} data-testid={testId}>
+    <button type="button" className={s.chip} data-state={soon ? "soonest" : sold ? "sold" : undefined} aria-label={label} onClick={onOpen} data-testid={testId}>
       <time dateTime={startsAt} className={s.chipTime}>
         {time}
       </time>
       <LateDay startsAt={startsAt} />
       {note && <span className={s.chipNote}>{note}</span>}
+      {sold && (
+        <span className={s.sold} aria-hidden="true" data-testid="sold-out">
+          Sold out
+        </span>
+      )}
     </button>
   );
 }

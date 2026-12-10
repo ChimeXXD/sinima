@@ -38,9 +38,9 @@ export function areaPage(input: { rows: ListRow[]; cinemas: number; areaOf: (cin
   return { saved: here.filter((entry) => saved(entry.cinema)), others: here.filter((entry) => !saved(entry.cinema)), next, quiet, last: today.at(-1) ?? null };
 }
 
-/** The times drawn as the soonest ("6:00 PM in 30 min"): every row at the first start, when it is within the hour. */
+/** The times drawn as the soonest ("6:00 PM in 30 min"): every row at the first start not sold out (D-204), when it is within the hour. */
 export function soonest(rows: ListRow[], now: string | null): Set<ListRow> {
-  const first = now === null ? undefined : rows.find((row) => isBeforeStart(showingState(row.at, now)));
+  const first = now === null ? undefined : rows.find((row) => !row.sold && isBeforeStart(showingState(row.at, now)));
   if (!first || minutesFromStart(first.at, now!).minutes > 60) return new Set();
   return new Set(rows.filter((row) => row.at === first.at));
 }

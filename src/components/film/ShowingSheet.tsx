@@ -94,12 +94,15 @@ function Book({ data, row, now }: { data: ListData; row: ListRow; now: string })
       ? { kind: "sample", chain: cinema.chain }
       : !fresh.bookable
         ? { kind: "old", chain: cinema.chain, site: cinema.website !== null }
-        : bookAt
-          ? { kind: "book", chain: cinema.chain }
-          : { kind: "door", chain: cinema.chain, address: cinema.address && shortAddress(cinema.address) };
+        : row.sold
+          ? { kind: "sold", chain: cinema.chain, seen: fresh.text, link: (bookAt ?? cinema.website) !== null }
+          : bookAt
+            ? { kind: "book", chain: cinema.chain }
+            : { kind: "door", chain: cinema.chain, address: cinema.address && shortAddress(cinema.address) };
   const { title, desc } = bookOption(book);
   // Old times send people to the cinema's own site to check, never to the source that read them (D-76).
-  const href = book.kind === "book" ? bookAt : book.kind === "old" ? cinema.website : null;
+  // Sold out still opens the cinema's page: tickets come back (D-204).
+  const href = book.kind === "book" ? bookAt : book.kind === "sold" ? (bookAt ?? cinema.website) : book.kind === "old" ? cinema.website : null;
   return href ? <OptionRow icon="external-link" title={title} desc={desc} href={href} testId="showing.book" /> : <OptionRow icon="external-link" tone="soft" title={title} desc={desc} testId="showing.book" />;
 }
 
@@ -122,7 +125,7 @@ function Started({ data, row, now, areaName, near, city, just, onPick, children 
             return (
               <li key={`${other.cinema}@${other.at}`} className={s.next}>
                 <span className={s.nextTime}>
-                  <TimeChip startsAt={other.at} format={null} now={now} soonest={i === 0 && minutesFromStart(other.at, now).minutes <= 60} onOpen={() => onPick(other)} testId={`next.${cinema.id}.${other.at}`} />
+                  <TimeChip startsAt={other.at} format={null} now={now} sold={other.sold} soonest={i === 0 && minutesFromStart(other.at, now).minutes <= 60} onOpen={() => onPick(other)} testId={`next.${cinema.id}.${other.at}`} />
                 </span>
                 <span className={s.nextText}>
                   <span className={s.nextName}>{cinema.name}</span>

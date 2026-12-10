@@ -69,6 +69,7 @@ export function SoonScreen({ data, areas, city, bg }: { data: ListData; areas: S
         startsAt={row.at}
         now={clock}
         bookUrl={bookUrl}
+        sold={row.sold}
         bookLabel={bookLabel(film.title, row.at, cinema.chain)}
         onOpen={() => sheet.openRow(row)}
         oneLine

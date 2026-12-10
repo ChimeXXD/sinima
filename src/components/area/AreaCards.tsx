@@ -61,7 +61,7 @@ export function CinemaCard({ cinema, entry, films, now, line, body, featured = n
           {rows.map((row) => (
             <li key={`${row.at}|${row.film}|${row.format}`} className={s.showing} data-testid={`row.${row.at}`}>
               <span className={s.cell}>
-                <TimeChip startsAt={row.at} format={formatLabel(row.format)} now={now} soonest={first.has(row)} onOpen={() => onOpen(row)} testId={`time.${cinema.id}.${row.at}`} />
+                <TimeChip startsAt={row.at} format={formatLabel(row.format)} now={now} sold={row.sold} soonest={first.has(row)} onOpen={() => onOpen(row)} testId={`time.${cinema.id}.${row.at}`} />
               </span>
               <span className={s.film} data-testid="showing.film">
                 {films[row.film]!.title}

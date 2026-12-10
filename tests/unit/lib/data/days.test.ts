@@ -164,3 +164,12 @@ describe("dayHref: a film's page opened on the day picked", () => {
     expect(dayHref("/film/x", shown(1, false))).toBe("/film/x");
   });
 });
+
+describe("toListData: a sold-out mark (D-204)", () => {
+  it("carries the cinema's sold-out mark to its row, and leaves it out otherwise (page weight)", () => {
+    const sold = { ...showing("a", "x", "2026-11-18T18:00:00Z"), closed: true as const };
+    const page = toListData(file([sold, showing("b", "x", "2026-11-18T19:00:00Z")]));
+    expect(page.rows.map((row) => row.sold)).toEqual([true, undefined]);
+    expect(Object.hasOwn(page.rows[1]!, "sold")).toBe(false);
+  });
+});

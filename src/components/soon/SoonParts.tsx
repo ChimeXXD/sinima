@@ -83,7 +83,7 @@ export function LaterRow({ data, row, now, line, enter, onOpen }: { data: ListDa
         </Link>
         <p className={s.rowLine}>{line ?? cinema.name}</p>
       </div>
-      <TimeChip startsAt={row.at} format={formatLabel(row.format)} now={now} onOpen={() => onOpen(row)} testId={`time.${film.id}.${row.at}`} />
+      <TimeChip startsAt={row.at} format={formatLabel(row.format)} now={now} sold={row.sold} onOpen={() => onOpen(row)} testId={`time.${film.id}.${row.at}`} />
     </div>
   );
 }
