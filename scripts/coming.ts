@@ -21,7 +21,7 @@ export function sampleDay(day: string | null, savedDay: string, now: string): st
 }
 
 /** Undated last; otherwise by date, and the page's order on a tie (sort is stable). */
-const byFirstDay = (a: Coming, b: Coming) => (a.firstDay === b.firstDay ? 0 : a.firstDay === null ? 1 : b.firstDay === null ? -1 : a.firstDay.localeCompare(b.firstDay));
+export const byFirstDay = (a: Coming, b: Coming) => (a.firstDay === b.firstDay ? 0 : a.firstDay === null ? 1 : b.firstDay === null ? -1 : a.firstDay.localeCompare(b.firstDay));
 
 /**
  * Each batch's coming films as entries, one per film per source (the first time the page lists it).

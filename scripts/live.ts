@@ -216,7 +216,15 @@ export async function refreshLive(input: {
       const own = (map: Record<string, string> = {}) => Object.fromEntries(Object.entries(map).filter(([cinemaId]) => given.has(cinemaId)));
       // Coming films' first dates, from the last run's list: a source reads those after its days too (D-194).
       previous ??= previousLive(root);
-      const openings = (previous?.coming ?? []).flatMap((entry) => (entry.firstDay !== null && stillComing(entry, lagosDayKey(now)) ? [entry.firstDay] : []));
+      // Each film's earliest first date only: an entry added for a cinema selling ahead (D-205) can start later,
+      // and its later window would cost every reader extra pages for days the pipeline then drops.
+      const earliest = new Map<string, string>();
+      for (const entry of previous?.coming ?? []) {
+        if (entry.firstDay === null || !stillComing(entry, lagosDayKey(now))) continue;
+        const known = earliest.get(entry.filmId);
+        if (known === undefined || entry.firstDay < known) earliest.set(entry.filmId, entry.firstDay);
+      }
+      const openings = [...earliest.values()];
       pages = await reader({ now, days: source.daysAhead ?? DAYS_AHEAD, fetchText, renderText, pages: own(source.cinemaPages), sites: own(source.bookingSites), names: own(source.pageNames), openings, root });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);

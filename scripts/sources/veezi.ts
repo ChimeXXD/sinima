@@ -2,7 +2,8 @@
 // booking engine Silverbird and Filmworld use. Its dates carry no year ("Wednesday 11, November")
 // and its times are on a 12-hour clock ("6:35 PM"), so the caller says which day the page was read.
 import * as cheerio from "cheerio";
-import { lagosLocalToUtc } from "../../src/lib/time/lagos.ts";
+import { presaleDays } from "../../src/lib/data/coming.ts";
+import { eveningDayKey, lagosLocalToUtc } from "../../src/lib/time/lagos.ts";
 import { clock12, dateNearest, lagosDay, monthNumber, withinDays, type Day } from "./dates.ts";
 import { clean, type ParsedPage, type RawShowing, type Reader } from "./raw.ts";
 
@@ -92,14 +93,22 @@ function checkLinks(page: ParsedPage, cinemaId: string, token: string): void {
   }
 }
 
-/** Every cinema's sessions page, one request each, read as of today in Lagos (Abuja's clock too). */
-export const readVeezi: Reader = async ({ now, days, fetchText, pages }) => {
+/**
+ * Every cinema's sessions page, one request each, read as of today in Lagos (Abuja's clock too). The
+ * page lists every date it sells, so the shown days are kept, and also each coming film's first
+ * PRESALE_DAYS days (its tickets on sale, D-194, D-199): on 10 Dec 2026 Silverbird SEC and Jabi sold
+ * Doomsday and Dune for 17-24 Dec while Sinima showed none in Abuja (D-205). The pipeline keeps a
+ * row past the shown days only for a coming film on those days.
+ */
+export const readVeezi: Reader = async ({ now, days, fetchText, pages, openings = [] }) => {
   const entries = Object.entries(pages).map(([cinemaId, url]) => ({ cinemaId, url, token: veeziSiteToken(cinemaId, url) }));
+  const onSale = new Set(openings.flatMap(presaleDays));
   const read: ParsedPage[] = [];
   for (const { cinemaId, url, token } of entries) {
     const page = parseVeeziSessions(await fetchText(url), { cinemaId, readOn: lagosDay(now) });
     checkLinks(page, cinemaId, token);
-    read.push({ ...page, showings: withinDays(page.showings, now, days) });
+    const shown = new Set(withinDays(page.showings, now, days));
+    read.push({ ...page, showings: page.showings.filter((row) => shown.has(row) || onSale.has(eveningDayKey(row.startsAt))) });
   }
   return read;
 };

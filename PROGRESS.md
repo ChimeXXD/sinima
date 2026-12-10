@@ -2,6 +2,14 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 10 Dec 2026 (late afternoon, Lagos) — Silverbird and Filmworld's Doomsday and Dune reach Sinima; Abuja gets the films (D-205)
+
+- **Asked:** Chime: "I can't see the sticker" (answer: the 16:17 refresh carries today's marks; the 12:17 one ran before the hand check) and "is it only Filmhouse that is showing Doomsday and [Dune]? … What about the other cinemas?"
+- **Found (Chime's Chrome, own ticketing pages):** Silverbird SEC and Jabi (Abuja) sell both films 17–24 Dec, Ikeja both on 17 Dec, Filmworld Doomsday on 18 Dec, Galleria none; Lagocine's 18 Dec page lists only Filmhouses; Sinima had only the 7 Filmhouses and nothing in Abuja.
+- **Changed:** `readVeezi` keeps each coming film's first seven days besides the shown days (same request); `comingFromPresales` adds a coming entry per film, source and cinema selling ahead that the list doesn't name, dated by its first day on sale (pipeline, before the file is checked).
+- **Checked:** veezi read-ahead test seen red (Dec days dropped) then green; presales tests seen red (no entry added) then green, including Abuja's cut; unit 1087; typecheck; lint.
+- **Not verified:** the live result until the next refresh with this code; the other cinemas' survey (fork) still running.
+
 ## 10 Dec 2026 (afternoon, Lagos) — a sold-out time wears a "Sold out" sticker (D-204); Filmhouse checked by hand (D-202)
 
 - **Asked:** Chime picked **C** (sticker) on the sold-out pick page; earlier: "Hand check now".

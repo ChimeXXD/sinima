@@ -29,3 +29,24 @@ export function splitPresales(showings: Showing[], coming: Coming[], now: string
   for (const [sourceId, count] of dropped) log.push(`${sourceId}: dropped ${count} ${count === 1 ? "showing" : "showings"} after the shown days that ${count === 1 ? "is" : "are"} not in a coming film's first ${PRESALE_DAYS} days`);
   return { shownNow, presales };
 }
+
+/**
+ * Coming entries for the cinemas selling a coming film ahead that its list doesn't name yet (D-205):
+ * one per film, source and cinema, dated by that cinema's first day on sale (each row by its evening),
+ * a date the cinema itself gives (D-151). Without one, a city whose only seller is such a cinema
+ * (Silverbird in Abuja, 10 Dec 2026) had no entry, so no page and no times for the film.
+ */
+export function comingFromPresales(presales: Showing[], coming: Coming[]): Coming[] {
+  const named = new Set(coming.flatMap((entry) => entry.cinemaIds.map((id) => `${entry.filmId} ${id}`)));
+  const first = new Map<string, Coming>();
+  for (const showing of presales) {
+    if (named.has(`${showing.filmId} ${showing.cinemaId}`)) continue;
+    const key = `${showing.filmId} ${showing.sourceId} ${showing.cinemaId}`;
+    const day = eveningDayKey(showing.startsAt);
+    const known = first.get(key);
+    if (!known || (known.firstDay !== null && day < known.firstDay)) {
+      first.set(key, { sourceId: showing.sourceId, filmId: showing.filmId, firstDay: day, cinemaIds: [showing.cinemaId], fetchedAt: showing.fetchedAt });
+    }
+  }
+  return [...first.values()];
+}

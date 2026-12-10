@@ -144,7 +144,7 @@ describe("readVeezi: each cinema's own sessions page (D-122)", () => {
     [pages["silverbird-galleria"]]: fixture("silverbird/2026-11-17-galleria-empty.html"),
   };
   const NOW = "2026-11-16T23:40:00Z"; // 00:40 on 17 Nov in Lagos, when the pages were saved
-  const run = (served: Record<string, string> = saved, given: Record<string, string> = pages) => {
+  const run = (served: Record<string, string> = saved, given: Record<string, string> = pages, openings: string[] = []) => {
     const asked: string[] = [];
     const fetchText = async (url: string) => {
       asked.push(url);
@@ -153,7 +153,7 @@ describe("readVeezi: each cinema's own sessions page (D-122)", () => {
       return page;
     };
     const renderText = Object.assign(async () => "", { close: async () => {} });
-    return { asked, read: readVeezi({ now: NOW, days: 2, fetchText, renderText, pages: given }) };
+    return { asked, read: readVeezi({ now: NOW, days: 2, fetchText, renderText, pages: given, openings }) };
   };
 
   it("reads each cinema's sessions page once, nothing else, and keeps today and tomorrow", async () => {
@@ -169,6 +169,20 @@ describe("readVeezi: each cinema's own sessions page (D-122)", () => {
     expect(days("silverbird-sec")).toEqual({ "2026-11-17": 30, "2026-11-18": 30 });
     expect(days("silverbird-jabi")).toEqual({ "2026-11-17": 27, "2026-11-18": 24 });
     expect(days("silverbird-galleria")).toEqual({});
+  });
+
+  // D-205: Silverbird SEC and Jabi sold Doomsday and Dune 17-24 Dec on 10 Dec 2026 while Sinima showed
+  // none in Abuja: the page lists every date in one request, but only the shown days were kept.
+  it("also keeps a coming film's first seven days from the same page, with no extra request (D-205)", async () => {
+    const { asked, read } = run(saved, pages, ["2026-12-04"]);
+    const rows = (await read).flatMap((p) => p.showings).filter((s) => s.cinemaId === "silverbird-jabi");
+    expect(asked).toEqual(Object.values(pages));
+    const days = [...new Set(rows.map((s) => s.startsAt.slice(0, 10)))].sort();
+    // 17 and 18 Nov as before, then 4-10 Dec: the opening day and the six after it.
+    expect(days).toEqual(["2026-11-17", "2026-11-18", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]);
+    // An opening keeps its own seven days (17-23 Nov here, so the page's 19 Nov too) and nothing after them.
+    const week = (await run(saved, pages, ["2026-11-17"]).read).flatMap((p) => p.showings).filter((s) => s.cinemaId === "silverbird-jabi");
+    expect([...new Set(week.map((s) => s.startsAt.slice(0, 10)))].sort()).toEqual(["2026-11-17", "2026-11-18", "2026-11-19"]);
   });
 
   it("every booking link carries the cinema's own siteToken (Veezi is shared, so the host proves nothing)", async () => {

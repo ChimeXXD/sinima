@@ -103,3 +103,48 @@ describe("presales in the pipeline (D-194)", () => {
     if (!refused.ok) expect(refused.errors.join("\n")).toMatch(/presales/);
   });
 });
+
+// D-205: on 10 Dec 2026 Silverbird SEC sold Doomsday from Thu 17 Dec, but Doomsday's coming entry named
+// only the Filmhouses, so Abuja had no coming entry and no Doomsday page. A cinema selling a coming
+// film's opening days is a cinema listing it as coming, with its own first date.
+describe("a cinema selling a coming film ahead joins its coming list (D-205)", () => {
+  const abuja = (id: string) => ({ ...cinema(id, "wuse"), chain: "Silverbird", website: "https://silverbirdcinemas.com/" });
+  const veezi = (cinemaId: string, startsAt: string) => ({ ...row(cinemaId, "Dune: Part Three", startsAt), bookingUrl: null });
+  const sold = () =>
+    buildShowtimes({
+      generatedAt: NOW,
+      sources: [source("lagocine"), source("filmhouse-home"), source("silverbird")],
+      cinemas: [cinema("filmhouse-circle-mall"), abuja("silverbird-sec"), abuja("silverbird-jabi")],
+      batches: [
+        { sourceId: "lagocine", fetchedAt: NOW, builtAt: null, through: false, showings: [row("filmhouse-circle-mall", "DUNE : PART THREE", "2026-12-18T09:30:00Z")] },
+        { sourceId: "filmhouse-home", fetchedAt: NOW, builtAt: null, through: false, showings: [], coming: { cinemaIds: ["filmhouse-circle-mall"], films: [{ title: "DUNE : PART THREE", firstDay: "2026-12-18", rating: null }] } },
+        // SEC sells from the 19th (its own first day), Jabi from the 18th; a late show is its evening's.
+        { sourceId: "silverbird", fetchedAt: NOW, builtAt: null, through: false, showings: [veezi("silverbird-sec", "2026-12-19T13:00:00Z"), veezi("silverbird-sec", "2026-12-20T13:00:00Z"), veezi("silverbird-jabi", "2026-12-18T23:30:00Z")] },
+      ],
+    });
+
+  it("adds each such cinema to the film's coming list, from its own first day on sale, under the source that sells it", () => {
+    const { file } = sold();
+    expect(file.presales?.filter((s) => s.cinemaId.startsWith("silverbird"))).toHaveLength(3);
+    const entries = (file.coming ?? []).filter((entry) => entry.filmId === "dune-part-three");
+    expect(entries.map(({ sourceId, firstDay, cinemaIds }) => ({ sourceId, firstDay, cinemaIds }))).toEqual([
+      { sourceId: "filmhouse-home", firstDay: "2026-12-18", cinemaIds: ["filmhouse-circle-mall"] },
+      { sourceId: "silverbird", firstDay: "2026-12-18", cinemaIds: ["silverbird-jabi"] },
+      { sourceId: "silverbird", firstDay: "2026-12-19", cinemaIds: ["silverbird-sec"] },
+    ]);
+  });
+
+  it("gives a city with no coming list of its own the film, so its page and its times are built", () => {
+    const { file } = sold();
+    const cityOf = (area: string) => (area === "wuse" ? "abuja" : "lagos");
+    expect(inCity(file, "abuja", cityOf).coming?.map((entry) => [entry.filmId, entry.firstDay])).toEqual([
+      ["dune-part-three", "2026-12-18"],
+      ["dune-part-three", "2026-12-19"],
+    ]);
+  });
+
+  it("adds nothing for a cinema already on the film's list", () => {
+    const { file } = build();
+    expect(file.coming?.map((entry) => entry.sourceId)).toEqual(["filmhouse-home"]);
+  });
+});

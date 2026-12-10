@@ -6,9 +6,9 @@ import { showingId } from "../src/lib/data/showingId.ts";
 import type { Cinema, Film, Showing, ShowtimesFile, Source, SourceHealth } from "../src/lib/data/types.ts";
 import { validateShowtimes } from "../src/lib/data/validate.ts";
 import { EVENING_ENDS_HOUR, lagosDayKey, lagosDaysFrom, lagosLocalToUtc, toLagos } from "../src/lib/time/lagos.ts";
-import { splitPresales } from "./presales.ts";
+import { comingFromPresales, splitPresales } from "./presales.ts";
 import { checkedFirst } from "./checkedFirst.ts";
-import { comingFilms } from "./coming.ts";
+import { byFirstDay, comingFilms } from "./coming.ts";
 import { properTitle } from "./titles.ts";
 import { featuredFilms, listedTitles, listMatcher } from "./lists.ts";
 import type { ComingFilm, RawShowing } from "./sources/raw.ts";
@@ -262,6 +262,9 @@ export function buildShowtimes(input: {
   });
   // After the shown days, only a coming film's opening day is kept, apart, as tickets on sale (D-194).
   const { shownNow, presales } = splitPresales(settled, coming, input.generatedAt, DAYS_SHOWN, log);
+  // A cinema selling a coming film ahead that its list doesn't name joins it, so its city has the film (D-205).
+  coming.push(...comingFromPresales(presales, coming));
+  coming.sort(byFirstDay);
   const result = validateShowtimes({
     schemaVersion: 1, generatedAt: input.generatedAt, timeZone: "Africa/Lagos",
     sources: input.sources, cinemas: input.cinemas, films: [...films.values()].map((film) => ({ ...film, title: properTitle(film.title, input.titleFor?.(film.id)) })).sort((a, b) => a.id.localeCompare(b.id)), showings: shownNow,
