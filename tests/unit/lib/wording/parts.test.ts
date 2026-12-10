@@ -30,6 +30,20 @@ describe("countdownParts: the countdown in two pieces, for the pill and the badg
   it("is null once the showing has ended", () => {
     expect(countdownParts(START, "2026-11-06T19:00:01Z")).toBeNull();
   });
+
+  // A day or more away it counts Lagos calendar days, never "191 h 30 min" (seen 10 Dec 2026 on Doomsday's 18 Dec).
+  it.each([
+    ["2026-12-18T11:30:00Z", "2026-12-10T12:00:00Z", "Starts in", "8 days"],
+    ["2026-11-07T18:30:00Z", "2026-11-06T18:30:00Z", "Starts", "tomorrow"], // exactly 24 h, the next day
+    ["2026-11-07T22:00:00Z", "2026-11-06T00:10:00Z", "Starts", "tomorrow"], // 45 h, still the next calendar day
+    ["2026-11-06T18:30:00Z", "2026-11-05T18:31:00Z", "Starts in", "23 h 59 min"], // under 24 h: hours and minutes
+    // A late show counts to the evening it is listed under, as its day tile does: 12:45 AM Sat 19 Dec is Friday's.
+    ["2026-12-18T23:45:00Z", "2026-12-17T12:00:00Z", "Starts", "tomorrow"],
+    ["2026-12-18T23:45:00Z", "2026-12-16T12:00:00Z", "Starts in", "2 days"],
+  ])("starting %s at %s: %s / %s", (startsAt, now, lead, value) => {
+    expect(countdownParts(startsAt, now)).toEqual({ lead, value });
+    expect(countdown(startsAt, now)).toBe(`${lead} ${value}`);
+  });
 });
 
 describe("countdownShare: how much of the ring is filled (Figma 11.2: the share of 120 min)", () => {
@@ -52,6 +66,12 @@ describe("spokenCountdown: units spelled out for screen readers", () => {
     ["2026-11-06T18:33:00Z", "started 3 minutes ago"],
   ])("at %s: %s", (now, text) => {
     expect(spokenCountdown(START, now)).toBe(text);
+  });
+  it("says days a day or more away", () => {
+    expect(spokenCountdown("2026-12-18T11:30:00Z", "2026-12-10T12:00:00Z")).toBe("starts in 8 days");
+    expect(spokenCountdown("2026-11-07T18:30:00Z", "2026-11-06T18:30:00Z")).toBe("starts tomorrow");
+    expect(spokenCountdown("2026-12-18T23:45:00Z", "2026-12-17T12:00:00Z")).toBe("starts tomorrow"); // Friday's late show
+    expect(spokenCountdown("2026-11-06T18:30:00Z", "2026-11-05T18:30:00Z")).toBe("starts tomorrow"); // exactly 24 h
   });
 });
 

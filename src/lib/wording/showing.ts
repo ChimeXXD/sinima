@@ -1,4 +1,4 @@
-import { countdown, minutesFromStart } from "@/lib/time/countdown";
+import { countdown, daysToStart, minutesFromStart } from "@/lib/time/countdown";
 import { formatDay, formatLateTime, formatTime, lateDay } from "@/lib/time/lagos";
 
 // Sentences about one showing (D-05, DATA §Showing wording). Relative words come from `now`,
@@ -18,6 +18,8 @@ export function spokenCountdown(startsAt: string, now: string): string | null {
   if (state === "ended") return null;
   if (state === "started") return minutes === 0 ? "started just now" : `started ${plural(minutes, "minute")} ago`;
   if (minutes === 0) return "starting now";
+  const days = daysToStart(startsAt, now);
+  if (days !== null) return days === 1 ? "starts tomorrow" : `starts in ${days} days`;
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
   const length = [hours > 0 ? plural(hours, "hour") : "", rest > 0 ? plural(rest, "minute") : ""].filter(Boolean).join(" ");
@@ -33,7 +35,9 @@ export function showingSentence(row: { film: string; cinema: string; startsAt: s
   if (when === null) return null;
   const day = formatDay(row.startsAt, now);
   const spokenDay = day === "Today" || day === "Tomorrow" ? day.toLowerCase() : day;
-  return `${row.film}, ${row.cinema}, ${spokenDay} at ${formatTime(row.startsAt)}, ${when}. ${row.freshness}.`;
+  // "tomorrow at 7:30 PM, starts tomorrow" says the day twice; the countdown adds nothing there (D-203).
+  const countdownPart = spokenDay === "tomorrow" && when === "starts tomorrow" ? "" : `, ${when}`;
+  return `${row.film}, ${row.cinema}, ${spokenDay} at ${formatTime(row.startsAt)}${countdownPart}. ${row.freshness}.`;
 }
 
 // The countdown in two pieces for the pill and the badge; built in lib/time with `countdown`.

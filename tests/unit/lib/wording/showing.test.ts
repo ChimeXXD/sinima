@@ -31,8 +31,8 @@ describe("the full sentence a screen reader hears (SPEC §7)", () => {
     ["2026-11-06T18:29:00Z", "Sinners, Filmhouse Lekki, today at 7:30\u00a0PM, starts in 1 minute. Read from Filmhouse's site 2 hours ago."],
     ["2026-11-06T18:29:30Z", "Sinners, Filmhouse Lekki, today at 7:30\u00a0PM, starting now. Read from Filmhouse's site 2 hours ago."],
     ["2026-11-06T18:35:00Z", "Sinners, Filmhouse Lekki, today at 7:30\u00a0PM, started 5 minutes ago. Read from Filmhouse's site 2 hours ago."],
-    ["2026-11-05T18:00:00Z", "Sinners, Filmhouse Lekki, tomorrow at 7:30\u00a0PM, starts in 24 hours 30 minutes. Read from Filmhouse's site 2 hours ago."],
-    ["2026-11-03T18:00:00Z", "Sinners, Filmhouse Lekki, Fri 6 Nov at 7:30\u00a0PM, starts in 72 hours 30 minutes. Read from Filmhouse's site 2 hours ago."],
+    ["2026-11-05T18:00:00Z", "Sinners, Filmhouse Lekki, tomorrow at 7:30\u00a0PM. Read from Filmhouse's site 2 hours ago."],
+    ["2026-11-03T18:00:00Z", "Sinners, Filmhouse Lekki, Fri 6 Nov at 7:30\u00a0PM, starts in 3 days. Read from Filmhouse's site 2 hours ago."],
   ])("at %s", (now, sentence) => {
     expect(showingSentence(row, now)).toBe(sentence);
   });

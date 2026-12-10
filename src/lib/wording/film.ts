@@ -1,4 +1,4 @@
-import { minutesFromStart } from "@/lib/time/countdown";
+import { daysToStart, minutesFromStart } from "@/lib/time/countdown";
 import { formatLateTime } from "@/lib/time/lagos";
 
 // Short lines about a film and a showing, used on cards.
@@ -11,10 +11,12 @@ export function filmMeta(film: { runtimeMin: number | null; rating: string | nul
   return [film.runtimeMin ? runtimeText(film.runtimeMin) : null, film.rating].filter(Boolean).join(" · ") || "Runtime not listed";
 }
 
-/** "in 15 min", "in 1 h 35 min", and "now" in the last minute: how long until a showing that has not started. */
+/** "in 15 min", "in 1 h 35 min", "now" in the last minute, "tomorrow" or "in 8 days" a day or more out: how long until a showing that has not started. */
 export function shortCountdown(at: string, now: string): string {
   const { minutes } = minutesFromStart(at, now);
   if (minutes === 0) return "now";
+  const days = daysToStart(at, now);
+  if (days !== null) return days === 1 ? "tomorrow" : `in ${days} days`;
   const hours = Math.floor(minutes / 60);
   return hours === 0 ? `in ${minutes} min` : minutes % 60 === 0 ? `in ${hours} h` : `in ${hours} h ${minutes % 60} min`;
 }

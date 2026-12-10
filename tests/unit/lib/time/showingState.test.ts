@@ -65,7 +65,8 @@ describe("countdown wording (SPEC §3)", () => {
     expect(countdown(START, at("+00:30:01"))).toBeNull();
   });
 
-  it("counts long waits in hours and minutes", () => {
-    expect(countdown(START, at("-26:05:00"))).toBe("Starts in 26 h 5 min");
+  it("counts waits under a day in hours and minutes, and a day or more in Lagos calendar days (D-203)", () => {
+    expect(countdown(START, at("-23:59:00"))).toBe("Starts in 23 h 59 min");
+    expect(countdown(START, at("-26:05:00"))).toBe("Starts tomorrow");
   });
 });

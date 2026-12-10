@@ -2,6 +2,13 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 10 Dec 2026 (afternoon, Lagos) — a countdown a day or more out says days (D-203); sold-out pick page (D-202)
+
+- **Found:** Doomsday's 12:30 PM on Fri 18 Dec said "Starts in 191 h 30 min" in its sheet (seen while drawing the sold-out options).
+- **Changed:** `daysToStart` in `src/lib/time/countdown.ts`, used by `countdownParts`, `shortCountdown` and `spokenCountdown`: from 24 h out, Lagos days to the evening the show is listed under ("Starts tomorrow", "Starts in 8 days"); the sentence a screen reader hears no longer says "tomorrow" twice.
+- **Checked:** new cases seen red (6 failed) then green; 3 tests that pinned hour wording for long waits changed on purpose (D-203); `tests/unit/lib` 678 passed; typecheck; lint. /code-review medium --fix: 7 findings, 2 fixed by it (double "tomorrow", doc comment), late shows fixed after (count to the listed evening), 4 left (the 24 h cut-off is D-203's choice; three copies of the wording and a recomputed gap are a refactor).
+- **Sold-out pick page:** `mockup/sold-out/index.html`, four looks (A quiet note, B tag on top, C sticker, D empty slot) rendered on the real Doomsday page with Filmhouse's real Sold Out times, light and dark; no sideways scroll at 390 and 1280 px; opened in Dia. Waiting for Chime's pick. The Filmhouse hand check (D-202) runs alongside.
+
 ## 10 Dec 2026 (midday, Lagos) — every booking link lands on its showing (D-201)
 
 - **Asked:** Chime: Doomsday at Filmhouse, Fri 18 Dec 12:30 PM, opened Filmhouse's "Please select the location to view available showtimes"; "make sure every link is actually working … Not only on Doomsday, on every single show"; sold-out times shown as sold out.
