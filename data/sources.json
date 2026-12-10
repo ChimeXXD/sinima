@@ -615,7 +615,7 @@
       "cinemaPages": {
         "magnificent-ikorodu-road": "https://magnificentcinemas.com/review.html"
       },
-      "notes": "15 Nov 2026 (D-77): cleared. Headless browser under our bot name showed the times with Book Now links. 15 Nov 2026: 4 KB page, no times in the HTML; likely script-built. Try the headless-browser route (D-77). Terms not read yet. 17 Nov 2026 (D-125): read live by scripts/sources/magnificent.ts: review.html (\"Movies and showtimes\") rendered twice, each day's tab (data-d) clicked; the pressed tab must be that day. Its Book buttons are not links, so no booking links. Live 02:06 UTC: 34 + 34. Left Lagocine."
+      "notes": "15 Nov 2026 (D-77): cleared. Headless browser under our bot name showed the times with Book Now links. 15 Nov 2026: 4 KB page, no times in the HTML; likely script-built. Try the headless-browser route (D-77). Terms not read yet. 17 Nov 2026 (D-125): read live by scripts/sources/magnificent.ts: review.html (\"Movies and showtimes\") rendered twice, each day's tab (data-d) clicked; the pressed tab must be that day. Its Book buttons are not links, so no booking links. Live 02:06 UTC: 34 + 34. Left Lagocine. 10 Dec 2026 (D-201): each time's button carries data-sid and a tap opens book.php?s=<sid>, that showing's booking page, so that address is now its booking link."
     },
     {
       "id": "nova",

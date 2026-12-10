@@ -509,13 +509,13 @@
       "address": null,
       "geo": null,
       "website": "https://cinemaxthc.ng/",
-      "bookingHost": "cinemaxthc.ng",
+      "bookingHost": null,
       "lagocinePage": "https://lagocine.com/cinema/thc-agege/",
       "listedOnLagocine": true,
       "sourceUrls": [
         "https://lagocine.com/cinemas/"
       ],
-      "notes": "15 Nov 2026: has its own showtimes page (found through Lagocine's cinema page); see data/sources.json."
+      "notes": "15 Nov 2026: has its own showtimes page (found through Lagocine's cinema page); see data/sources.json. 10 Dec 2026 (D-201): no online booking. Its site's Book Now says \"Online booking not available. Kindly proceed to the Cinema to book over the Counter\", so bookingHost is null and its times say tickets at the sinima."
     },
     {
       "id": "viva-ikeja",

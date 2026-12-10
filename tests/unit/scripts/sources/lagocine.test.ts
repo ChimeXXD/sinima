@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseLagocineCinema, parseLagocineDay, publicBookingPage } from "../../../../scripts/sources/lagocine";
+import { FILMHOUSE_LOCATIONS } from "../../../../src/lib/data/bookingPage";
 
 // Real pages saved on 11 Nov 2026 and cut down (D-24). Counts were taken from the saved pages
 // with a separate script, not from the parser.
@@ -49,8 +50,9 @@ describe("parseLagocineDay", () => {
       startsAt: "2026-11-11T09:00:00Z",
       format: "IMAX 2D",
       // Lagocine links into Filmhouse's checkout (".../circlemall/select-tickets?showtime=…"); since D-194 the
-      // link is cut back to the film's public showtimes page for the day (rule 5).
-      bookingUrl: "https://www.filmhouseng.com/movies/ramayana-2026/showtimes/2026-11-11",
+      // link is cut back to the film's public showtimes page for the day (rule 5), keeping the cinema
+      // (D-201: without ?location= Filmhouse's page says "Please select a location").
+      bookingUrl: "https://www.filmhouseng.com/movies/ramayana-2026/showtimes/2026-11-11?location=circlemall",
     });
     expect(count(page.showings.map((s) => s.format))).toEqual({ null: 301, "2D": 43, "IMAX 2D": 7, MX4D: 2 });
     expect(page.showings.filter((s) => s.bookingUrl !== null)).toHaveLength(207);
@@ -140,23 +142,39 @@ describe("an opening day sold ahead", () => {
     expect(of(/DUNE/).find((row) => row.cinemaId === "filmhouse-circle-mall")).toMatchObject({ startsAt: "2026-12-18T09:30:00Z", format: "IMAX 2D" });
   });
 
-  it("cuts each Filmhouse checkout link back to the film's public showtimes page for that day (rule 5)", () => {
-    const links = new Set(page.showings.map((row) => row.bookingUrl));
-    expect([...links].sort()).toEqual([
+  it("cuts each Filmhouse checkout link back to the film's public showtimes page for that day and cinema (rule 5, D-201)", () => {
+    const films = new Set(page.showings.map((row) => row.bookingUrl?.replace(/\?.*$/, "")));
+    expect([...films].sort()).toEqual([
       "https://www.filmhouseng.com/movies/avengersdoomsday-2026/showtimes/2026-12-18",
       "https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18",
     ]);
+    // Each link opens its own Filmhouse: the same location slugs the hand check uses (D-200).
+    const { locations } = JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data/filmhouse-checked.json"), "utf8")) as { locations: Record<string, string> };
+    for (const row of page.showings) expect(row.bookingUrl).toMatch(new RegExp(`\\?location=${locations[row.cinemaId]}$`));
   });
 });
 
 describe("publicBookingPage", () => {
-  it("cuts a Filmhouse checkout or seat-plan link to the showtimes page, keeping the day", () => {
-    expect(publicBookingPage("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18/circlemall/select-tickets?showtime=QWpz")).toBe("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18");
-    expect(publicBookingPage("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18/lekki/seat-plan")).toBe("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18");
+  it("cuts a Filmhouse checkout or seat-plan link to the showtimes page, keeping the day and the cinema (D-201)", () => {
+    expect(publicBookingPage("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18/circlemall/select-tickets?showtime=QWpz")).toBe("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18?location=circlemall");
+    expect(publicBookingPage("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18/lekki/seat-plan")).toBe("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18?location=lekki");
+    // No cinema in the path: the day's page as before.
+    expect(publicBookingPage("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18/select-tickets?showtime=1")).toBe("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18");
   });
   it("cuts any spelling of Filmhouse's host, and drops a checkout link it can't make a page from", () => {
-    expect(publicBookingPage("https://filmhouseng.com/movies/x/showtimes/2026-12-18/lekki/select-tickets?showtime=1")).toBe("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18");
+    expect(publicBookingPage("https://filmhouseng.com/movies/x/showtimes/2026-12-18/lekki/select-tickets?showtime=1")).toBe("https://www.filmhouseng.com/movies/x/showtimes/2026-12-18?location=lekki");
     expect(publicBookingPage("https://www.filmhouseng.com/lekki/select-tickets?showtime=1")).toBeNull();
+  });
+  it("gives a showtimes page already cut without its cinema that cinema's location, when the cinema is known (D-201)", () => {
+    const bare = "https://www.filmhouseng.com/movies/avengersdoomsday-2026/showtimes/2026-12-18";
+    expect(publicBookingPage(bare, "filmhouse-surulere")).toBe(`${bare}?location=surulere`);
+    expect(publicBookingPage(`${bare}?location=lekki`, "filmhouse-surulere")).toBe(`${bare}?location=lekki`);
+    expect(publicBookingPage(bare, "genesis-maryland")).toBe(bare);
+    expect(publicBookingPage(bare)).toBe(bare);
+  });
+  it("names the same location for each Filmhouse as the hand check does (D-200)", () => {
+    const { locations } = JSON.parse(readFileSync(join(import.meta.dirname, "../../../../data/filmhouse-checked.json"), "utf8")) as { locations: Record<string, string> };
+    expect(FILMHOUSE_LOCATIONS).toEqual(locations);
   });
   it("leaves every other link as it is, and nothing as nothing", () => {
     expect(publicBookingPage("https://ticketing.eu.veezi.com/purchase/123?siteToken=abc")).toBe("https://ticketing.eu.veezi.com/purchase/123?siteToken=abc");

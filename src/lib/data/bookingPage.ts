@@ -6,14 +6,38 @@
 // refresh scripts can run it under plain Node.
 
 const CHECKOUT = /\/(?:select-tickets|seat-plan|select-guest|select-movie)(?:\/|$)/;
-const SHOWTIMES = /^\/movies\/([^/]+)\/showtimes\/(\d{4}-\d{2}-\d{2})(?:\/|$)/;
+// The checkout path names the cinema after the day (".../2026-12-18/surulere/select-tickets").
+const SHOWTIMES = /^\/movies\/([^/]+)\/showtimes\/(\d{4}-\d{2}-\d{2})(?:\/([a-z0-9-]+))?(?:\/|$)/;
 
-/** The link as given, cut back to the film's showtimes page when it leads into Filmhouse's checkout; null if it can't be. */
-export function publicBookingPage(url: string | null): string | null {
+/** Each Filmhouse's `?location=` on filmhouseng.com, as its checkout paths and the hand check name it (D-200, D-201). */
+export const FILMHOUSE_LOCATIONS: Readonly<Record<string, string>> = {
+  "filmhouse-lekki-imax": "lekki",
+  "filmhouse-surulere": "surulere",
+  "filmhouse-circle-mall": "circlemall",
+  "filmhouse-ikota": "ikota",
+  "filmhouse-palms-lekki": "palmslekki",
+  "filmhouse-oniru": "oniru",
+  "filmhouse-landmark": "landmark",
+};
+
+/**
+ * The link as given, cut back to the film's showtimes page when it leads into Filmhouse's checkout; null if it can't be.
+ * The page keeps the cinema as `?location=`: without it Filmhouse says "Please select a location to view available
+ * showtimes" and lists none (seen 10 Dec 2026). A showtimes page already cut without one (rows kept from an older
+ * read, D-119) takes the location of `cinemaId`, when given.
+ */
+export function publicBookingPage(url: string | null, cinemaId?: string): string | null {
   if (url === null || !URL.canParse(url)) return url;
   const parsed = new URL(url);
   const host = parsed.hostname.replace(/^www\./, "");
-  if (host !== "filmhouseng.com" || !CHECKOUT.test(parsed.pathname)) return url;
+  if (host !== "filmhouseng.com") return url;
+  if (!CHECKOUT.test(parsed.pathname)) {
+    const known = cinemaId !== undefined && Object.hasOwn(FILMHOUSE_LOCATIONS, cinemaId) ? FILMHOUSE_LOCATIONS[cinemaId] : undefined;
+    const bare = SHOWTIMES.exec(parsed.pathname);
+    return known && bare && !bare[3] && parsed.search === "" ? `https://www.filmhouseng.com/movies/${bare[1]}/showtimes/${bare[2]}?location=${known}` : url;
+  }
   const page = SHOWTIMES.exec(parsed.pathname);
-  return page ? `https://www.filmhouseng.com/movies/${page[1]}/showtimes/${page[2]}` : null;
+  if (!page) return null;
+  const location = page[3] && !CHECKOUT.test(`/${page[3]}`) ? `?location=${page[3]}` : "";
+  return `https://www.filmhouseng.com/movies/${page[1]}/showtimes/${page[2]}${location}`;
 }

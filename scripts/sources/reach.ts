@@ -8,6 +8,7 @@
 import * as cheerio from "cheerio";
 import type { RenderText, Tapped } from "./browser.ts";
 import { presaleDays } from "../../src/lib/data/coming.ts";
+import { eveningDayKey } from "../../src/lib/time/lagos.ts";
 import { clock12, isoDay, lagosDay, MONTH_ORDINAL, monthOrdinal, shortMonth, shortWeekday, showStart, type Day } from "./dates.ts";
 import { clean, type RawShowing, type Reader } from "./raw.ts";
 import { readEachDay } from "./tabbed.ts";
@@ -227,6 +228,16 @@ export const readReach: Reader = async ({ now, days, renderText, pages, names = 
   await bookingLinks(renderText, dated, notes);
   const ahead = await readAhead(renderText, { now, days, pages, names, openings }, notes);
   const all = ahead.length > 0 ? [...read, { showings: ahead, builtAt: null }] : read;
+  // A showing with no booking page of its own links its film page opened on the evening it is listed
+  // under; the bare film page opens on today (D-201).
+  for (const showing of all.flatMap((page) => page.showings)) {
+    if (showing.bookingUrl === null) continue;
+    const url = new URL(showing.bookingUrl);
+    if (FILM_PAGE.test(url.pathname) && url.search === "") {
+      url.searchParams.set("date", eveningDayKey(showing.startsAt));
+      showing.bookingUrl = url.href;
+    }
+  }
   return notes.length > 0 ? all.map((page, i) => (i === 0 ? { ...page, notes: [...(page.notes ?? []), ...notes] } : page)) : all;
 };
 

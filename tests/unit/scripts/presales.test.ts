@@ -73,8 +73,20 @@ describe("presales in the pipeline (D-194)", () => {
     const checked = validateShowtimes(old);
     expect(checked.ok).toBe(true);
     if (!checked.ok) return;
-    expect(checked.file.showings[0]!.bookingUrl).toBe("https://www.filmhouseng.com/movies/agbara-2026/showtimes/2026-11-24");
-    expect(checked.file.presales![0]!.bookingUrl).toBe("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18");
+    expect(checked.file.showings[0]!.bookingUrl).toBe("https://www.filmhouseng.com/movies/agbara-2026/showtimes/2026-11-24?location=circlemall");
+    expect(checked.file.presales![0]!.bookingUrl).toBe("https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18?location=circlemall");
+  });
+
+  it("adds the cinema to a Filmhouse showtimes link kept from an older read without one (D-201)", () => {
+    const { file } = build();
+    const old = structuredClone(file);
+    const at = old.presales!.findIndex((row) => row.cinemaId.startsWith("filmhouse-"));
+    expect(at).toBeGreaterThanOrEqual(0);
+    const row = old.presales![at]!;
+    row.bookingUrl = "https://www.filmhouseng.com/movies/dunepartthree-2026/showtimes/2026-12-18";
+    const checked = validateShowtimes(old);
+    expect(checked.ok).toBe(true);
+    if (checked.ok) expect(checked.file.presales![at]!.bookingUrl).toMatch(/\/showtimes\/2026-12-18\?location=[a-z]+$/);
   });
 
   it("checks each presale as it checks a showing: a link off the cinema's own site is removed", () => {

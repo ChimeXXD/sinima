@@ -247,8 +247,9 @@ export function validateShowtimes(input: unknown, options: ValidateOptions = {})
     showing.bookingUrl ??= null;
     showing.price ??= null;
     if (typeof showing.bookingUrl === "string") {
-      const cut = publicBookingPage(showing.bookingUrl);
-      if (cut !== showing.bookingUrl) log.push(`Cut the booking link of showing ${String(showing.id)} back from the cinema's checkout (rule 5)`);
+      const cut = publicBookingPage(showing.bookingUrl, typeof showing.cinemaId === "string" ? showing.cinemaId : undefined);
+      if (cut !== null && cut.startsWith(`${showing.bookingUrl}?location=`)) log.push(`Added the cinema to the booking link of showing ${String(showing.id)} (D-201)`);
+      else if (cut !== showing.bookingUrl) log.push(`Cut the booking link of showing ${String(showing.id)} back from the cinema's checkout (rule 5)`);
       showing.bookingUrl = cut;
     }
     if (showing.bookingUrl !== null) {

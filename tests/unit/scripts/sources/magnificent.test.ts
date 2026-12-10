@@ -7,7 +7,7 @@ import { fakeTabs } from "./tabbed";
 // Magnificent's "Movies and showtimes" page (review.html, D-125), built by script: a tab per day
 // (data-d="2026-11-18"), the day's name ("Wednesday 18 November") and each film's times with
 // their cinema. Rendered on 17 Nov 2026 (02:45 in Lagos) through politeBrowser after clicking the
-// 17th, then the 18th, and cut down (D-24). Its "Book" buttons are not links, so none is kept.
+// 17th, then the 18th, and cut down (D-24). A time's button opens book.php?s=<data-sid> (D-201).
 const fixture = (name: string) => readFileSync(join(import.meta.dirname, `../../../fixtures/magnificent/${name}`), "utf8");
 const TODAY = fixture("2026-11-17-review-17.html");
 const TOMORROW = fixture("2026-11-17-review-18.html");
@@ -17,10 +17,14 @@ const nov18 = { year: 2026, month: 11, day: 18 };
 const parse = (html: string, day = nov17) => parseMagnificent(html, { cinemaId: "magnificent-ikorodu-road", day, origin: "https://magnificentcinemas.com" });
 
 describe("parseMagnificent", () => {
-  it("reads the day's 34 times into UTC, with no booking link", () => {
+  it("reads the day's 34 times into UTC, each with the booking page its button opens", () => {
     const rows = parse(TODAY);
     expect(rows).toHaveLength(34);
-    expect(rows[0]).toEqual({ cinemaId: "magnificent-ikorodu-road", filmTitle: "TELE X ZIKORA", rating: null, startsAt: "2026-11-17T09:00:00Z", format: null, bookingUrl: null });
+    const sid = /data-sid="(\d+)"/.exec(TODAY)![1];
+    expect(rows[0]).toEqual({ cinemaId: "magnificent-ikorodu-road", filmTitle: "TELE X ZIKORA", rating: null, startsAt: "2026-11-17T09:00:00Z", format: null, bookingUrl: `https://magnificentcinemas.com/book.php?s=${sid}` });
+    expect(new Set(rows.map((r) => r.bookingUrl)).size).toBe(34);
+    // A button with no showing number (the site sends none for 0) has no booking page.
+    expect(parse(TODAY.replace(/data-sid="\d+"/, 'data-sid="0"'))[0]!.bookingUrl).toBeNull();
     expect(rows.filter((r) => r.filmTitle === "Dear Ajayi").map((r) => r.startsAt)).toEqual(["2026-11-17T14:00:00Z", "2026-11-17T16:00:00Z", "2026-11-17T19:00:00Z"]);
     expect(parse(TOMORROW, nov18)).toHaveLength(34);
   });

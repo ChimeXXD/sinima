@@ -2,6 +2,16 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 10 Dec 2026 (midday, Lagos) — every booking link lands on its showing (D-201)
+
+- **Asked:** Chime: Doomsday at Filmhouse, Fri 18 Dec 12:30 PM, opened Filmhouse's "Please select the location to view available showtimes"; "make sure every link is actually working … Not only on Doomsday, on every single show"; sold-out times shown as sold out.
+- **Audit (Chime's Chrome, one real link per pattern, 1,649 rows in `data/live/showtimes.json` of 05:17Z):** broken: Filmhouse via Lagocine (198, no `?location=`); weak: Viva/Nova film-page fallbacks (184, open on today); wrong: THC (sheet said "Book on THC's site", its site says online booking is not available); missing: Magnificent (135, no link though each time opens `book.php?s=<sid>`). Right: Genesis, EbonyLife, Silverbird, Filmworld, Viva/Nova `/book/`, the hand-checked Filmhouse links. With `?location=surulere`, Filmhouse's 18 Dec Doomsday page listed 8 times, 7 "Sold Out" (12:30 PM included).
+- **Changed:** `bookingPage.ts` keeps the checkout path's cinema as `?location=`; `reach.ts` gives a remaining film-page link `?date=<evening listed under>`; `magnificent.ts` links `book.php?s=<data-sid>`; THC `bookingHost` null; DATA.md and sources.json notes (by the review).
+- **Checked:** lagocine test seen red without the fix (1 failed: "keeps the booking link and format when the page gives them"), then green; reach (new late-show test), magnificent, presales tests changed on purpose for D-201. Full unit suite 85 files, 1,068 passed; typecheck; lint (0 errors); `npm run build` passed. /code-review medium --fix: no behaviour bugs; fixed stale docs/notes and an import; Magnificent vs rule 5 kept (reasoning in D-201).
+- **Verifier (proof:verifier):** PASS on all 5 criteria; its gaps: kept rows keep bare links (fixed: the validator gives a bare Filmhouse showtimes link its cinema from `FILMHOUSE_LOCATIONS`, tests in lagocine and presales, the map checked equal to the hand check's); D-199 (b) wording (noted in D-201). The build validates `data/live`, so a deploy fixes live Filmhouse links: validator run over the 05:17Z file, 198 of 423 without a cinema before, 0 after; Lekki IMAX's 18 Dec Doomsday link opened in Chrome on the right cinema (12:30 PM Sold Out).
+- **Not verified:** Viva/Nova `?date=`, Magnificent links and THC's wording reach the live site only with the 16:17 Lagos refresh (they come from the readers and the live file's cinema list). Ozone and Sky (Lagocine, no link) still open their showtimes page on today.
+- **Next:** sold-out times (O-25): which sites mark them (Filmhouse "Sold Out", only by hand; Viva/Nova grey out a time, no word; Veezi not seen yet), then the look for Chime to pick.
+
 ## 25 Nov 2026 (afternoon, Lagos) — Filmhouse checked by hand: every day on sale and its Closed times (D-200)
 
 - **Asked:** Chime: Filmhouse showing one day "doesn't make sense … people might just leave our site … Filmhouse is currently the most popular cinema … all the times of 18th of December are all sold out. So we need to prioritize Filmhouse … you are the one that will do the manual stuff". Offered three ways (hand check / Chime types / wait for Filmhouse); picked "I check by hand".

@@ -139,7 +139,16 @@ describe("readReach", () => {
     expect(asked.slice(4).length).toBeGreaterThan(0);
     expect(asked.slice(4).every((url) => /\/movies\/[0-9a-f-]{36}\?date=2026-11-1[78]$/.test(url))).toBe(true);
     expect(rows.filter((r) => r.cinemaId === "ozone-yaba")).toHaveLength(40);
+    // No film page answered (none is served here), so every link is a film page opened on its row's evening (D-201).
+    for (const row of rows) expect(row.bookingUrl).toMatch(/\/movies\/[0-9a-f-]{36}\?date=2026-11-1[78]$/);
     expect(rows.filter((r) => r.cinemaId === "sky-sangotedo" && r.startsAt.startsWith("2026-11-18"))).toHaveLength(21);
+  });
+
+  it("opens a late show's film page on the evening it is listed under, not the next calendar day (D-201)", async () => {
+    const late = fixture("reachcinema/2026-11-17-ozone.html").replace(">08:10 PM<", ">12:10 AM<");
+    const { read } = run({ [`${OZONE}&date=Tue+Nov+17+2026`]: late });
+    const row = (await read).flatMap((page) => page.showings).find((r) => r.filmTitle === "Clayface" && r.startsAt === "2026-11-17T23:10:00Z");
+    expect(row?.bookingUrl).toMatch(/\?date=2026-11-17$/);
   });
 
   it("fails when a cinema shows nothing on any day read, rather than emptying it silently", async () => {
@@ -201,7 +210,8 @@ describe("readReach", () => {
     // 18th read, 19th empty: neither opening goes on to the 20th.
     expect(asked.filter((url) => !url.includes("/movies/"))).toEqual([`${OZONE}&date=Tue+Nov+17+2026`, `${OZONE}&date=Wed+Nov+18+2026`, `${OZONE}&date=Thu+Nov+19+2026`]);
     expect(ahead).toHaveLength(20);
-    expect(ahead.every((row) => /^https:\/\/[^/]+\/movies\/[0-9a-f-]{36}$/.test(row.bookingUrl ?? ""))).toBe(true);
+    // Each keeps its film page, opened on its own day so the times shown are that day's (D-201).
+    expect(ahead.every((row) => /^https:\/\/[^/]+\/movies\/[0-9a-f-]{36}\?date=2026-11-18$/.test(row.bookingUrl ?? ""))).toBe(true);
     // Film pages are opened only for the days read, never for the 18th's rows read ahead.
     expect(asked.filter((url) => url.includes("/movies/")).every((url) => url.endsWith("?date=2026-11-17"))).toBe(true);
     expect(read.flatMap((page) => page.notes ?? []).join(" ")).not.toMatch(/stopped reading ahead/);
