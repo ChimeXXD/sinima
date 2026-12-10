@@ -168,6 +168,119 @@
       "notes": "D-200 (Chime, 25 Nov 2026): Filmhouse's times for films on sale before they open, checked by hand on Filmhouse's own site when Chime asks, because CINEsync answers our bot with 403 and the bot never works around a block (rule 6). The reader (scripts/sources/checked.ts) reads data/filmhouse-checked.json only. Its rows are as old as the check (checkedAt), outrank Lagocine for the cinema, film and evening they cover while under two Lagos days old, and carry Filmhouse's \"Closed\" mark."
     },
     {
+      "id": "nova-checked",
+      "name": "Nova's site (checked by hand)",
+      "owner": "Nova Cinemas (Novare)",
+      "homepage": "https://novacinemang.com/",
+      "listingUrlPattern": "https://novacinemang.com/movies/<film id>?date=<yyyy-mm-dd>",
+      "method": "hand-checked",
+      "status": "cleared",
+      "robots": {
+        "checkedAt": "2026-11-15",
+        "allowsListing": true,
+        "quote": "No robots.txt (404)"
+      },
+      "terms": {
+        "url": null,
+        "checkedAt": "2026-12-10",
+        "allowsAutomated": null,
+        "quote": "No terms page; the Terms of Service link points back to the home page (15 Nov 2026)."
+      },
+      "permission": {
+        "askedAt": null,
+        "repliedAt": null,
+        "summary": "Not asked: a person reads the public film pages in a browser, as a visitor does. Nothing here fetches the site."
+      },
+      "rateLimit": {
+        "minSecondsBetweenRequests": 5,
+        "maxRunsPerDay": null
+      },
+      "daysAhead": null,
+      "cinemaIds": [
+        "nova-lagos",
+        "nova-abuja"
+      ],
+      "cinemaPages": {
+        "nova-lagos": "https://novacinemang.com/showtimes?cinemaId=nov-d419ab98",
+        "nova-abuja": "https://novacinemang.com/showtimes?cinemaId=nov-f76e616e"
+      },
+      "notes": "D-206 (Chime, 10 Dec 2026: \"everything that can be read by hand, read it by hand. Just make sure all the cinemas are on this site\"): coming films' times read by hand on each film's own page (<site>/movies/<id>?date=<day>, every cinema of the chain on one page), because the sites' day pages stop a week out. The file is data/reach-checked.json (one for the platform); this source reads its own cinemas, whose site is the origin of their page here. Redone when Chime asks. A time with the site's own \"Sold out\" label is stored as Closed (D-202)."
+    },
+    {
+      "id": "ozone-checked",
+      "name": "Ozone's site (checked by hand)",
+      "owner": "Ozone Cinemas",
+      "homepage": "https://ozone.reachcinema.io/",
+      "listingUrlPattern": "https://ozone.reachcinema.io/movies/<film id>?date=<yyyy-mm-dd>",
+      "method": "hand-checked",
+      "status": "cleared",
+      "robots": {
+        "checkedAt": "2026-11-15",
+        "allowsListing": true,
+        "quote": "robots.txt returns 200 with no rule for User-agent: * (read for ozone.reachcinema.io)"
+      },
+      "terms": {
+        "url": null,
+        "checkedAt": "2026-12-10",
+        "allowsAutomated": null,
+        "quote": "No terms page; the Terms of Service link points back to the home page (15 Nov 2026)."
+      },
+      "permission": {
+        "askedAt": null,
+        "repliedAt": null,
+        "summary": "Not asked: a person reads the public film pages in a browser, as a visitor does. Nothing here fetches the site."
+      },
+      "rateLimit": {
+        "minSecondsBetweenRequests": 5,
+        "maxRunsPerDay": null
+      },
+      "daysAhead": null,
+      "cinemaIds": [
+        "ozone-yaba"
+      ],
+      "cinemaPages": {
+        "ozone-yaba": "https://ozone.reachcinema.io/"
+      },
+      "notes": "D-206 (Chime, 10 Dec 2026: \"everything that can be read by hand, read it by hand. Just make sure all the cinemas are on this site\"): coming films' times read by hand on each film's own page (<site>/movies/<id>?date=<day>, every cinema of the chain on one page), because the sites' day pages stop a week out and Ozone answers our bot with 403 (D-127). The file is data/reach-checked.json (one for the platform); this source reads its own cinemas, whose site is the origin of their page here. Redone when Chime asks. A time with the site's own \"Sold out\" label is stored as Closed (D-202)."
+    },
+    {
+      "id": "viva-checked",
+      "name": "Viva's site (checked by hand)",
+      "owner": "Viva Cinemas",
+      "homepage": "https://web.vivacinemas.com/",
+      "listingUrlPattern": "https://web.vivacinemas.com/movies/<film id>?date=<yyyy-mm-dd>",
+      "method": "hand-checked",
+      "status": "cleared",
+      "robots": {
+        "checkedAt": "2026-11-15",
+        "allowsListing": true,
+        "quote": "No robots.txt (404)"
+      },
+      "terms": {
+        "url": null,
+        "checkedAt": "2026-12-10",
+        "allowsAutomated": null,
+        "quote": "No terms page; the Terms of Service link points back to the home page (15 Nov 2026)."
+      },
+      "permission": {
+        "askedAt": null,
+        "repliedAt": null,
+        "summary": "Not asked: a person reads the public film pages in a browser, as a visitor does. Nothing here fetches the site."
+      },
+      "rateLimit": {
+        "minSecondsBetweenRequests": 5,
+        "maxRunsPerDay": null
+      },
+      "daysAhead": null,
+      "cinemaIds": [
+        "viva-ikeja"
+      ],
+      "cinemaPages": {
+        "viva-ikeja": "https://web.vivacinemas.com/showtimes?cinemaId=viv-27fd41dc"
+      },
+      "notes": "D-206 (Chime, 10 Dec 2026: \"everything that can be read by hand, read it by hand. Just make sure all the cinemas are on this site\"): coming films' times read by hand on each film's own page (<site>/movies/<id>?date=<day>, every cinema of the chain on one page), because the sites' day pages stop a week out. The file is data/reach-checked.json (one for the platform); this source reads its own cinemas, whose site is the origin of their page here. Redone when Chime asks. A time with the site's own \"Sold out\" label is stored as Closed (D-202)."
+    },
+    {
       "id": "genesis",
       "name": "Genesis's site",
       "owner": "Genesis Deluxe Cinemas",

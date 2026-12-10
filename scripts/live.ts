@@ -16,7 +16,7 @@ import { readBluePictures } from "./sources/bluepictures.ts";
 import type { RenderText } from "./sources/browser.ts";
 import { genesisReader, MAX_FILM_PAGES } from "./sources/genesis.ts";
 import { readEbonyLife } from "./sources/ebonylife.ts";
-import { readChecked } from "./sources/checked.ts";
+import { readChecked, readReachChecked } from "./sources/checked.ts";
 import { readFilmhouseHome } from "./sources/filmhouse.ts";
 import { readGrand } from "./sources/grand.ts";
 import { lagocineHasFilms, parseLagocineDay } from "./sources/lagocine.ts";
@@ -131,6 +131,10 @@ export const READERS: Record<string, Reader> = {
   "filmhouse-home": readFilmhouseHome,
   // Filmhouse's own times for coming films, checked by hand on its site (D-200): a file in the repo, no network.
   "filmhouse-checked": readChecked,
+  // Nova's, Ozone's and Viva's coming films, read by hand on each film's own page (D-206): one file, each its own cinemas.
+  "nova-checked": readReachChecked,
+  "ozone-checked": readReachChecked,
+  "viva-checked": readReachChecked,
 };
 
 /** A run with no browser (tests, or no reader that needs one) refuses a page built by script. */

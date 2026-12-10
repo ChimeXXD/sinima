@@ -116,7 +116,7 @@ describe("two cities (D-120)", () => {
       "silverbird-sec": ["silverbird"],
       "silverbird-jabi": ["silverbird"],
       "genesis-ceddi-plaza": ["genesis"],
-      "nova-abuja": ["nova"],
+      "nova-abuja": ["nova-checked", "nova"], // its own site, read by hand for coming films (D-206)
       "jays-kuje": [],
     });
   });

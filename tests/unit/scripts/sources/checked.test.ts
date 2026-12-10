@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseChecked, readChecked } from "../../../../scripts/sources/checked.ts";
+import { parseChecked, readChecked, readReachChecked } from "../../../../scripts/sources/checked.ts";
 
 // Filmhouse's times read by hand on its own site (D-200): Filmhouse's ticket system turns our bot
 // away, so a person reads each film's day pages and writes what they show into
@@ -82,5 +82,45 @@ describe("readChecked (D-200)", () => {
     const file = JSON.parse(readFileSync(join(root, "data/filmhouse-checked.json"), "utf8")) as { checkedAt: string };
     const page = parseChecked(file, new Date(Date.parse(file.checkedAt) + 3_600_000).toISOString().replace(/\.000Z$/, "Z"));
     expect(page.showings.length).toBeGreaterThan(0);
+  });
+});
+
+// D-206: Nova, Ozone, Viva and Sky checked by hand on each coming film's own page (one file for the platform).
+describe("readReachChecked", () => {
+  const DOOMSDAY = "d01cc2ba-3a93-4e73-b9c0-117c052e4f5a";
+  const reach = {
+    checkedAt: "2026-12-10T15:10:00Z",
+    films: [{ title: "Avengers: Doomsday", page: DOOMSDAY, days: { "2026-12-18": { "nova-lagos": ["11:20", "00:10"], "nova-abuja": ["14:25 Closed"], "ozone-yaba": ["12:30"] } } }],
+  };
+  const read = async (pages: Record<string, string>, file: unknown = reach) => {
+    const root = mkdtempSync(join(tmpdir(), "reach-checked-"));
+    mkdirSync(join(root, "data"));
+    writeFileSync(join(root, "data/reach-checked.json"), JSON.stringify(file));
+    const renderText = Object.assign(async () => "", { close: async () => {} });
+    return (await readReachChecked({ now: "2026-12-10T16:00:00Z", days: 5, fetchText: async () => "", renderText, pages, root }))[0]!;
+  };
+
+  it("reads only its own cinemas, each linking its film's day page on that cinema's own site", async () => {
+    const page = await read({ "nova-lagos": "https://novacinemang.com/showtimes?cinemaId=nov-d419ab98", "nova-abuja": "https://novacinemang.com/showtimes?cinemaId=nov-f76e616e" });
+    expect(page.readAt).toBe("2026-12-10T15:10:00Z");
+    expect(page.showings.map((s) => [s.cinemaId, s.startsAt, s.bookingUrl, s.closed ?? false])).toEqual([
+      ["nova-lagos", "2026-12-18T10:20:00Z", `https://novacinemang.com/movies/${DOOMSDAY}?date=2026-12-18`, false],
+      // 12:10 AM on the 18th's page is that evening's late show: early on the 19th (as the Reach reader reads day pages).
+      ["nova-lagos", "2026-12-18T23:10:00Z", `https://novacinemang.com/movies/${DOOMSDAY}?date=2026-12-18`, false],
+      ["nova-abuja", "2026-12-18T13:25:00Z", `https://novacinemang.com/movies/${DOOMSDAY}?date=2026-12-18`, true],
+    ]);
+  });
+
+  it("keeps yesterday's page's late show that starts today, and refuses a time that is not a clock time", async () => {
+    const late = { checkedAt: "2026-12-09T15:00:00Z", films: [{ ...reach.films[0], days: { "2026-12-09": { "ozone-yaba": ["19:50", "00:30"] } } }] };
+    const page = await read({ "ozone-yaba": "https://ozone.reachcinema.io/showtimes" }, late);
+    expect(page.showings.map((s) => s.startsAt)).toEqual(["2026-12-09T23:30:00Z"]);
+    expect(page.notes).toEqual(["left out 1 time on days before today"]);
+    const bad = { ...reach, films: [{ ...reach.films[0], days: { "2026-12-18": { "nova-lagos": ["25:10"] } } }] };
+    await expect(read({ "ozone-yaba": "https://ozone.reachcinema.io/showtimes" }, bad)).rejects.toThrow('"25:10" at nova-lagos on 2026-12-18 is not "HH:MM"');
+  });
+
+  it("refuses a film that is not a Reach film id", async () => {
+    await expect(read({ "ozone-yaba": "https://ozone.reachcinema.io/showtimes" }, { ...reach, films: [{ ...reach.films[0], page: "../evil" }] })).rejects.toThrow('"../evil" is not a Reach film id');
   });
 });

@@ -2,6 +2,14 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 10 Dec 2026 (evening, Lagos) — Nova, Ozone and Viva checked by hand (D-206)
+
+- **Asked:** Chime: "everything that can be read by hand, read it by hand. Just make sure all the cinemas are on this site."
+- **Read (fork, Chime's Chrome, 16:02–16:13 Lagos):** 51 Reach film pages (`<site>/movies/<film id>?date=<day>`), Doomsday and Dune, 17–24 Dec: 168 times (Nova Abuja 41 + 18, Nova Lagos 32 + 22, Ozone 47 + 3, Viva Ikeja 5 + 0), 1 sold out (Nova Abuja Fri 18 2:25 PM, its own "Sold out" label; matched Claude's own read of that page). The compact readings dropped the sold flag, so Claude re-read the four busiest of those pages: no "Sold out" label, no disabled time. Sky has film pages but no times.
+- **Changed:** `parseChecked` takes a site rule (file, film page pattern, link, late shows); `readReachChecked` for sources `nova-checked`, `ozone-checked`, `viva-checked` (one file, `data/reach-checked.json`, built from the readings by a script). The review: late shows dropped by their page's day (now by their start), every line checked, clocks over 23:59 refused, the sources' cinema pages, no Filmhouse special case.
+- **Checked:** reader tests (own cinemas only, links on each cinema's own site, sold out, late show, bad id, 25:10 refused); tests changed on purpose: the reader list and Abuja's feeds (Nova Abuja + nova-checked). Unit 1090; typecheck; lint 0 errors. Dry run of the three readers on the real file: 113 / 50 / 5 rows, every link on the cinema's own host.
+- **Not verified:** the site until data/live is rebuilt (next).
+
 ## 10 Dec 2026 (late afternoon, Lagos) — Silverbird and Filmworld's Doomsday and Dune reach Sinima; Abuja gets the films (D-205)
 
 - **Asked:** Chime: "I can't see the sticker" (answer: the 16:17 refresh carries today's marks; the 12:17 one ran before the hand check) and "is it only Filmhouse that is showing Doomsday and [Dune]? … What about the other cinemas?"
