@@ -82,6 +82,7 @@ jobs:
           git push
 
       # After the commit, so the data just read still lands. A source that keeps failing only warns
-      # on each run (D-119); after a day it fails the run, and a failed run emails the repo owner.
-      - name: Fail the run if a source has been failing for over a day
-        run: node scripts/check-sources.ts
+      # on each run (D-119), and a page file over the data budget is written anyway; a source failing
+      # for over a day, or a file over the budget, fails the run here, and a failed run emails the owner.
+      - name: Fail the run if a source has been failing for over a day or a file is over the budget
+        run: node scripts/check-live.ts
