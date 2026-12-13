@@ -79,7 +79,9 @@ export function parseFilmhouseHome(html: string, options: { now: string }): Pars
   for (const item of movies) {
     const title = clean(typeof item.movie_name === "string" ? item.movie_name : undefined);
     if (!title) return fail("a banner film has no title. Has the page layout changed?");
-    const date = item.nearest_show_times_date;
+    // An empty date is the page's way of saying "no showtimes" (DEAR AJAYI from 10 Dec 2026, when it
+    // left the programme): the same as null. Any other shape still fails, as a changed layout.
+    const date = item.nearest_show_times_date === "" ? null : item.nearest_show_times_date;
     if (date !== null && !(typeof date === "string" && DATE.test(date))) fail(`"${title}" has the showtimes date ${JSON.stringify(date)}, not yyyy-mm-dd`);
     const rating = clean(typeof item.movie_certification_short_code === "string" ? item.movie_certification_short_code : undefined);
     if (date === day) films.push({ title, runtimeMin: runtimeMinutes(item.duration), rating });

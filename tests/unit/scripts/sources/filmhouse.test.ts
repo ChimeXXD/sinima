@@ -80,6 +80,24 @@ describe("parseFilmhouseHome: coming films (D-144, D-151)", () => {
   });
 });
 
+describe("parseFilmhouseHome: a film with an empty showtimes date", () => {
+  // From 10 Dec 2026 the page gave DEAR AJAYI the date "" and every run failed on it (the refresh log
+  // said: "DEAR AJAYI" has the showtimes date "", not yyyy-mm-dd), so Filmhouse's featured and coming
+  // films went stale. An empty date means no showtimes, as null does; it must not fail the page.
+  const emptied = html.replace(/(DEAR AJAYI.*?nearest_show_times_date\\":)\\"2026-11-17\\"/, '$1\\"\\"');
+  it("reads the page, leaving that film out of today and out of coming", () => {
+    expect(emptied).not.toBe(html);
+    const page = parseFilmhouseHome(emptied, { now: NOW });
+    expect(page.featured!.films.map((film) => film.title)).toEqual(["GHOST SOLDIER", "How to Rob a Bank", "FIVE FIGURINES"]);
+    expect(page.coming!.map((film) => film.title)).not.toContain("DEAR AJAYI");
+  });
+
+  it("counts it as coming with no date when the page flags it coming soon", () => {
+    const flagged = emptied.replace(/is_coming_soon\\":false(,\\"nearest_show_times_date\\":\\"\\")/, 'is_coming_soon\\":true$1');
+    expect(parseFilmhouseHome(flagged, { now: NOW }).coming).toContainEqual({ title: "DEAR AJAYI", firstDay: null, rating: "15" });
+  });
+});
+
 describe("runtimeMinutes", () => {
   it("reads Filmhouse's runtimes, and nothing it can't read", () => {
     expect([runtimeMinutes("1h 30m"), runtimeMinutes("2h 0m"), runtimeMinutes("45m"), runtimeMinutes("2h"), runtimeMinutes(""), runtimeMinutes(null), runtimeMinutes("TBC")]).toEqual([90, 120, 45, 120, null, null, null]);
