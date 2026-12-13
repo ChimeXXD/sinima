@@ -186,6 +186,33 @@ function keptBatch(previous: ShowtimesFile | null, sourceId: string, given: Set<
   };
 }
 
+/** A read that keeps under this share of the last run's showings still ahead is treated as a failed read. */
+export const MIN_SHARE_OF_LAST_READ = 0.3;
+/** Below this many showings still ahead last run, a drop in numbers alone is not suspicious. */
+const MIN_ROWS_FOR_SHARE_CHECK = 20;
+
+/**
+ * Why a read that did not throw still looks broken, or null when it looks fine. A parser can
+ * return no rows without failing when a site renames one inner class; trusted, that read would
+ * wipe the source's cinemas and mark them freshly read. So a read is suspect when a cinema the
+ * source fed with showings still ahead in the last run (within the days asked for) now has none,
+ * or when the whole read keeps under MIN_SHARE_OF_LAST_READ of those showings. A suspect read is
+ * handled as a failed one: the last good showings are kept and the source is marked failing.
+ */
+export function suspectRead(previous: ShowtimesFile | null, sourceId: string, given: Set<string>, rows: { cinemaId: string }[], now: string, days: number): string | null {
+  if (!previous) return null;
+  const until = utcString(utcMs(now) + days * DAY);
+  const before = previous.showings.filter((row) => row.sourceId === sourceId && given.has(row.cinemaId) && row.startsAt >= now && row.startsAt < until);
+  if (before.length === 0) return null;
+  const readFor = new Set(rows.map((row) => row.cinemaId));
+  const emptied = [...new Set(before.map((row) => row.cinemaId))].filter((cinemaId) => !readFor.has(cinemaId)).sort();
+  if (emptied.length > 0) return `the read found no showings at ${emptied.join(", ")}, which had showings still ahead in the last run`;
+  if (before.length >= MIN_ROWS_FOR_SHARE_CHECK && rows.length < before.length * MIN_SHARE_OF_LAST_READ) {
+    return `the read found ${rows.length} showings, under ${Math.round(MIN_SHARE_OF_LAST_READ * 100)}% of the ${before.length} still ahead in the last run`;
+  }
+  return null;
+}
+
 /** What a kept batch kept, for the log. */
 const keptWhat = (kept: Batch) => (kept.showings.length > 0 ? "showings" : kept.featured ? "featured films" : "coming films");
 
@@ -202,6 +229,8 @@ export async function refreshLive(input: {
   const log: string[] = [];
   const batches: Batch[] = [];
   const failures: string[] = [];
+  // Network reads that worked. A hand-checked source reads a file in the repo and always works, so
+  // it is not counted: otherwise "no source could be read" could never trip, even with no network.
   let read = 0;
   let previous: ShowtimesFile | null | undefined;
   for (const source of readSources(root)) {
@@ -215,6 +244,7 @@ export async function refreshLive(input: {
     // A hand check of the cinema's own site outranks the others for what it covers (D-200).
     const handChecked = source.method === "hand-checked";
     let pages: ParsedPage[];
+    const days = source.daysAhead ?? DAYS_AHEAD;
     try {
       // Each cinema's own page on this source, for the cinemas it feeds (data/sources.json `cinemaPages`).
       const own = (map: Record<string, string> = {}) => Object.fromEntries(Object.entries(map).filter(([cinemaId]) => given.has(cinemaId)));
@@ -229,7 +259,7 @@ export async function refreshLive(input: {
         if (known === undefined || entry.firstDay < known) earliest.set(entry.filmId, entry.firstDay);
       }
       const openings = [...earliest.values()];
-      pages = await reader({ now, days: source.daysAhead ?? DAYS_AHEAD, fetchText, renderText, pages: own(source.cinemaPages), sites: own(source.bookingSites), names: own(source.pageNames), openings, root });
+      pages = await reader({ now, days, fetchText, renderText, pages: own(source.cinemaPages), sites: own(source.bookingSites), names: own(source.pageNames), openings, root });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       failures.push(message);
@@ -239,11 +269,20 @@ export async function refreshLive(input: {
       log.push(`${source.id}: could not be read (${message}); ${kept ? `kept its last good ${keptWhat(kept)} from ${kept.fetchedAt}` : "no earlier showings to keep"}`);
       continue;
     }
-    read += 1;
     for (const note of pages.flatMap((page) => page.notes ?? [])) log.push(`${source.id}: ${note}`);
     const rows = pages.flatMap((page) => page.showings);
     const kept = rows.filter((row) => given.has(row.cinemaId));
     if (kept.length < rows.length) log.push(`${source.id}: left out ${rows.length - kept.length} showings at cinemas it does not feed`);
+    // A hand check is Chime's own list: rows taken out of it are meant to go.
+    const suspect = handChecked ? null : suspectRead(previous ?? null, source.id, given, kept, now, days);
+    if (suspect) {
+      failures.push(suspect);
+      const last = keptBatch(previous ?? null, source.id, given, featuredFor, now);
+      if (last) batches.push(last);
+      log.push(`${source.id}: could not be read (${suspect}); ${last ? `kept its last good ${keptWhat(last)} from ${last.fetchedAt}` : "no earlier showings to keep"}`);
+      continue;
+    }
+    if (!handChecked) read += 1;
     const list = pages.find((page) => page.featured)?.featured;
     const featured = list && featuredFor.size > 0 ? { featured: { cinemaIds: [...featuredFor], day: list.day, titles: list.films.map((film) => film.title) } } : {};
     // Coming films (D-151) are for the cinemas the page speaks for, as its featured films are.
