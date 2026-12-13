@@ -66,12 +66,16 @@ function keyFor(film: Film, films: Film[], record: Record<string, unknown>): str
   return null;
 }
 
+/** How long one TMDB request may take. */
+export const TMDB_TIMEOUT_MS = 15_000;
+
 async function ask<T>(path: string, deps: Deps, token: string): Promise<T> {
   // TMDB gives two credentials: the long read token goes in a header, the short 32-character
   // API key goes in the address. Either works; the address is never printed.
   const isShortKey = /^[0-9a-f]{32}$/i.test(token);
   const url = isShortKey ? `${API}${path}${path.includes("?") ? "&" : "?"}api_key=${token}` : `${API}${path}`;
-  const response = await deps.fetchFn(url, { headers: { Accept: "application/json", ...(isShortKey ? {} : { Authorization: `Bearer ${token}` }) } });
+  // A request TMDB never answers must not hold the refresh job until its time limit.
+  const response = await deps.fetchFn(url, { headers: { Accept: "application/json", ...(isShortKey ? {} : { Authorization: `Bearer ${token}` }) }, signal: AbortSignal.timeout(TMDB_TIMEOUT_MS) });
   if (!response.ok) throw new Error(`TMDB answered ${response.status} for ${path.split("?")[0]}`);
   await deps.wait(GAP_MS);
   return (await response.json()) as T;

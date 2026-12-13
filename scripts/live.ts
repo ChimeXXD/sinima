@@ -224,8 +224,16 @@ export async function refreshLive(input: {
   renderText?: RenderText;
   /** The readers to run; tests give their own. */
   readers?: Record<string, Reader>;
+  /**
+   * When to stop starting new reads (ms since 1970): each source left is handled as a failed read and
+   * keeps its last good data, so the run still writes and commits before the job's time limit
+   * kills it, which would cost every source's new times. None by default.
+   */
+  deadline?: number;
+  /** The clock for `deadline`; tests give their own. */
+  clock?: () => number;
 }): Promise<{ files: Map<string, ShowtimesFile>; log: string[] }> {
-  const { now, root, fetchText, renderText = noBrowser, readers = READERS } = input;
+  const { now, root, fetchText, renderText = noBrowser, readers = READERS, deadline, clock = Date.now } = input;
   const log: string[] = [];
   const batches: Batch[] = [];
   const failures: string[] = [];
@@ -245,6 +253,15 @@ export async function refreshLive(input: {
     const handChecked = source.method === "hand-checked";
     let pages: ParsedPage[];
     const days = source.daysAhead ?? DAYS_AHEAD;
+    if (deadline !== undefined && clock() > deadline) {
+      const why = "the run's time for reading ran out before this source";
+      failures.push(why);
+      previous ??= previousLive(root);
+      const last = keptBatch(previous, source.id, given, featuredFor, now, handChecked);
+      if (last) batches.push(last);
+      log.push(`${source.id}: could not be read (${why}); ${last ? `kept its last good ${keptWhat(last)} from ${last.fetchedAt}` : "no earlier showings to keep"}`);
+      continue;
+    }
     try {
       // Each cinema's own page on this source, for the cinemas it feeds (data/sources.json `cinemaPages`).
       const own = (map: Record<string, string> = {}) => Object.fromEntries(Object.entries(map).filter(([cinemaId]) => given.has(cinemaId)));

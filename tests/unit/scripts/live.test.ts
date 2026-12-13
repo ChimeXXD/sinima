@@ -372,6 +372,22 @@ describe("refreshLive when one source fails (D-119)", () => {
     expect(log.find((line) => line.startsWith("lagocine: could not be read (the read found no showings at "))).toMatch(/kept its last good showings from 2026-11-11T07:00:00Z$/);
   });
 
+  it("stops starting reads once the run's time for reading is up, and keeps the last good data of the sources left", async () => {
+    const dir = setup();
+    const before = main((await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers })).files);
+    save(dir, before);
+    let ticks = 0;
+    const clock = () => ++ticks; // the first source starts at 1, in time; the next at 2, after the deadline
+    const { files, log } = await refreshLive({ now: LATER, root: dir, fetchText: fakeLagocine().fetchText, readers, deadline: 1, clock });
+    const after = main(files);
+    const late = log.filter((line) => line.includes("could not be read (the run's time for reading ran out before this source)"));
+    expect(late).toHaveLength(1);
+    const lateId = late[0]!.split(":")[0]!;
+    expect(after.sources.find((s) => s.id === lateId)).toMatchObject({ health: "failing", fetchedAt: NOW });
+    expect(after.sources.filter((s) => s.id !== lateId && s.health === "ok").length).toBeGreaterThan(0);
+    expect(after.showings.some((s) => s.sourceId === lateId)).toBe(true);
+  });
+
   it("treats a read that loses every showing at one cinema as failed", async () => {
     const dir = setup();
     save(dir, main((await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers })).files));

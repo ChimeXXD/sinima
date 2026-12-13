@@ -52,6 +52,14 @@ type FixtureEntry = {
 
 const DAY_MS = 86_400_000;
 
+/**
+ * How long a live run may spend starting reads. Files are written only after the last read, so a run
+ * the job's time limit kills commits nothing; sources not started by then keep their last good data
+ * instead. Reads took 13 to 17 minutes from 4 to 13 Dec 2026, and the job allows 40
+ * (.github/workflows/refresh-showtimes.yml).
+ */
+export const READ_BUDGET_MS = 20 * 60_000;
+
 /** Our bot's name and contact page, on every request (D-77). */
 const USER_AGENT = "SinimaBot/0.1 (+https://github.com/ChimeXXD/sinima)";
 
@@ -231,7 +239,7 @@ export function main(argv: string[]): number | Promise<number> {
     const rules = politeRules({ userAgent: process.env.FETCH_USER_AGENT || USER_AGENT, minGapMs: 5000, permitted: permittedSites(readSources(root)) });
     // The browser starts only if a reader needs it, and is always closed (memory is tight).
     const renderText = politeBrowser({ rules });
-    return refreshLive({ now, root, fetchText: politeFetcher({ rules }), renderText })
+    return refreshLive({ now, root, fetchText: politeFetcher({ rules }), renderText, deadline: Date.now() + READ_BUDGET_MS })
       .then(
         ({ files, log }) => writeChecked(files, log, root, `live data read at ${now}`),
         (error: unknown) => {

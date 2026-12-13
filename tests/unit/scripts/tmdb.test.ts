@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { main, type CreditsFile, type Deps } from "../../../scripts/tmdb";
+import { main, TMDB_TIMEOUT_MS, type CreditsFile, type Deps } from "../../../scripts/tmdb";
 
 const NOW = "2026-11-11T20:00:00Z";
 const films = [
@@ -59,6 +59,24 @@ describe("scripts/tmdb.ts", () => {
     expect(await main([], deps(project()))).toBe(1);
     expect(noNetwork).not.toHaveBeenCalled();
     expect(printed()).toContain("TMDB_READ_TOKEN is not set");
+  });
+
+  // A request TMDB never answered could hold the refresh job until its time limit, and cost the run.
+  it("gives every TMDB request a 15-second time limit", async () => {
+    const root = project({ "data/tmdb-overrides.json": { films: { clayface: 77 } } });
+    await main([], deps(root, { env: { TMDB_READ_TOKEN: "secret-token" }, fetchFn: fakeTmdb as unknown as typeof fetch }));
+    expect(fakeTmdb.mock.calls.length).toBeGreaterThan(0);
+    expect(fakeTmdb.mock.calls.every(([, init]) => init?.signal instanceof AbortSignal)).toBe(true);
+    expect(TMDB_TIMEOUT_MS).toBe(15_000);
+  });
+
+  it("stops at a request that times out, writing nothing, as when TMDB is down (the job then commits the showtimes)", async () => {
+    const root = project({ "data/tmdb-overrides.json": { films: { clayface: 77 } } });
+    const slow = vi.fn((url: string, init?: RequestInit) =>
+      url.includes("query=Whalefall") ? Promise.reject(new DOMException("The operation was aborted due to timeout", "TimeoutError")) : fakeTmdb(url, init),
+    );
+    await expect(main([], deps(root, { env: { TMDB_READ_TOKEN: "secret-token" }, fetchFn: slow as unknown as typeof fetch }))).rejects.toThrow(/timeout/);
+    expect(existsSync(join(root, "data/credits.json"))).toBe(false);
   });
 
   it("matches, reads keywords, runtime and the trailer, and writes data/credits.json", async () => {

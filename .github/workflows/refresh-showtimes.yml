@@ -29,7 +29,10 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Reading stops starting new sources after 20 minutes (READ_BUDGET_MS in scripts/refresh.ts), so
+    # a slow run still writes and commits well inside this limit instead of being killed with nothing
+    # committed. Reads took 13 to 17 minutes from 4 to 13 Dec 2026.
+    timeout-minutes: 40
     env:
       # Optional: with the secret, new films get their TMDB poster, runtime and trailer (D-117).
       # Only the TMDB step sees the token itself.
@@ -46,7 +49,11 @@ jobs:
 
       # Readers of listings built by script open them in a headless Chromium (D-119). The browser
       # starts only when such a reader runs, and closes at the end of the read.
+      # A failed or stuck install must not cost the run: readers that need the browser then fail and
+      # keep their last good showings, and the others still read.
       - name: Install the headless browser
+        timeout-minutes: 5
+        continue-on-error: true
         run: npx playwright install --with-deps chromium
 
       - name: Read the cleared sources, validate, write data/live/
@@ -61,6 +68,7 @@ jobs:
         # TMDB being down must not cost the showtimes just read: on a failure nothing is written
         # and the commit below still runs.
         continue-on-error: true
+        timeout-minutes: 5
         run: node scripts/tmdb.ts
         env:
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
@@ -77,9 +85,17 @@ jobs:
           git config user.name "Chimexd"
           git config user.email "55363319+ChimeXXD@users.noreply.github.com"
           git commit -m "chore(data): refresh showtimes"
-          # A push to main since checkout would refuse ours; this commit only touches data/live.
-          git pull --rebase origin main
-          git push
+          # A push to main since checkout would refuse ours; this commit only touches data/live and
+          # data/credits.json. Try three times, so one refused or dropped push doesn't lose the run.
+          for try in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            echo "Push $try of 3 failed; trying again."
+            sleep $((try * 10))
+          done
+          echo "::error::Could not push the new showtimes after 3 tries."
+          exit 1
 
       # After the commit, so the data just read still lands. A source that keeps failing only warns
       # on each run (D-119), and a page file over the data budget is written anyway; a source failing
