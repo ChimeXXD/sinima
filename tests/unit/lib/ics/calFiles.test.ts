@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { calFiles } from "@/lib/ics/calFiles";
 import { comingCal, showingCal } from "@/lib/ics/calHref";
-import { comingIn } from "@/lib/data/filmPages";
+import { comingIn, presalesIn } from "@/lib/data/filmPages";
+import { presaleData } from "@/lib/data/comingPage";
 import { loadCity, loadLater } from "@/lib/data/load";
 
 // D-160: an iPhone adds an event to Calendar only from a calendar file at a real web address (Chime's
@@ -57,5 +58,22 @@ describe.skipIf(!built)("calFiles, from the data the pages are built from", () =
       const ics = files.get(comingCal("lagos", film.id, firstDay!).slice("/cal/".length))!();
       expect(ics).toContain(`\r\nDTSTART;VALUE=DATE:${firstDay!.replace(/-/g, "")}\r\n`);
     }
+  });
+  // The rows a coming film's page offers to book ahead (D-194): on 13 Dec 2026 all 543 opened a
+  // missing page from "Add to calendar", Avengers: Doomsday's included.
+  it("has a file for every showing on sale that a coming film's page lists, in both cities", () => {
+    let checked = 0;
+    for (const city of ["lagos", "abuja"] as const) {
+      for (const { film, firstDay } of comingIn(city)) {
+        if (!firstDay) continue;
+        const data = presaleData(presalesIn(city), film.id, firstDay);
+        for (const row of data?.rows ?? []) {
+          checked += 1;
+          const cinemaId = data!.cinemas[row.cinema]!.id;
+          expect(files.has(showingCal(film.id, cinemaId, row.at).slice("/cal/".length)), `${film.id} ${cinemaId} ${row.at}`).toBe(true);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 });

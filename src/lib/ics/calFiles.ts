@@ -1,5 +1,6 @@
 import { CITIES } from "@/lib/city";
-import { comingIn } from "@/lib/data/filmPages";
+import { presaleDays } from "@/lib/data/coming";
+import { comingIn, presalesIn } from "@/lib/data/filmPages";
 import { loadCity, loadLater } from "@/lib/data/load";
 import type { ShowtimesFile } from "@/lib/data/types";
 import { buildAllDayIcs, buildIcs } from "@/lib/ics/ics";
@@ -7,9 +8,11 @@ import { comingCal, showingCal } from "@/lib/ics/calHref";
 import { SITE_URL } from "@/lib/share/meta";
 import { comingCalendar } from "@/lib/wording/coming";
 import { readOn } from "@/lib/wording/freshness";
+import { eveningDayKey } from "@/lib/time/lagos";
 
 // Build time: every calendar file the site offers (D-160), by file name under /cal/: one per showing
-// on each day a page lists, in both cities, and one per coming film's first day in each city. Each
+// on each day a page lists, in both cities, one per showing already on sale that a coming film's page
+// lists (its opening week, D-194, D-199), and one per coming film's first day in each city. Each
 // is made only when its file is written. Stamped with the data file's own time, so a build with the
 // same data writes the same files.
 
@@ -57,8 +60,12 @@ export function calFiles(): Map<string, () => string> {
   for (const city of CITIES) {
     const today = loadCity(city);
     for (const file of [today, ...loadLater(city).map((later) => later.file)]) showings(file);
+    const presales = presalesIn(city);
     for (const { film, firstDay, sinimas } of comingIn(city)) {
       if (!firstDay) continue;
+      // The rows its page lists to book ahead (presaleData): each needs its file, or "Add to calendar" 404s.
+      const window = new Set(presaleDays(firstDay));
+      showings({ ...presales, showings: presales.showings.filter((showing) => showing.filmId === film.id && window.has(eveningDayKey(showing.startsAt))) });
       const href = comingCal(city, film.id, firstDay);
       add(href, href, () => {
         const event = comingCalendar({ film: film.title, filmId: film.id, sinimas, firstDay, city, url: `${SITE_URL}/${city}/film/${film.id}` });
