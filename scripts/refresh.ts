@@ -15,7 +15,7 @@ import { EVENING_ENDS_HOUR, lagosDayKey, lagosLocalToUtc, lagosNoon, toLagos, ut
 import { assemble, permittedSites, readJson, readSources, SAMPLE_PATHS } from "./assemble.ts";
 import { comingTitle, sampleDay } from "./coming.ts";
 import { LIVE_DIR, liveBuildFiles, refreshLive } from "./live.ts";
-import { filmIdFromTitle, toSampleDays, type Batch } from "./pipeline.ts";
+import { filmIdFromTitle, SAME_FILM_HINT, toSampleDays, type Batch } from "./pipeline.ts";
 import { parseFilmhouseHome } from "./sources/filmhouse.ts";
 import { parseLagocineCinema, parseLagocineDay } from "./sources/lagocine.ts";
 import { parseVeeziSessions } from "./sources/veezi.ts";
@@ -33,6 +33,14 @@ import type { ParsedPage } from "./sources/raw.ts";
 // 20 once page files stopped storing each showing's usual id (D-156). 24 again from 24 Nov (D-193):
 // at night Lagos's file holds every showing left in five days (21.3 KB) and Vercel refused to build.
 export const DATA_FILE_LIMIT_KB = 24;
+/**
+ * Over the limit, a file is still written, with a warning, and the refresh job fails after its commit
+ * (scripts/check-live.ts), which emails the repo owner. Refusing the write instead stopped every
+ * refresh and build until code changed (24 Nov, D-193), so the site served older and older times; an
+ * opening day like Avengers: Doomsday's is when a city file is likeliest to grow. Only a file this
+ * far over is refused, as more likely broken than busy.
+ */
+export const DATA_FILE_CEILING_KB = 36;
 
 type FixtureEntry = {
   file: string; sourceId: string; page: string; cinemaId?: string; savedAt: string; sample: boolean;
@@ -43,6 +51,14 @@ type FixtureEntry = {
 };
 
 const DAY_MS = 86_400_000;
+
+/**
+ * How long a live run may spend starting reads. Files are written only after the last read, so a run
+ * the job's time limit kills commits nothing; sources not started by then keep their last good data
+ * instead. Reads took 13 to 17 minutes from 4 to 13 Dec 2026, and the job allows 40
+ * (.github/workflows/refresh-showtimes.yml).
+ */
+export const READ_BUDGET_MS = 20 * 60_000;
 
 /** Our bot's name and contact page, on every request (D-77). */
 const USER_AGENT = "SinimaBot/0.1 (+https://github.com/ChimeXXD/sinima)";
@@ -122,9 +138,9 @@ const gzipKb = (text: string) => gzipSync(text, { level: 9 }).length / 1024;
 export const pageLoads = (path: string) => !path.endsWith("showtimes.json") && !path.endsWith("/all.json");
 /** Each file's gzipped size as written, in KB. */
 const sizes = (files: Map<string, ShowtimesFile>) => new Map([...files].map(([path, file]) => [path, gzipKb(serialise(path, file))]));
-const overIn = (sized: Map<string, number>) => [...sized].filter(([path, size]) => pageLoads(path) && size > DATA_FILE_LIMIT_KB).map(([path]) => path);
+const overIn = (sized: Map<string, number>, limit = DATA_FILE_LIMIT_KB) => [...sized].filter(([path, size]) => pageLoads(path) && size > limit).map(([path]) => path);
 /** The page files over the budget, by path. */
-export const overBudget = (files: Map<string, ShowtimesFile>) => overIn(sizes(files));
+export const overBudget = (files: Map<string, ShowtimesFile>, limit = DATA_FILE_LIMIT_KB) => overIn(sizes(files), limit);
 /**
  * A later day's file (D-147), the one page file a browser fetches: it keeps its ids, so a tab still
  * running the code from before D-156 (or an installed app's cached copy) can read it.
@@ -178,24 +194,35 @@ export function writeFiles(files: Map<string, ShowtimesFile>, root: string): { w
   return { written, unchanged: files.size - written.length, removed };
 }
 
-/** Checks each file a page loads against the budget, then writes them all; returns the exit code. */
-function writeChecked(files: Map<string, ShowtimesFile>, log: string[], root: string, what: string): number {
+/**
+ * Checks each file a page loads against the budget, then writes them all; returns the exit code. A file
+ * over the budget is written with a warning; only one over the ceiling stops the write.
+ */
+export function writeChecked(files: Map<string, ShowtimesFile>, log: string[], root: string, what: string, limits = { budget: DATA_FILE_LIMIT_KB, ceiling: DATA_FILE_CEILING_KB }): number {
   for (const line of log) {
     console.log(`refresh: ${line}`);
     // A source that failed keeps its old rows and the run still succeeds (D-119), so on GitHub it
     // is raised as a warning on the run, where it shows instead of passing unseen.
     if (process.env.GITHUB_ACTIONS === "true" && line.includes(": could not be read (")) console.log(`::warning title=A source could not be read::${line}`);
+    // One film under two ids lists it twice, each with part of its times: raised so an alias gets added.
+    if (process.env.GITHUB_ACTIONS === "true" && line.endsWith(SAME_FILM_HINT)) console.log(`::warning title=Possibly the same film twice::${line}`);
   }
   const sized = sizes(files);
-  const over = new Set(overIn(sized));
+  const over = new Set(overIn(sized, limits.budget));
+  const refused = new Set(overIn(sized, limits.ceiling));
   for (const [path, file] of files) {
     const size = sized.get(path) as number;
-    const note = over.has(path) ? ` (over the ${DATA_FILE_LIMIT_KB} KB limit)` : pageLoads(path) ? "" : " (not loaded by a page, so not held to the budget)";
+    const note = refused.has(path) ? ` (over the ${limits.ceiling} KB ceiling)` : over.has(path) ? ` (over the ${limits.budget} KB limit)` : pageLoads(path) ? "" : " (not loaded by a page, so not held to the budget)";
     console.log(`refresh: ${path}: ${file.showings.length} showings, ${file.films.length} films, ${size.toFixed(1)} KB gzipped${note}`);
   }
-  if (over.size > 0) {
-    console.error("refresh: a data file is over the budget (D-21). Nothing was written.");
+  if (refused.size > 0) {
+    console.error(`refresh: a data file is over the ${limits.ceiling} KB ceiling, far past the budget (D-21), which looks like a fault. Nothing was written.`);
     return 1;
+  }
+  for (const path of over) {
+    const line = `${path} is ${(sized.get(path) as number).toFixed(1)} KB gzipped, over the ${limits.budget} KB budget (D-21). Written anyway so the times stay fresh; its pages weigh more until it shrinks.`;
+    console.warn(`refresh: ${line}`);
+    if (process.env.GITHUB_ACTIONS === "true") console.log(`::warning title=A data file is over the budget::${line}`);
   }
   const { written, unchanged, removed } = writeFiles(files, root);
   console.log(`refresh: ${what}. Wrote ${written.length} files, ${unchanged} unchanged, ${removed.length} past days removed.`);
@@ -212,7 +239,7 @@ export function main(argv: string[]): number | Promise<number> {
     const rules = politeRules({ userAgent: process.env.FETCH_USER_AGENT || USER_AGENT, minGapMs: 5000, permitted: permittedSites(readSources(root)) });
     // The browser starts only if a reader needs it, and is always closed (memory is tight).
     const renderText = politeBrowser({ rules });
-    return refreshLive({ now, root, fetchText: politeFetcher({ rules }), renderText })
+    return refreshLive({ now, root, fetchText: politeFetcher({ rules }), renderText, deadline: Date.now() + READ_BUDGET_MS })
       .then(
         ({ files, log }) => writeChecked(files, log, root, `live data read at ${now}`),
         (error: unknown) => {

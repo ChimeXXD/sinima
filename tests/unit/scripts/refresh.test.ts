@@ -10,7 +10,7 @@ import type { CreditsInfo, ShowtimesFile } from "@/lib/data/types";
 import { clock24 as clock, eveningDayKey, lagosDayKey } from "@/lib/time/lagos";
 import { freshness } from "@/lib/wording/freshness";
 import { buildShowtimes, filmIdFromTitle, titleFormat, toSampleDays } from "../../../scripts/pipeline";
-import { DATA_FILE_LIMIT_KB, main, overBudget, pageLoads, refreshFromFixtures, writeFiles } from "../../../scripts/refresh";
+import { DATA_FILE_CEILING_KB, DATA_FILE_LIMIT_KB, main, overBudget, pageLoads, refreshFromFixtures, writeChecked, writeFiles } from "../../../scripts/refresh";
 import { parseLagocineDay } from "../../../scripts/sources/lagocine";
 
 const root = join(import.meta.dirname, "../../..");
@@ -304,10 +304,32 @@ describe("refresh --fixtures", () => {
   it("budgets each file a page loads (each city's and each area's), and not all.json or showtimes.json", () => {
     expect(["public/data/lagos.json", "public/data/abuja.json", "public/data/area/lekki.json", "data/live/lagos.json", "data/live/area/jabi.json", "public/data/lagos/2026-11-22.json", "data/live/abuja/2026-11-23.json"].every(pageLoads)).toBe(true);
     expect(["public/data/all.json", "data/live/all.json", "data/showtimes.json", "data/live/showtimes.json"].some(pageLoads)).toBe(false);
-    // A file too big for the budget: a city file over it stops the write; all.json over it does not.
+    // A file too big for the budget: a city file over it is flagged; all.json over it is not.
     const big = (file: ShowtimesFile): ShowtimesFile => ({ ...file, showings: Array.from({ length: 30 }, () => file.showings).flat().map((s, i) => ({ ...s, id: `${s.id}-${i}`, bookingUrl: `https://example.com/${i}/${Math.random()}` })) });
     expect(overBudget(new Map([["public/data/lagos.json", big(all)]]))).toEqual(["public/data/lagos.json"]);
     expect(overBudget(new Map([["public/data/all.json", big(all)]]))).toEqual([]);
+  });
+
+  // Refusing an over-budget file stopped every refresh and build on 24 Nov (D-193), so the site served
+  // older and older times. Now it is written with a warning, and only a file far over is refused.
+  it("writes a page file over the budget with a warning, and refuses only one over the ceiling", () => {
+    const quiet = { log: console.log, warn: console.warn, error: console.error };
+    const said: string[] = [];
+    Object.assign(console, { log: () => {}, warn: (line: string) => said.push(line), error: (line: string) => said.push(line) });
+    try {
+      const lagos = new Map([["public/data/lagos.json", early.files.get("public/data/lagos.json") as ShowtimesFile]]);
+      const kb = gzipSync(JSON.stringify(lagos.get("public/data/lagos.json")), { level: 9 }).length / 1024;
+      const out = mkdtempSync(join(tmpdir(), "sinima-budget-"));
+      expect(writeChecked(lagos, [], out, "test", { budget: kb / 4, ceiling: kb * 4 })).toBe(0);
+      expect(existsSync(join(out, "public/data/lagos.json"))).toBe(true);
+      expect(said.join("\n")).toMatch(/public\/data\/lagos\.json is [\d.]+ KB gzipped, over the [\d.]+ KB budget \(D-21\)\. Written anyway/);
+      const refused = mkdtempSync(join(tmpdir(), "sinima-budget-"));
+      expect(writeChecked(lagos, [], refused, "test", { budget: kb / 4, ceiling: kb / 2 })).toBe(1);
+      expect(existsSync(join(refused, "public/data/lagos.json"))).toBe(false);
+    } finally {
+      Object.assign(console, quiet);
+    }
+    expect(DATA_FILE_CEILING_KB).toBeGreaterThan(DATA_FILE_LIMIT_KB);
   });
 
   it("writes the files to disk, and only rewrites one whose content has changed", () => {

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { creditsLookup } from "../../../scripts/assemble.ts";
-import { buildShowtimes, matchFilms } from "../../../scripts/pipeline.ts";
+import { buildShowtimes, matchFilms, SAME_FILM_HINT, similarFilmIds } from "../../../scripts/pipeline.ts";
 
 // One film, however each source writes its title (D-119): Veezi's "AGBARA NLA" and Lagocine's
 // "Agbara Nla: The Return" are the same film, "Ikenga" and "Ikenga 2" are not.
@@ -73,6 +73,11 @@ describe("matchFilms", () => {
       "agbaranla-the-return": "agbara-nla-the-return",
       "clay-face": "clayface",
       "whale-fall": "whalefall",
+      // 13 Dec 2026: the stray spellings of two films listed twice or three times before launch.
+      "hunger-games-sunrise-on-the-reaping": "the-hunger-games-sunrise-on-the-reaping",
+      "the-hunger-games-sunrise-on": "the-hunger-games-sunrise-on-the-reaping",
+      "secret-lives-of-baba-segis-wives": "the-secret-lives-of-baba-segis-wives",
+      "the-secret-life-of-baba-segis-wife": "the-secret-lives-of-baba-segis-wives",
     });
     const { films } = matchFilms(["Ramayana", "Ramayana: Rise of a Legend"], file.aliases);
     expect([...films.values()]).toEqual([{ id: "ramayana", title: "Ramayana" }, { id: "ramayana", title: "Ramayana" }]);
@@ -169,5 +174,44 @@ describe("creditsLookup across spellings (D-119)", () => {
   it("with savedOnly, gives nothing for a film with nothing saved under any of its ids", () => {
     expect(creditsLookup(project({}), { savedOnly: true })("agbara-nla-the-return")).toBeUndefined();
     expect(creditsLookup(project({ "agbara-nla-the-return": tmdb(1) }), { savedOnly: true })("agbara-nla-the-return")).toMatchObject({ tmdbId: 1 });
+  });
+});
+
+// 13 Dec 2026: three films each appeared two or three times in Films and search, each with part of
+// its times, under spellings the matching above could not join.
+describe("the duplicate films of 13 Dec 2026", () => {
+  const aliases = (JSON.parse(readFileSync(join(import.meta.dirname, "../../../data/film-aliases.json"), "utf8")) as { aliases: Record<string, string> }).aliases;
+  const SPELLINGS = {
+    "the-secret-lives-of-baba-segis-wives": ["The Secret Lives of Baba Segi's Wives", "SECRET LIVES OF BABA SEGI'S WIVES", "THE SECRET LIFE OF BABA SEGI’S WIFE"],
+    "the-hunger-games-sunrise-on-the-reaping": ["The Hunger Games: Sunrise on the Reaping", "Hunger Games: Sunrise On The Reaping", "THE HUNGER GAMES: SUNRISE ON"],
+  };
+
+  it("are one film each with data/film-aliases.json, under the id and title of the main spelling", () => {
+    for (const [id, titles] of Object.entries(SPELLINGS)) {
+      expect(new Set(Object.values(ids(titles, aliases)))).toEqual(new Set([id]));
+      expect(new Set(Object.values(shown(titles, aliases)))).toEqual(new Set([titles[0]]));
+    }
+  });
+
+  it("would each have been warned about without the aliases, and are not once aliased", () => {
+    const log = matchFilms(Object.values(SPELLINGS).flat(), {}).log.filter((line) => line.endsWith(SAME_FILM_HINT));
+    expect(log).toContain(`films: "SECRET LIVES OF BABA SEGI'S WIVES" and "THE SECRET LIFE OF BABA SEGI’S WIFE" ${SAME_FILM_HINT}`);
+    expect(log).toContain(`films: "Hunger Games: Sunrise On The Reaping" and "THE HUNGER GAMES: SUNRISE ON" ${SAME_FILM_HINT}`);
+    expect(matchFilms(Object.values(SPELLINGS).flat(), aliases).log.filter((line) => line.endsWith(SAME_FILM_HINT))).toEqual([]);
+  });
+});
+
+describe("similarFilmIds", () => {
+  it("pairs ids that differ by a leading \"the\", a plural, or a title cut short after three words", () => {
+    expect(similarFilmIds(["the-four", "four"])).toEqual([["four", "the-four"]]);
+    expect(similarFilmIds(["secret-lives-of-baba-segis-wives", "the-secret-life-of-baba-segis-wife"])).toHaveLength(1);
+    expect(similarFilmIds(["the-hunger-games-sunrise-on", "the-hunger-games-sunrise-on-the-reaping"])).toHaveLength(1);
+  });
+
+  it("leaves apart a sequel, a short shared start and different films", () => {
+    expect(similarFilmIds(["ikenga", "ikenga-2"])).toEqual([]);
+    expect(similarFilmIds(["avatar-fire-and-ash", "avatar-the-way-of-water"])).toEqual([]);
+    expect(similarFilmIds(["dune-part-three", "zootopia-2", "wicked-for-good"])).toEqual([]);
+    expect(similarFilmIds(["the-hunger-games-sunrise-on", "the-hunger-games-sunrise-on"])).toEqual([]);
   });
 });

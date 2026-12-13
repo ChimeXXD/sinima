@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LIVE_DIR, liveBuildFiles, READERS, refreshLive } from "../../../scripts/live.ts";
+import { LIVE_DIR, liveBuildFiles, READERS, refreshLive, suspectRead } from "../../../scripts/live.ts";
 import { PageError } from "../../../scripts/sources/polite.ts";
 import type { ShowtimesFile } from "@/lib/data/types";
 
@@ -354,6 +354,80 @@ describe("refreshLive when one source fails (D-119)", () => {
     save(dir, main(files));
     const nextDay = main((await refreshLive({ now: "2026-11-12T07:00:00Z", root: dir, fetchText: fakeLagocine().fetchText, readers: homeFails })).files);
     expect(listed(nextDay)).toEqual([["avengers-doomsday", "2026-12-18", NOW], ["the-four", null, NOW]]);
+  });
+
+  // A parser that finds nothing on a changed page returns [] without throwing: that read must not
+  // wipe the source's cinemas and mark them freshly read.
+  it("treats a read with no showings as failed when the last run had showings ahead, and keeps those", async () => {
+    const dir = setup();
+    const before = main((await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers })).files);
+    save(dir, before);
+    const empty = { ...readers, lagocine: async () => [{ showings: [], builtAt: null }] };
+    const { files, log } = await refreshLive({ now: LATER, root: dir, fetchText: fakeLagocine().fetchText, readers: empty });
+    const after = main(files);
+    const kept = after.showings.filter((s) => s.sourceId === "lagocine");
+    expect(kept.length).toBeGreaterThan(100);
+    expect(kept.every((s) => s.fetchedAt === NOW)).toBe(true);
+    expect(after.sources.find((s) => s.id === "lagocine")).toMatchObject({ health: "failing", fetchedAt: NOW, lastOkAt: NOW });
+    expect(log.find((line) => line.startsWith("lagocine: could not be read (the read found no showings at "))).toMatch(/kept its last good showings from 2026-11-11T07:00:00Z$/);
+  });
+
+  it("stops starting reads once the run's time for reading is up, and keeps the last good data of the sources left", async () => {
+    const dir = setup();
+    const before = main((await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers })).files);
+    save(dir, before);
+    let ticks = 0;
+    const clock = () => ++ticks; // the first source starts at 1, in time; the next at 2, after the deadline
+    const { files, log } = await refreshLive({ now: LATER, root: dir, fetchText: fakeLagocine().fetchText, readers, deadline: 1, clock });
+    const after = main(files);
+    const late = log.filter((line) => line.includes("could not be read (the run's time for reading ran out before this source)"));
+    expect(late).toHaveLength(1);
+    const lateId = late[0]!.split(":")[0]!;
+    expect(after.sources.find((s) => s.id === lateId)).toMatchObject({ health: "failing", fetchedAt: NOW });
+    expect(after.sources.filter((s) => s.id !== lateId && s.health === "ok").length).toBeGreaterThan(0);
+    expect(after.showings.some((s) => s.sourceId === lateId)).toBe(true);
+  });
+
+  it("treats a read that loses every showing at one cinema as failed", async () => {
+    const dir = setup();
+    save(dir, main((await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers })).files));
+    const lagocine = READERS.lagocine!;
+    const withoutEbony: typeof lagocine = async (input) => (await lagocine(input)).map((page) => ({ ...page, showings: page.showings.filter((row) => row.cinemaId !== "ebonylife-vi") }));
+    const { files, log } = await refreshLive({ now: LATER, root: dir, fetchText: fakeLagocine().fetchText, readers: { ...readers, lagocine: withoutEbony } });
+    expect(log.some((line) => line.startsWith("lagocine: could not be read (the read found no showings at ebonylife-vi,"))).toBe(true);
+    expect(main(files).sources.find((s) => s.id === "lagocine")?.health).toBe("failing");
+    expect(main(files).showings.some((s) => s.cinemaId === "ebonylife-vi")).toBe(true);
+  });
+
+  it("treats a read that keeps under 30% of the last run's showings as failed", () => {
+    const row = (cinemaId: string, startsAt: string) => ({ sourceId: "lagocine", cinemaId, startsAt }) as ShowtimesFile["showings"][number];
+    const previous = { showings: Array.from({ length: 40 }, (_, i) => row(i % 2 ? "a" : "b", `2026-11-11T${String(10 + (i % 10)).padStart(2, "0")}:00:00Z`)) } as ShowtimesFile;
+    const given = new Set(["a", "b"]);
+    const few = [{ cinemaId: "a" }, { cinemaId: "b" }];
+    expect(suspectRead(previous, "lagocine", given, few, NOW, 5)).toMatch(/found 2 showings, under 30% of the 40 still ahead/);
+    expect(suspectRead(previous, "lagocine", given, Array.from({ length: 12 }, (_, i) => ({ cinemaId: i % 2 ? "a" : "b" })), NOW, 5)).toBeNull();
+    // Nothing ahead last run, or another source's rows, is no reason to doubt a read.
+    expect(suspectRead(previous, "lagocine", given, [], "2026-11-12T07:00:00Z", 5)).toBeNull();
+    expect(suspectRead(previous, "genesis", given, [], NOW, 5)).toBeNull();
+    expect(suspectRead(null, "lagocine", given, [], NOW, 5)).toBeNull();
+  });
+
+  it("still accepts a cinema's new showings when the last run had none ahead for it", async () => {
+    const dir = setup();
+    const { files, log } = await refreshLive({ now: NOW, root: dir, fetchText: fakeLagocine().fetchText, readers });
+    save(dir, main(files));
+    const again = await refreshLive({ now: LATER, root: dir, fetchText: fakeLagocine().fetchText, readers });
+    expect(again.log.join("\n")).not.toMatch(/could not be read/);
+    expect(log.join("\n")).not.toMatch(/could not be read/);
+    expect(main(again.files).sources.find((s) => s.id === "lagocine")?.health).toBe("ok");
+  });
+
+  it("does not count a hand-checked source as a read, so a run whose network sources all fail still fails", async () => {
+    const dir = setup();
+    const broken = { lagocine: async () => failing("https://lagocine.com/"), genesis: async () => failing("https://genesiscinemas.com/"), "filmhouse-checked": READERS["filmhouse-checked"]! };
+    writeFileSync(join(dir, "data/filmhouse-checked.json"), readFileSync(join(root, "data/filmhouse-checked.json")));
+    // After the hand check in data/filmhouse-checked.json, so that source itself reads fine.
+    await expect(refreshLive({ now: "2026-12-13T12:00:00Z", root: dir, fetchText: failing, readers: broken })).rejects.toThrow(/^No source could be read: lagocine\.com/);
   });
 
   it("fails as a whole when every source fails, even with earlier data to keep", async () => {
