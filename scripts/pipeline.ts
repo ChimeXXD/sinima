@@ -126,7 +126,40 @@ export function matchFilms(titles: string[], aliases: Record<string, string>): {
       if (filmTitle(member) !== title) log.push(`films: "${filmTitle(member)}" is shown as "${title}"`);
     }
   }
+  const titleOf = new Map([...films.values()].map((film) => [film.id, film.title]));
+  for (const [a, b] of similarFilmIds([...titleOf.keys()])) {
+    log.push(`films: "${titleOf.get(a)}" and "${titleOf.get(b)}" ${SAME_FILM_HINT}`);
+  }
   return { films, log };
+}
+
+/** The words a near-duplicate line ends with; the refresh job raises such lines as warnings on its run. */
+export const SAME_FILM_HINT = "may be the same film; kept apart (add one to data/film-aliases.json if so)";
+
+/** An id's words without a leading "the" and with plurals made singular ("lives" and "life" both "lif"). */
+const looseWords = (id: string): string[] =>
+  id.replace(/^the-/, "").split("-").map((word) => word.replace(/ves$/, "f").replace(/fe$/, "f").replace(/(?<=..)s$/, ""));
+
+/**
+ * Pairs of film ids that are probably one film the matching above could not join: the same words
+ * once a leading "the" and plurals are set aside ("secret-lives-of-baba-segis-wives" and
+ * "the-secret-life-of-baba-segis-wife"), or one cut short of the other after three words or more
+ * ("the-hunger-games-sunrise-on", a title a site truncated). Only a warning: a sequel or a remake
+ * can look the same, so Chime decides with an alias.
+ */
+export function similarFilmIds(ids: string[]): [string, string][] {
+  const loose = [...new Set(ids)].sort().map((id) => [id, looseWords(id)] as const);
+  const pairs: [string, string][] = [];
+  for (let i = 0; i < loose.length; i += 1) {
+    for (let j = i + 1; j < loose.length; j += 1) {
+      const [a, aw] = loose[i]!;
+      const [b, bw] = loose[j]!;
+      const [short, long] = aw.length <= bw.length ? [aw, bw] : [bw, aw];
+      const head = short.every((word, k) => long[k] === word);
+      if (head && (short.length === long.length || short.length >= 3)) pairs.push([a, b]);
+    }
+  }
+  return pairs;
 }
 
 /** The Lagos calendar date `days` after today. */

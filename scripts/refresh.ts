@@ -15,7 +15,7 @@ import { EVENING_ENDS_HOUR, lagosDayKey, lagosLocalToUtc, lagosNoon, toLagos, ut
 import { assemble, permittedSites, readJson, readSources, SAMPLE_PATHS } from "./assemble.ts";
 import { comingTitle, sampleDay } from "./coming.ts";
 import { LIVE_DIR, liveBuildFiles, refreshLive } from "./live.ts";
-import { filmIdFromTitle, toSampleDays, type Batch } from "./pipeline.ts";
+import { filmIdFromTitle, SAME_FILM_HINT, toSampleDays, type Batch } from "./pipeline.ts";
 import { parseFilmhouseHome } from "./sources/filmhouse.ts";
 import { parseLagocineCinema, parseLagocineDay } from "./sources/lagocine.ts";
 import { parseVeeziSessions } from "./sources/veezi.ts";
@@ -185,6 +185,8 @@ function writeChecked(files: Map<string, ShowtimesFile>, log: string[], root: st
     // A source that failed keeps its old rows and the run still succeeds (D-119), so on GitHub it
     // is raised as a warning on the run, where it shows instead of passing unseen.
     if (process.env.GITHUB_ACTIONS === "true" && line.includes(": could not be read (")) console.log(`::warning title=A source could not be read::${line}`);
+    // One film under two ids lists it twice, each with part of its times: raised so an alias gets added.
+    if (process.env.GITHUB_ACTIONS === "true" && line.endsWith(SAME_FILM_HINT)) console.log(`::warning title=Possibly the same film twice::${line}`);
   }
   const sized = sizes(files);
   const over = new Set(overIn(sized));
