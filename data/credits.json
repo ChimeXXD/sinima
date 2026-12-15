@@ -554,6 +554,15 @@
         336497
       ],
       "checkedAt": "2026-12-08T05:34:08Z"
+    },
+    "the-cleaner": {
+      "tmdbId": 1609727,
+      "tmdbTitle": "The Cleaner",
+      "runtimeMin": null,
+      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-15T05:31:29Z"
     }
   }
 }
