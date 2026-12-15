@@ -35,7 +35,7 @@ import s from "./film.module.css";
 // showing sheet; a link ending #s=<cinema>@<start> opens one directly.
 
 /** `coming`: a coming film's page (D-151): the leaf, "Opens …" and, in place of the times, why they aren't up and a calendar button. */
-export function FilmScreen({ data, areas, city, bg, coming }: { data: ListData; areas: Area[]; city: City; bg: { light: string; dark: string }; coming?: ComingPage }) {
+export function FilmScreen({ data, areas, city, bg, coming, timesOn = [] }: { data: ListData; areas: Area[]; city: City; bg: { light: string; dark: string }; coming?: ComingPage; /** The evenings this film has times in the city, in order (D-207). */ timesOn?: readonly string[] }) {
   const cityName = CITY_NAMES[city];
   const words = cityWords(city);
   const cityHref = useCityPath();
@@ -50,7 +50,10 @@ export function FilmScreen({ data, areas, city, bg, coming }: { data: ListData; 
   // shared showing opens on its own day, so one on a later day is there to be found.
   const asked = useQuery("day");
   const sharedAt = /^#s=.+@(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)$/.exec(hash)?.[1];
-  const days = useDayPicker(data, city, now, live, { filmId: film.id }, sharedAt ? eveningDayKey(sharedAt) : asked);
+  // Opened with neither, it opens on the first day the film has times (D-207): a film opening on
+  // Thursday opens on Thursday, not on an empty today. A day past the five shown falls back to today.
+  const first = timesOn.find((key) => key >= eveningDayKey(now)) ?? null;
+  const days = useDayPicker(data, city, now, live, { filmId: film.id }, sharedAt ? eveningDayKey(sharedAt) : (asked ?? first));
   const { day, current } = days;
   const view = days.view ?? { ...data, rows: [] };
   const swap = useSwapIn(day, days.status === "ready");

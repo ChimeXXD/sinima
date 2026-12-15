@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { FilmScreen } from "@/components/film/FilmScreen";
 import { comingPage, presaleData } from "@/lib/data/comingPage";
+import { timesOnFor } from "@/lib/data/coming";
 import { comingIn, filmIn, filmPageParams, presalesIn } from "@/lib/data/filmPages";
 import { areasIn, cityParam, loadCity, loadDays, loadLater } from "@/lib/data/load";
 import { listFilm, toListData } from "@/lib/data/listData";
 import { filmMeta } from "@/lib/share/meta";
 import { pageColours } from "@/lib/theme/pageColours";
+
 
 type Props = { params: Promise<{ city: string; slug: string }> };
 
@@ -35,5 +37,6 @@ export default async function FilmPage({ params }: Props) {
   const coming = films[0] ? undefined : comingIn(city).find((entry) => entry.film.id === slug);
   if (coming) return <FilmScreen data={{ ...data, films: [listFilm(coming.film)], days: loadDays(city) }} areas={areasIn(city)} city={city} bg={pageColours()} coming={comingPage(coming, city, coming.firstDay ? presaleData(presalesIn(city), slug, coming.firstDay) : null)} />;
   if (!films[0]) throw new Error(`No film "${slug}" in ${city}'s data`);
-  return <FilmScreen data={{ ...data, films, days: loadDays(city) }} areas={areasIn(city)} city={city} bg={pageColours()} />;
+  const timesOn = timesOnFor([loadCity(city), ...loadLater(city).map((later) => later.file)], slug);
+  return <FilmScreen data={{ ...data, films, days: loadDays(city) }} areas={areasIn(city)} city={city} bg={pageColours()} timesOn={timesOn} />;
 }

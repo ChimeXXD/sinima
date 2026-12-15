@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import example from "../../../../docs/examples/showtimes-v1.example.json";
 import { inCity } from "@/lib/data/cities";
-import { comingList, cutComing, filmsWithShowings, withComing } from "@/lib/data/coming";
+import { comingList, cutComing, filmsWithShowings, openingList, timesOnFor, withComing } from "@/lib/data/coming";
 import type { ShowtimesFile } from "@/lib/data/types";
 import { validateShowtimes } from "@/lib/data/validate";
 
@@ -152,5 +152,40 @@ describe("comingList: the films under Coming soon in a city, and which get a com
 
   it("is empty when no sinima lists a film as coming (Abuja today)", () => {
     expect(comingList({ ...file, coming: undefined }, new Set())).toEqual([]);
+  });
+});
+
+// A film opening after tomorrow, with its times up (D-207): on launch day (Tue 15 Dec 2026) Doomsday and
+// Dune had times from Thu 17 at 15 Lagos sinimas, so Coming soon (D-154) left them out and Films' today
+// and tomorrow had nothing of them.
+describe("openingList: films whose first times are on a later day (D-207)", () => {
+  const today = withEntries(entry({ firstDay: "2026-11-09" })) as ShowtimesFile; // generated Fri 6 Nov
+  const show = (cinemaId: string, startsAt: string, filmId = "avengers-doomsday") => ({ ...today.showings[0]!, id: `${cinemaId}_${filmId}_${startsAt}`, cinemaId, filmId, startsAt });
+  const later = (...showings: ReturnType<typeof show>[]) => ({ films: [...today.films], cinemas: today.cinemas, showings });
+
+  it("lists a coming film with times only on a later day, from its first evening, with every cinema selling it", () => {
+    const sunday = later(show("ebonylife-vi", "2026-11-08T19:00:00Z"), show("filmhouse-lekki-imax", "2026-11-08T23:30:00Z"));
+    const monday = later(show("filmhouse-lekki-imax", "2026-11-09T18:00:00Z"));
+    const [opening, ...rest] = openingList(today, [monday, sunday]);
+    expect(rest).toEqual([]);
+    // 00:30 on Monday is Sunday's late show: Sunday's sinimas are both.
+    expect(opening).toMatchObject({ film: { id: "avengers-doomsday" }, firstDay: "2026-11-08", sinimas: ["EbonyLife", "Filmhouse"] });
+    expect(opening!.sellers.map((cinema) => cinema.id).sort()).toEqual(["ebonylife-vi", "filmhouse-lekki-imax"]);
+  });
+
+  it("leaves out a film with times today or tomorrow, one no sinima lists as coming, and one with no later times", () => {
+    const now = { ...today, showings: [...today.showings, show("filmhouse-lekki-imax", "2026-11-07T18:00:00Z")] };
+    expect(openingList(now, [later(show("ebonylife-vi", "2026-11-08T19:00:00Z"))])).toEqual([]);
+    expect(openingList(today, [later(show("ebonylife-vi", "2026-11-08T19:00:00Z", "one-gidi-night"))])).toEqual([]);
+    expect(openingList(today, [later()])).toEqual([]);
+  });
+});
+
+describe("timesOnFor: the evenings a film has times, where its page opens (D-207)", () => {
+  it("gives each evening once, in order, a late show under the evening before", () => {
+    const file = (filmId: string, ...starts: string[]) => ({ showings: starts.map((startsAt) => ({ filmId, startsAt })) as ShowtimesFile["showings"] });
+    const files = [file("avengers-doomsday", "2026-12-18T19:00:00Z", "2026-12-17T23:30:00Z"), file("avengers-doomsday", "2026-12-17T12:20:00Z"), file("dune-part-three", "2026-12-16T12:00:00Z")];
+    expect(timesOnFor(files, "avengers-doomsday")).toEqual(["2026-12-17", "2026-12-18"]);
+    expect(timesOnFor(files, "hexed")).toEqual([]);
   });
 });

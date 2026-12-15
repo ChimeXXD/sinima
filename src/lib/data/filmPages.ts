@@ -1,7 +1,9 @@
 import { CITIES, type City } from "@/lib/city";
 import type { Film } from "@/lib/data/types";
 import { inCity } from "@/lib/data/cities";
-import { comingList, filmsWithShowings, type ComingFilm } from "@/lib/data/coming";
+import { comingList, filmsWithShowings, openingList, type ComingFilm } from "@/lib/data/coming";
+import { soldBy } from "@/lib/data/comingPage";
+import { onSaleLine } from "@/lib/wording/coming";
 import { cityOfArea, loadAll, loadCity, loadLater } from "@/lib/data/load";
 import type { ShowtimesFile } from "@/lib/data/types";
 
@@ -37,4 +39,24 @@ export function filmIn(city: City, slug: string): Film {
   const film = filmsIn(city).find((candidate) => candidate.id === slug);
   if (!film) throw new Error(`No film "${slug}" in ${city}'s data`);
   return film;
+}
+
+/** Films' Coming soon on the home page (D-207): its films, by first date, and who sells each one on sale. */
+export type HomeComing = { films: ComingFilm[]; sold: Map<string, string> };
+const homeMemo: Partial<Record<City, HomeComing>> = {};
+
+/**
+ * Films' Coming soon (D-207, refining D-154 for this one section): the city's coming films, and with
+ * them each film a sinima lists as coming whose first times in the city are on a later day (openingList).
+ * Its page, search and calendar file stay as D-154 has them.
+ */
+export function homeComingIn(city: City): HomeComing {
+  return (homeMemo[city] ??= (() => {
+    const opening = openingList(loadCity(city), loadLater(city).map((day) => day.file));
+    const order = (day: string | null) => day ?? "9999";
+    const films = [...opening.map(({ film, firstDay, sinimas }) => ({ film, firstDay, sinimas })), ...comingIn(city)].sort((a, b) => order(a.firstDay).localeCompare(order(b.firstDay)) || a.film.title.localeCompare(b.film.title));
+    const sold = soldBy(presalesIn(city), comingIn(city));
+    for (const { film, sellers } of opening) sold.set(film.id, onSaleLine(sellers));
+    return { films, sold };
+  })());
 }
