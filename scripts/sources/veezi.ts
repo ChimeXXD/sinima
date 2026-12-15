@@ -13,6 +13,8 @@ const NOT_RATED = "TBC";
 /** What Veezi says on a sessions page with nothing on (Silverbird Galleria since 6 Nov 2026). */
 const NOTHING_ON = "No shows currently scheduled";
 const VEEZI_HOST = "ticketing.eu.veezi.com";
+/** What Veezi writes beside a sold-out time, in place of its link. */
+const SOLD_OUT = /\bsold\s*out\b/i;
 
 /**
  * "Wednesday 11, November" as a full date: the year that puts it nearest the day the page was read
@@ -54,16 +56,25 @@ export function parseVeeziSessions(html: string, options: { cinemaId: string; re
     const censor = clean($(film).find(".censor").first().text());
     $(film).find(".date-container").each((_, container) => {
       const date = fullDate(clean($(container).find("h4.date").text()) ?? "", options.readOn);
+      const day: RawShowing[] = [];
       $(container).find(".session-times li").each((_, session) => {
-        showings.push({
+        const bookingUrl = clean($(session).find("a").attr("href"));
+        // A sold-out time has no link and says "SOLD OUT" beside it (Jabi, 15 Dec 2026): Closed (D-204, D-208).
+        const soldOut = bookingUrl === null && SOLD_OUT.test($(session).text());
+        day.push({
           cinemaId: options.cinemaId,
           filmTitle,
           rating: censor === NOT_RATED ? null : censor,
           startsAt: lagosLocalToUtc({ ...date, ...clock(clean($(session).find("time").text()) ?? "") }),
           format: null,
-          bookingUrl: clean($(session).find("a").attr("href")),
+          bookingUrl,
+          ...(soldOut ? { closed: true as const } : {}),
         });
       });
+      // Two screens can start a film at the same time, one sold out and one not: the time is still on
+      // sale, so the open one stands for it (one showing per time, pipeline.ts).
+      const open = new Set(day.filter((row) => !row.closed).map((row) => row.startsAt));
+      showings.push(...day.filter((row) => !row.closed || !open.has(row.startsAt)));
     });
   });
   return { showings, builtAt: null };

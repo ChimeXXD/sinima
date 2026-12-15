@@ -221,3 +221,31 @@ describe("readVeeziProgramme: an empty page is a failed read, not an empty progr
     await expect(read).rejects.toThrow(/filmworld-idimu: the page lists no showings/);
   });
 });
+
+// Veezi writes "SOLD OUT" beside a time in place of its link (Silverbird Jabi, 15 Dec 2026).
+describe("parseVeeziSessions: sold-out times (D-204)", () => {
+  // The first session's whole <li>, link and all (the saved markup breaks it over several lines).
+  const firstLi = /<li>\s*<a href="[^"]*">\s*<time>10:40 AM<\/time>\s*<\/a>\s*<\/li>/;
+
+  it("reads a sold-out time as Closed, with no link", () => {
+    const sold = html.replace(firstLi, "<li><time>10:40 AM</time> SOLD OUT</li>");
+    expect(sold).not.toBe(html);
+    const row = parse(sold).showings[0];
+    expect(row).toMatchObject({ filmTitle: "Arnie & Barney", startsAt: "2026-11-11T09:40:00Z", bookingUrl: null, closed: true });
+    expect(parse(sold).showings).toHaveLength(70);
+  });
+
+  it("keeps the open screen when two screens start a film at the same time and one is sold out", () => {
+    const both = html.replace(firstLi, (li) => `<li><time>10:40 AM</time> SOLD OUT</li>${li}`);
+    expect(both).not.toBe(html);
+    const rows = parse(both).showings.filter((s) => s.filmTitle === "Arnie & Barney" && s.startsAt === "2026-11-11T09:40:00Z");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.closed).toBeUndefined();
+    expect(rows[0]!.bookingUrl).toMatch(/^https:\/\/ticketing\.eu\.veezi\.com\/purchase\//);
+  });
+
+  it("leaves a time with no link and no sold-out mark as it was", () => {
+    const bare = html.replace(firstLi, "<li><time>10:40 AM</time></li>");
+    expect(parse(bare).showings[0]).toEqual(expect.not.objectContaining({ closed: true }));
+  });
+});

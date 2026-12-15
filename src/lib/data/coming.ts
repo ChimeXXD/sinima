@@ -1,5 +1,5 @@
-import { lagosDayKey } from "../time/lagos.ts";
-import type { Coming, Film, ShowtimesFile } from "./types.ts";
+import { eveningDayKey, lagosDayKey } from "../time/lagos.ts";
+import type { Cinema, Coming, Film, ShowtimesFile } from "./types.ts";
 
 // Films a sinima lists as coming (D-144, D-151). Relative imports with ".ts" so the refresh script
 // can run this file under plain Node.
@@ -59,4 +59,43 @@ export function comingList(file: Pick<ShowtimesFile, "coming" | "films" | "cinem
   }
   const order = (day: string | null) => day ?? "9999";
   return [...byFilm.values()].sort((a, b) => order(a.firstDay).localeCompare(order(b.firstDay)));
+}
+
+/** A film opening on a later day (D-207): its first evening with times, the sinimas then, and every cinema with its times. */
+export type OpeningFilm = ComingFilm & { firstDay: string; sellers: Cinema[] };
+
+/**
+ * The films a sinima lists as coming in `file` (a city's today and tomorrow) that have no times there
+ * but have times in `later` (its later days' files, D-147): Films shows only today and tomorrow, so
+ * these are nowhere on it until a visitor picks their day (D-207). Each one's date is its first evening
+ * with times, its sinimas the chains showing it on that evening, and its sellers every cinema with its
+ * times on any later day. A film with no coming entry (an old film back for one night) is left out.
+ */
+export function openingList(file: Pick<ShowtimesFile, "coming" | "showings" | "cinemas" | "generatedAt">, later: Pick<ShowtimesFile, "films" | "showings" | "cinemas">[]): OpeningFilm[] {
+  const today = lagosDayKey(file.generatedAt);
+  const now = new Set(file.showings.map((showing) => showing.filmId));
+  const listed = new Set((file.coming ?? []).filter((entry) => stillComing(entry, today)).map((entry) => entry.filmId));
+  const films = new Map(later.flatMap((day) => day.films).map((film) => [film.id, film]));
+  const cinemas = new Map([file, ...later].flatMap((day) => day.cinemas).map((cinema) => [cinema.id, cinema]));
+  const byFilm = new Map<string, { firstDay: string; first: Set<string>; all: Set<string> }>();
+  for (const showing of later.flatMap((day) => day.showings)) {
+    const day = eveningDayKey(showing.startsAt);
+    if (now.has(showing.filmId) || !listed.has(showing.filmId) || day <= today || !cinemas.has(showing.cinemaId)) continue;
+    const known = byFilm.get(showing.filmId) ?? { firstDay: day, first: new Set<string>(), all: new Set<string>() };
+    if (day < known.firstDay) Object.assign(known, { firstDay: day, first: new Set<string>() });
+    if (day === known.firstDay) known.first.add(showing.cinemaId);
+    known.all.add(showing.cinemaId);
+    byFilm.set(showing.filmId, known);
+  }
+  return [...byFilm].flatMap(([id, { firstDay, first, all }]) => {
+    const film = films.get(id);
+    if (!film) return [];
+    const sinimas = [...new Set([...first].map((cinemaId) => cinemas.get(cinemaId)!.chain))];
+    return [{ film, firstDay, sinimas, sellers: [...all].map((cinemaId) => cinemas.get(cinemaId)!) }];
+  });
+}
+
+/** The evenings a film has times on in these files, in order: where its page opens (D-207). */
+export function timesOnFor(files: Pick<ShowtimesFile, "showings">[], filmId: string): string[] {
+  return [...new Set(files.flatMap((file) => file.showings.filter((showing) => showing.filmId === filmId).map((showing) => eveningDayKey(showing.startsAt))))].sort();
 }
