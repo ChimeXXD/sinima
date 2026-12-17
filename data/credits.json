@@ -148,21 +148,6 @@
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
     },
-    "hershey": {
-      "tmdbId": 1461490,
-      "tmdbTitle": "Hershey",
-      "runtimeMin": 110,
-      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-      "trailerKey": "NsHJw58wWRg",
-      "keywordIds": [
-        715,
-        5683,
-        9672,
-        340972,
-        343974
-      ],
-      "checkedAt": "2026-12-14T11:32:38Z"
-    },
     "how-to-rob-a-bank": {
       "tmdbId": 1437511,
       "tmdbTitle": "How to Rob a Bank",
@@ -246,6 +231,26 @@
       "trailerKey": null,
       "keywordIds": [],
       "checkedAt": "2026-12-10T15:32:37Z"
+    },
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
+      "keywordIds": [
+        818,
+        4565,
+        4458,
+        3104,
+        9663,
+        9675,
+        246466,
+        286995,
+        293198,
+        372064
+      ],
+      "checkedAt": "2026-12-17T05:27:29Z"
     },
     "the-secret-lives-of-baba-segis-wives": {
       "tmdbId": 1744003,
@@ -535,26 +540,6 @@
         336497
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-17T05:27:29Z"
     }
   }
 }
