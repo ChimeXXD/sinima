@@ -25,7 +25,13 @@ function siteOf(url: string | null | undefined): string | null {
 export function sourceRows(registry: RegistrySource[], read: { id: string; method: string }[], showings: { cinemaId: string; sourceId: string }[] = []): SourceRow[] {
   const used = new Set(read.filter((source) => source.method !== "fixture").map((source) => source.id));
   const fed = new Map<string, Set<string>>();
-  for (const { cinemaId, sourceId } of showings) fed.set(sourceId, (fed.get(sourceId) ?? new Set()).add(cinemaId));
+  const ownSite = new Set<string>();
+  for (const { cinemaId, sourceId } of showings) {
+    fed.set(sourceId, (fed.get(sourceId) ?? new Set()).add(cinemaId));
+    if (!COMPILERS.has(sourceId)) ownSite.add(cinemaId);
+  }
+  // A listing site counts only the sinimas read through it alone, as the city lines do (D-122).
+  for (const id of COMPILERS) if (fed.has(id)) fed.set(id, new Set([...fed.get(id)!].filter((cinema) => !ownSite.has(cinema))));
   const rows = new Map<string, { row: SourceRow; cinemas: Set<string>; lead: number }>();
   for (const source of registry) {
     if (source.status === "do-not-use" || (source.cinemaIds?.length ?? 0) === 0) continue;

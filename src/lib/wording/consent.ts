@@ -23,7 +23,7 @@ export const PRIVACY = {
   ],
   countTitle: "Counting visits",
   countBody:
-    "With your OK, Vercel Web Analytics counts the pages you open, with your country, city, device and browser. We see totals, like “120 people opened Clayface today”. Never your name, your exact location, or anything that follows you to other sites.",
+    "With your OK, Vercel Web Analytics counts the pages you open, with your country, city, device and browser. We see totals, like “120 people opened Avengers: Doomsday today”. Never your name, your exact location, or anything that follows you to other sites.",
   /** The line beside the switch: what this phone has said. */
   state: (consent: Consent | null) => (consent === "yes" ? "On, on this phone" : "Off, on this phone"),
   /** The switch says what a tap will do. */

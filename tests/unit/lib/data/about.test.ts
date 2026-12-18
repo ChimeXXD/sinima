@@ -37,7 +37,8 @@ describe("sourceRows", () => {
       site("filmhouse-checked", "Filmhouse's site (checked by hand)", "https://www.filmhouseng.com/", fh, "2026-11-11"),
     ];
     const read = [{ id: "lagocine", method: "public-page" }, { id: "filmhouse-checked", method: "public-page" }];
-    const showings = [{ cinemaId: "fw", sourceId: "lagocine" }, { cinemaId: "fh-1", sourceId: "filmhouse-checked" }, { cinemaId: "fh-2", sourceId: "filmhouse-checked" }, { cinemaId: "fh-3", sourceId: "filmhouse-checked" }];
+    // fh-1's Lagocine rows don't count for Lagocine: it is read from its own site (as in the city lines).
+    const showings = [{ cinemaId: "fw", sourceId: "lagocine" }, { cinemaId: "fh-1", sourceId: "lagocine" }, { cinemaId: "fh-1", sourceId: "filmhouse-checked" }, { cinemaId: "fh-2", sourceId: "filmhouse-checked" }, { cinemaId: "fh-3", sourceId: "filmhouse-checked" }];
     expect(sourceRows(registry2, read, showings).map((row) => [row.name, row.url, row.cinemas, row.status.kind])).toEqual([
       ["Filmhouse's site (checked by hand)", "https://filmhouseng.com/", 3, "used"],
       ["Lagocine", "https://lagocine.com/", 1, "used"],
