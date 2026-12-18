@@ -20,7 +20,7 @@ describe("parseThc", () => {
   it("reads the day's 11 times into UTC, with no booking link", () => {
     const rows = parse(TODAY);
     expect(rows).toHaveLength(11);
-    expect(rows[0]).toEqual({ cinemaId: "thc-agege", filmTitle: "Street Fighter", rating: null, startsAt: "2026-11-17T12:40:00Z", format: null, bookingUrl: null });
+    expect(rows[0]).toEqual({ cinemaId: "thc-agege", filmTitle: "Street Fighter", rating: null, startsAt: "2026-11-17T12:40:00Z", format: null, bookingUrl: "https://cinemaxthc.ng/movies/e6c099b4-dad8-4096-b13e-ce6424ad1b19" });
     expect(rows.filter((r) => r.filmTitle === "Five Figurines").map((r) => r.startsAt)).toEqual(["2026-11-17T17:10:00Z", "2026-11-17T19:30:00Z"]);
     expect(parse(TOMORROW, nov18).map((r) => r.startsAt.slice(0, 10))).toEqual(Array(11).fill("2026-11-18"));
   });

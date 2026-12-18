@@ -1,8 +1,8 @@
 // Parser and reader for Cinemax THC's home page (cinemaxthc.ng, D-125), built by script and read
 // rendered. Its "Now Showing" section has a tab per day ("Nov 18th") that changes the day without
 // changing the address, so each day is read by clicking its tab; the tab showing is the one drawn
-// in white. Each film lists its times ("01:40 PM", a 12-hour clock). The site says "Online booking
-// not available" (tickets at the cinema), so there are no booking links.
+// in white. Each film lists its times ("01:40 PM", a 12-hour clock). Since December each film's
+// own page (/movies/<id>) sells tickets ("Book ticket"), so that page is the booking link.
 import * as cheerio from "cheerio";
 import { clock12, MONTH_ORDINAL, monthOrdinal, showStart, type Day } from "./dates.ts";
 import { clean, type RawShowing } from "./raw.ts";
@@ -25,13 +25,15 @@ export const parseThc: DayParser = (html, { cinemaId, day }) => {
 
   const showings: RawShowing[] = [];
   $('.grid > div:has(a[href^="/movies/"])').each((_, film) => {
-    const filmTitle = clean($(film).find('a[href^="/movies/"]').first().text());
+    const link = $(film).find('a[href^="/movies/"]').first();
+    const filmTitle = clean(link.text());
     if (!filmTitle) throw new Error(`THC page for ${cinemaId}: a film has no title.`);
+    const bookingUrl = new URL(link.attr("href")!, "https://cinemaxthc.ng/").toString();
     $(film).find("span.flex-wrap > button").each((_, button) => {
       const text = clean($(button).text()) ?? "";
       const time = clock12(text);
       if (!time) throw new Error(`THC page for ${cinemaId}: cannot read the time "${text}"`);
-      showings.push({ cinemaId, filmTitle, rating: null, startsAt: showStart(day, time), format: null, bookingUrl: null });
+      showings.push({ cinemaId, filmTitle, rating: null, startsAt: showStart(day, time), format: null, bookingUrl });
     });
   });
   return showings;

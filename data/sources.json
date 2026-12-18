@@ -691,7 +691,7 @@
       "cinemaPages": {
         "thc-agege": "https://cinemaxthc.ng/"
       },
-      "notes": "15 Nov 2026 (D-77): cleared. Headless browser under our bot name showed the times with Book Now links. 15 Nov 2026: script-built (Next.js, __NEXT_DATA__), no times in the HTML. Try the headless-browser route (D-77). Terms not read yet. 17 Nov 2026 (D-125): read live by scripts/sources/thc.ts: the home page rendered twice, each day's tab (\"Nov 18th\") clicked; the white tab must be that day. The site says \"Online booking not available\" (tickets at the counter), so no booking links. Live 02:06 UTC: 11 + 11. Left Lagocine."
+      "notes": "18 Dec 2026: each film's own page (/movies/<id>) now sells tickets (Book ticket with date and time), so the reader uses it as the booking link. 15 Nov 2026 (D-77): cleared. Headless browser under our bot name showed the times with Book Now links. 15 Nov 2026: script-built (Next.js, __NEXT_DATA__), no times in the HTML. Try the headless-browser route (D-77). Terms not read yet. 17 Nov 2026 (D-125): read live by scripts/sources/thc.ts: the home page rendered twice, each day's tab (\"Nov 18th\") clicked; the white tab must be that day. The site says \"Online booking not available\" (tickets at the counter), so no booking links. Live 02:06 UTC: 11 + 11. Left Lagocine."
     },
     {
       "id": "magnificent",

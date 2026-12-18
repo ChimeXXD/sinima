@@ -509,7 +509,7 @@
       "address": null,
       "geo": null,
       "website": "https://cinemaxthc.ng/",
-      "bookingHost": null,
+      "bookingHost": "cinemaxthc.ng",
       "lagocinePage": "https://lagocine.com/cinema/thc-agege/",
       "listedOnLagocine": true,
       "sourceUrls": [
