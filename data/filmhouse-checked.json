@@ -1,7 +1,7 @@
 {
   "about": "Filmhouse's times for films whose tickets are on sale before they open, read by hand on Filmhouse's own site in a browser, because Filmhouse's ticket system turns our bot away (D-200). Each film's day page, www.filmhouseng.com/movies/<page>/showtimes/<date>?location=<location>, for each Lagos cinema. A time is HH:MM (24-hour, Lagos) on the day page that listed it; \" Closed\" where Filmhouse marks the time Closed and greys it out. A cinema missing from a day had no times for the film that day. Each check replaces the whole file and its checkedAt. Read by scripts/sources/checked.ts.",
-  "checkedAt": "2026-12-10T11:51:00Z",
-  "checkedBy": "Claude, in Chime's Chrome, page by page (12:51–13:07 Lagos); checkedAt is when the check began",
+  "checkedAt": "2026-12-18T15:07:00Z",
+  "checkedBy": "Claude, in the cloud browser, page by page (16:07–16:29 Lagos, 18 Dec); checkedAt is when the check began",
   "locations": {
     "filmhouse-lekki-imax": "lekki",
     "filmhouse-surulere": "surulere",
@@ -13,580 +13,273 @@
   },
   "films": [
     {
-      "title": "THE FOUR",
-      "page": "thefour-2026",
-      "days": {
-        "2026-12-10": {
-          "filmhouse-lekki-imax": [
-            "16:30",
-            "19:15",
-            "21:15",
-            "22:15"
-          ],
-          "filmhouse-surulere": [
-            "14:45",
-            "16:45",
-            "17:30",
-            "19:40",
-            "20:15",
-            "20:45",
-            "22:30"
-          ],
-          "filmhouse-circle-mall": [
-            "16:00",
-            "17:15",
-            "19:00",
-            "19:50",
-            "22:00"
-          ],
-          "filmhouse-ikota": [
-            "14:20",
-            "16:30",
-            "17:00",
-            "19:15",
-            "19:50"
-          ],
-          "filmhouse-palms-lekki": [
-            "14:15",
-            "17:10",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "16:15",
-            "17:15",
-            "19:00",
-            "22:10"
-          ],
-          "filmhouse-landmark": [
-            "14:00",
-            "19:45"
-          ]
-        },
-        "2026-12-11": {
-          "filmhouse-lekki-imax": [
-            "11:00",
-            "13:45",
-            "16:30",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "17:05",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "16:00",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-12": {
-          "filmhouse-lekki-imax": [
-            "11:00",
-            "13:45",
-            "16:30",
-            "19:30"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "17:05",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "16:00",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-13": {
-          "filmhouse-lekki-imax": [
-            "11:00",
-            "13:45",
-            "16:30"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "17:05",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "16:00",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "14:40",
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-14": {
-          "filmhouse-lekki-imax": [
-            "13:45",
-            "16:30",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-surulere": [
-            "13:45",
-            "16:40",
-            "19:30",
-            "22:15"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "17:05",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "16:00",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "14:40",
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-15": {
-          "filmhouse-lekki-imax": [
-            "13:45",
-            "16:30",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-surulere": [
-            "13:45",
-            "16:40",
-            "19:30",
-            "22:15"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "17:05",
-            "20:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "16:00",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "14:40",
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-16": {
-          "filmhouse-lekki-imax": [
-            "13:45",
-            "16:30",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-surulere": [
-            "13:45",
-            "16:40",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "14:50",
-            "17:20",
-            "20:15"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "14:40",
-            "17:30",
-            "20:20"
-          ]
-        },
-        "2026-12-17": {
-          "filmhouse-lekki-imax": [
-            "11:00",
-            "16:30",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-surulere": [
-            "13:45",
-            "16:40",
-            "19:30",
-            "22:30"
-          ],
-          "filmhouse-circle-mall": [
-            "11:15",
-            "12:00",
-            "14:10",
-            "17:10",
-            "20:00"
-          ],
-          "filmhouse-ikota": [
-            "14:15",
-            "16:40",
-            "17:15",
-            "19:15",
-            "20:15",
-            "22:00",
-            "23:15"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "13:00",
-            "14:30",
-            "17:20",
-            "19:00",
-            "21:50"
-          ],
-          "filmhouse-landmark": [
-            "14:30",
-            "17:30",
-            "20:20"
-          ]
-        }
-      }
-    },
-    {
       "title": "AVENGERS: DOOMSDAY",
       "page": "avengersdoomsday-2026",
       "days": {
-        "2026-12-17": {
-          "filmhouse-lekki-imax": [
-            "10:25",
-            "10:45",
-            "11:30",
-            "13:30",
-            "14:00 Closed",
-            "14:35",
-            "17:10 Closed",
-            "17:50",
-            "20:10 Closed",
-            "21:00",
-            "23:30 Closed"
-          ],
-          "filmhouse-surulere": [
-            "12:00 Closed",
-            "15:10 Closed",
-            "21:10 Closed"
-          ],
-          "filmhouse-circle-mall": [
-            "14:30",
-            "17:30",
-            "20:30"
-          ],
-          "filmhouse-ikota": [
-            "14:00",
-            "17:00",
-            "20:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "12:15",
-            "18:15"
-          ],
-          "filmhouse-oniru": [
-            "12:00",
-            "18:00"
-          ],
-          "filmhouse-landmark": [
-            "11:15",
-            "20:30 Closed",
-            "23:30 Closed"
-          ]
-        },
         "2026-12-18": {
           "filmhouse-lekki-imax": [
-            "00:15",
-            "12:30 Closed",
-            "15:45 Closed",
+            "16:45 Closed",
             "19:00 Closed",
             "20:00 Closed",
             "22:15 Closed",
+            "23:00 Closed",
             "23:15 Closed"
           ],
           "filmhouse-surulere": [
-            "12:30 Closed",
-            "13:15 Closed",
-            "15:40 Closed",
-            "16:30 Closed",
+            "16:50",
             "18:50 Closed",
             "19:40 Closed",
-            "22:00 Closed",
-            "22:50"
+            "22:00",
+            "22:50 Closed"
           ],
           "filmhouse-circle-mall": [
-            "16:00 Closed",
             "19:15 Closed",
-            "22:15"
+            "21:20",
+            "22:15 Closed"
           ],
           "filmhouse-ikota": [
             "16:45 Closed",
-            "20:00 Closed"
+            "17:40 Closed",
+            "20:00 Closed",
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "20:40 Closed"
+            "20:40 Closed",
+            "22:50"
           ],
           "filmhouse-oniru": [
-            "18:30 Closed"
+            "18:30 Closed",
+            "21:40"
           ],
           "filmhouse-landmark": [
-            "16:30 Closed",
+            "17:00",
             "19:30 Closed",
-            "22:45 Closed"
+            "20:00",
+            "22:45 Closed",
+            "22:50",
+            "23:00",
+            "23:15"
           ]
         },
         "2026-12-19": {
           "filmhouse-lekki-imax": [
+            "09:15",
+            "10:15",
+            "11:00",
             "12:30 Closed",
+            "13:30",
+            "14:20",
             "15:45 Closed",
+            "16:45",
             "19:00 Closed",
             "20:00 Closed",
             "22:15 Closed",
+            "23:00",
             "23:15 Closed"
           ],
           "filmhouse-surulere": [
+            "09:40",
+            "10:00",
+            "11:00",
             "12:30 Closed",
             "13:15 Closed",
             "15:40 Closed",
             "16:30 Closed",
             "18:50 Closed",
             "19:40 Closed",
-            "22:00",
-            "22:50"
+            "21:45 Closed",
+            "22:50 Closed"
           ],
           "filmhouse-circle-mall": [
+            "10:15",
             "16:00 Closed",
-            "19:15"
+            "19:15 Closed",
+            "21:20",
+            "22:15"
           ],
           "filmhouse-ikota": [
-            "16:45",
-            "20:00"
+            "11:00",
+            "14:30",
+            "16:45 Closed",
+            "17:40",
+            "20:00",
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "21:00"
+            "15:00"
           ],
           "filmhouse-oniru": [
-            "18:30"
+            "12:30",
+            "18:30",
+            "21:40"
           ],
           "filmhouse-landmark": [
+            "10:00",
+            "11:00",
+            "13:15",
+            "14:00",
             "16:30 Closed",
+            "17:00",
             "19:30 Closed",
-            "22:45 Closed"
+            "20:00",
+            "22:45 Closed",
+            "22:50",
+            "23:00",
+            "23:15"
           ]
         },
         "2026-12-20": {
           "filmhouse-lekki-imax": [
+            "09:15",
+            "10:15",
+            "11:00",
             "12:30 Closed",
+            "13:30",
+            "14:20",
             "15:45 Closed",
+            "16:45",
             "19:00 Closed",
             "20:00 Closed",
             "22:15 Closed",
+            "23:00",
+            "23:15 Closed"
+          ],
+          "filmhouse-surulere": [
+            "09:40",
+            "10:00",
+            "11:00",
+            "12:30 Closed",
+            "13:15 Closed",
+            "15:40 Closed",
+            "16:30 Closed",
+            "18:50 Closed",
+            "19:40 Closed",
+            "21:45 Closed"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "12:45",
+            "16:00 Closed",
+            "19:15 Closed",
+            "21:20",
+            "22:15"
+          ],
+          "filmhouse-ikota": [
+            "11:00",
+            "14:30",
+            "17:40",
+            "20:00",
+            "23:10"
+          ],
+          "filmhouse-palms-lekki": [
+            "17:50",
+            "20:40"
+          ],
+          "filmhouse-oniru": [
+            "12:30",
+            "18:30",
+            "21:40"
+          ],
+          "filmhouse-landmark": [
+            "10:00",
+            "11:00",
+            "13:15",
+            "14:00",
+            "16:30 Closed",
+            "17:00",
+            "19:30 Closed",
+            "20:00",
+            "22:45 Closed",
+            "22:50",
+            "23:00",
+            "23:15"
+          ]
+        },
+        "2026-12-21": {
+          "filmhouse-lekki-imax": [
+            "09:15",
+            "10:15",
+            "11:00",
+            "12:30 Closed",
+            "13:30",
+            "14:20",
+            "15:45 Closed",
+            "16:45",
+            "19:00 Closed",
+            "20:00 Closed",
+            "22:15 Closed",
+            "23:00",
             "23:15"
           ],
           "filmhouse-surulere": [
+            "10:00",
+            "11:00",
             "12:30 Closed",
             "13:15 Closed",
             "15:40 Closed",
             "16:30 Closed",
             "18:50 Closed",
             "19:40",
-            "22:00"
+            "21:45"
           ],
           "filmhouse-circle-mall": [
+            "10:15",
+            "12:45",
             "16:00",
-            "19:15"
+            "19:15",
+            "21:20",
+            "22:15"
           ],
           "filmhouse-ikota": [
-            "20:00"
-          ],
-          "filmhouse-palms-lekki": [
-            "20:40"
-          ],
-          "filmhouse-oniru": [
-            "18:30"
-          ],
-          "filmhouse-landmark": [
-            "16:30 Closed",
-            "19:30 Closed",
-            "22:45 Closed"
-          ]
-        },
-        "2026-12-21": {
-          "filmhouse-lekki-imax": [
-            "12:30 Closed",
-            "15:45 Closed",
-            "19:00",
+            "11:00",
+            "14:30",
+            "17:40",
             "20:00",
-            "22:15",
-            "23:15"
-          ],
-          "filmhouse-surulere": [
-            "12:30",
-            "13:15",
-            "15:40",
-            "16:30",
-            "18:50",
-            "19:40",
-            "22:00"
-          ],
-          "filmhouse-circle-mall": [
-            "16:00",
-            "19:15"
-          ],
-          "filmhouse-ikota": [
-            "20:00"
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "20:40"
+            "12:00",
+            "17:50",
+            "21:00"
           ],
           "filmhouse-oniru": [
-            "18:30"
+            "12:30",
+            "18:30",
+            "21:40"
           ],
           "filmhouse-landmark": [
-            "16:30",
+            "10:00",
+            "11:00",
+            "13:15",
+            "14:00",
+            "16:30 Closed",
+            "17:00",
             "19:30 Closed",
-            "22:45"
+            "20:00",
+            "22:50",
+            "23:00",
+            "23:15"
           ]
         },
         "2026-12-22": {
           "filmhouse-lekki-imax": [
-            "12:30",
-            "15:45",
-            "19:00",
+            "09:15",
+            "10:15",
+            "11:00",
+            "12:30 Closed",
+            "13:30",
+            "14:20",
+            "15:45 Closed",
+            "16:45",
+            "19:00 Closed",
             "20:00",
             "22:15",
+            "23:00",
             "23:15"
           ],
           "filmhouse-surulere": [
+            "10:00",
+            "11:00",
             "12:30",
             "13:15",
             "15:40",
@@ -596,71 +289,129 @@
             "22:00"
           ],
           "filmhouse-circle-mall": [
+            "10:15",
+            "12:45",
             "16:00",
-            "19:15"
+            "19:15",
+            "21:20",
+            "22:15"
           ],
           "filmhouse-ikota": [
-            "20:00"
+            "11:00",
+            "14:30",
+            "17:40",
+            "20:00",
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "20:40"
+            "12:00",
+            "17:50",
+            "21:00"
           ],
           "filmhouse-oniru": [
-            "18:30"
+            "12:30",
+            "18:30",
+            "21:40"
           ],
           "filmhouse-landmark": [
+            "10:00",
+            "11:00",
+            "13:15",
+            "14:00",
             "16:30",
-            "19:30",
-            "22:45"
+            "17:00",
+            "19:30 Closed",
+            "20:00",
+            "22:45",
+            "22:50",
+            "23:00",
+            "23:15"
           ]
         },
         "2026-12-23": {
           "filmhouse-lekki-imax": [
+            "09:15",
+            "10:15",
+            "11:00",
             "12:30",
+            "13:30",
+            "14:20",
             "15:45",
+            "16:45",
             "19:00",
             "20:00",
             "22:15",
+            "23:00",
             "23:15"
           ],
           "filmhouse-surulere": [
+            "10:00",
+            "11:00",
             "12:30",
             "13:15",
             "15:40",
             "16:30",
             "18:50",
             "19:40",
-            "22:00"
+            "21:45"
           ],
           "filmhouse-circle-mall": [
+            "10:15",
+            "12:45",
             "16:00",
-            "19:15"
+            "19:15",
+            "21:20",
+            "22:15"
           ],
           "filmhouse-ikota": [
-            "20:00"
+            "11:00",
+            "14:30",
+            "17:40",
+            "20:00",
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "20:40"
+            "12:00",
+            "21:00"
           ],
           "filmhouse-oniru": [
-            "18:30"
+            "12:30",
+            "18:30",
+            "21:40"
           ],
           "filmhouse-landmark": [
+            "10:00",
+            "11:00",
+            "13:15",
+            "14:00",
             "16:30",
+            "17:00",
             "19:30",
-            "22:45"
+            "20:00",
+            "22:45",
+            "22:50",
+            "23:00",
+            "23:15"
           ]
         },
         "2026-12-24": {
           "filmhouse-lekki-imax": [
+            "09:15",
+            "10:15",
             "12:30",
+            "13:30",
+            "14:20",
             "15:45",
+            "16:45",
             "19:00",
             "20:00",
             "22:15",
+            "23:00",
             "23:15"
           ],
           "filmhouse-surulere": [
+            "10:00",
+            "11:00",
             "12:30",
             "13:15",
             "15:40",
@@ -670,22 +421,40 @@
             "22:00"
           ],
           "filmhouse-circle-mall": [
+            "10:15",
+            "12:45",
             "16:00",
-            "19:15"
+            "19:15",
+            "21:20",
+            "22:15"
           ],
           "filmhouse-ikota": [
-            "20:00"
+            "11:00",
+            "14:30",
+            "17:40",
+            "20:00",
+            "23:10"
           ],
           "filmhouse-palms-lekki": [
-            "20:40"
+            "12:00",
+            "17:50",
+            "21:00"
           ],
           "filmhouse-oniru": [
-            "18:30"
+            "12:30",
+            "18:30",
+            "21:40"
           ],
           "filmhouse-landmark": [
+            "10:00",
+            "11:00",
+            "13:15",
             "16:30",
+            "17:00",
             "19:30",
-            "22:45"
+            "22:45",
+            "22:50",
+            "23:00"
           ]
         }
       }
@@ -694,70 +463,24 @@
       "title": "DUNE : PART THREE",
       "page": "dunepartthree-2026",
       "days": {
-        "2026-12-17": {
-          "filmhouse-lekki-imax": [
-            "13:50",
-            "17:00",
-            "23:20"
-          ],
-          "filmhouse-surulere": [
-            "12:00",
-            "15:00",
-            "18:20",
-            "21:20"
-          ],
-          "filmhouse-circle-mall": [
-            "14:45",
-            "17:50",
-            "21:00"
-          ],
-          "filmhouse-ikota": [
-            "14:15",
-            "17:15",
-            "20:15"
-          ],
-          "filmhouse-palms-lekki": [
-            "15:15"
-          ],
-          "filmhouse-oniru": [
-            "15:00",
-            "21:00"
-          ],
-          "filmhouse-landmark": [
-            "14:40",
-            "17:40",
-            "20:30",
-            "23:30"
-          ]
-        },
         "2026-12-18": {
           "filmhouse-lekki-imax": [
-            "13:00",
-            "16:00",
+            "19:00",
             "22:00"
           ],
           "filmhouse-surulere": [
-            "14:00",
             "16:50",
             "19:45"
           ],
           "filmhouse-circle-mall": [
-            "10:30",
-            "13:30",
-            "16:20",
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
             "17:45"
-          ],
-          "filmhouse-oniru": [
-            "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30",
-            "19:45"
           ]
         },
         "2026-12-19": {
@@ -780,15 +503,15 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
+            "12:00",
             "17:45"
           ],
           "filmhouse-oniru": [
             "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
           ]
         },
         "2026-12-20": {
@@ -811,19 +534,20 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
-            "17:45"
+            "12:00",
+            "14:55"
           ],
           "filmhouse-oniru": [
             "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
           ]
         },
         "2026-12-21": {
           "filmhouse-lekki-imax": [
+            "10:00",
             "13:00",
             "16:00",
             "19:00",
@@ -841,19 +565,16 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
-            "17:45"
-          ],
-          "filmhouse-oniru": [
-            "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
+            "15:00"
           ]
         },
         "2026-12-22": {
           "filmhouse-lekki-imax": [
+            "10:00",
             "13:00",
             "16:00",
             "19:00",
@@ -871,19 +592,19 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
-            "17:45"
+            "15:00"
           ],
           "filmhouse-oniru": [
             "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
           ]
         },
         "2026-12-23": {
           "filmhouse-lekki-imax": [
+            "10:00",
             "13:00",
             "16:00",
             "19:00",
@@ -901,19 +622,20 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
+            "15:00",
             "17:45"
           ],
           "filmhouse-oniru": [
             "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
           ]
         },
         "2026-12-24": {
           "filmhouse-lekki-imax": [
+            "10:00",
             "13:00",
             "16:00",
             "19:00",
@@ -931,20 +653,155 @@
             "19:25",
             "22:20"
           ],
+          "filmhouse-ikota": [
+            "22:55"
+          ],
           "filmhouse-palms-lekki": [
-            "17:45"
+            "15:00"
           ],
           "filmhouse-oniru": [
             "15:45"
-          ],
-          "filmhouse-landmark": [
-            "13:30",
-            "16:30"
           ]
         },
         "2026-12-26": {
           "filmhouse-lekki-imax": [
             "10:00"
+          ]
+        }
+      }
+    },
+    {
+      "title": "THE FOUR",
+      "page": "thefour-2026",
+      "days": {
+        "2026-12-18": {
+          "filmhouse-lekki-imax": [
+            "17:20",
+            "20:10"
+          ],
+          "filmhouse-surulere": [
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ]
+        },
+        "2026-12-19": {
+          "filmhouse-surulere": [
+            "10:00",
+            "10:30",
+            "12:30",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ]
+        },
+        "2026-12-20": {
+          "filmhouse-surulere": [
+            "10:00",
+            "10:30",
+            "12:35",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ]
+        },
+        "2026-12-21": {
+          "filmhouse-surulere": [
+            "10:30",
+            "12:15",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ]
+        },
+        "2026-12-22": {
+          "filmhouse-surulere": [
+            "10:30",
+            "12:15",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ]
+        },
+        "2026-12-23": {
+          "filmhouse-surulere": [
+            "10:30",
+            "12:15",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "20:40",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ]
+        },
+        "2026-12-24": {
+          "filmhouse-surulere": [
+            "10:30",
+            "13:20",
+            "14:50",
+            "16:15",
+            "18:00",
+            "19:10",
+            "22:00"
+          ],
+          "filmhouse-circle-mall": [
+            "10:15",
+            "13:30",
+            "15:50",
+            "19:00"
+          ],
+          "filmhouse-landmark": [
+            "14:45",
+            "20:00"
           ]
         }
       }
