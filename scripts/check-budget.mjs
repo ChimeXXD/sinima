@@ -34,7 +34,9 @@ const BUDGET = {
   // 228 for five days (D-153): Cinemas measured 226.8 and Films 225.5.
   // 229 for counting visits (D-192, Chime 24 Nov 2026): the consent code every page carries (the kept
   // answer, the banner's and the counter's loaders, about 0.4 KB) put Films at 228.3.
-  totalKb: 229,
+  // 232 for a week of hand-checked Filmhouse times (D-210, Chime 18 Dec 2026: "Raise it"): Films
+  // measured 231.0, Cinemas 230.0 and the Doomsday page 229.5.
+  totalKb: 232,
 };
 
 /** The largest page in a folder of out/, e.g. "area/lekki.html". Pages of one kind share their scripts. */

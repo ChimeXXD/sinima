@@ -4,7 +4,7 @@
 
 - Chime asked for every link to be checked, then "fix every single thing". What was done is in PROGRESS.md (18 Dec) and D-209.
 - To show a new hand check or a data change at once without fetching, rebuild data/live from the hand checks (D-200 route, as on 10 Dec below); other sources keep their last read.
-- Open: the page budget (229 KB) is passed by 1 to 2 KB on lagos.html, Cinemas and the Doomsday page; Chime decides whether to raise it. Ozone and Sky Book is generic. Three Genesis booking pages fail on Genesis's side.
+- The page budget is now 232 KB (D-210, Chime). Open: Ozone and Sky Book is generic. Three Genesis booking pages fail on Genesis's side.
 
 ## Earlier: session of 10 Dec 2026 (Lagos, midday to evening): every link, sold out, every cinema selling Doomsday and Dune
 
