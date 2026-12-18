@@ -28,6 +28,22 @@ describe("sourceRows", () => {
     });
   });
 
+  it("gives one site's sources one row, in use if any is, counting the sinimas the built times show (audit, 18 Dec 2026)", () => {
+    const site = (id: string, name: string, homepage: string, cinemas: string[], askedAt: string | null = null) => ({ id, name, homepage, status: "cleared", cinemaIds: cinemas, permission: askedAt ? { askedAt, repliedAt: null } : undefined });
+    const fh = ["fh-1", "fh-2", "fh-3"];
+    const registry2 = [
+      site("lagocine", "Lagocine", "https://lagocine.com/", [...fh, "fw"]),
+      site("filmhouse", "Filmhouse's site", "https://filmhouseng.com/", fh, "2026-11-11"),
+      site("filmhouse-checked", "Filmhouse's site (checked by hand)", "https://www.filmhouseng.com/", fh, "2026-11-11"),
+    ];
+    const read = [{ id: "lagocine", method: "public-page" }, { id: "filmhouse-checked", method: "public-page" }];
+    const showings = [{ cinemaId: "fw", sourceId: "lagocine" }, { cinemaId: "fh-1", sourceId: "filmhouse-checked" }, { cinemaId: "fh-2", sourceId: "filmhouse-checked" }, { cinemaId: "fh-3", sourceId: "filmhouse-checked" }];
+    expect(sourceRows(registry2, read, showings).map((row) => [row.name, row.url, row.cinemas, row.status.kind])).toEqual([
+      ["Filmhouse's site (checked by hand)", "https://filmhouseng.com/", 3, "used"],
+      ["Lagocine", "https://lagocine.com/", 1, "used"],
+    ]);
+  });
+
   it("an answered request is no longer 'asked'", () => {
     expect(sourceRows([src("filmhouse", 7, "cleared", "2026-11-11", "2026-11-20")], [])[0]!.status).toEqual({ kind: "unused" });
   });

@@ -11,5 +11,5 @@ export const metadata: Metadata = pageMeta("About · Sinima");
 /** About: how it works, each source's real status, TMDB, and takedown (Figma About, build unit 11). */
 export default function AboutPage() {
   const all = loadAll();
-  return <AboutScreen sources={sourceRows(sources.sources, all.sources)} reading={cityReading(all, cityOfArea)} bg={pageColours()} />;
+  return <AboutScreen sources={sourceRows(sources.sources, all.sources, all.showings)} reading={cityReading(all, cityOfArea)} bg={pageColours()} />;
 }

@@ -58,6 +58,10 @@ export function AboutScreen({ sources, reading, bg }: { sources: SourceRow[]; re
           <CitySticker city="lagos" tilt={0} />
           <span data-testid="about.reading.lagos">{cityReadingLine("lagos", reading.lagos ?? NONE)}</span>
         </p>
+        <p className={s.city}>
+          <CitySticker city="abuja" tilt={0} />
+          <span data-testid="about.reading.abuja">{cityReadingLine("abuja", reading.abuja ?? NONE)}</span>
+        </p>
         <table className={s.table} data-testid="about.sources">
           <thead>
             <tr>
@@ -87,10 +91,6 @@ export function AboutScreen({ sources, reading, bg }: { sources: SourceRow[]; re
             ))}
           </tbody>
         </table>
-        <p className={s.abuja}>
-          <CitySticker city="abuja" tilt={0} />
-          <span data-testid="about.reading.abuja">{cityReadingLine("abuja", reading.abuja ?? NONE)}</span>
-        </p>
       </section>
 
       <PrivacySection />

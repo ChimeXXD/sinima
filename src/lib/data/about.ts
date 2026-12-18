@@ -8,17 +8,50 @@ export type SourceRow = { id: string; name: string; /** The source's own site, c
 
 type RegistrySource = { id: string; name: string; homepage?: string | null; status: string; cinemaIds?: string[]; permission?: { askedAt?: string | null; repliedAt?: string | null } };
 
-/** `read`: the sources the built times name, with how they were read. */
-export function sourceRows(registry: RegistrySource[], read: { id: string; method: string }[]): SourceRow[] {
+/** Ticketing hosts many chains share (Silverbird and Filmworld both sell through Veezi): never one row. */
+const SHARED_HOSTS = new Set(["ticketing.eu.veezi.com"]);
+/** A site's host without "www.", so one site's sources share a row. */
+function siteOf(url: string | null | undefined): string | null {
+  const host = url && URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : null;
+  return host && !SHARED_HOSTS.has(host) ? host : null;
+}
+
+/**
+ * `read`: the sources the built times name, with how they were read. `showings`, when given: the built
+ * times, so a source in use counts the sinimas it really gives times for. Sources on one site
+ * (Filmhouse's pages, its home page and its hand check) share one row, in use if any of them is,
+ * named after the one giving the most times; a row's link is its site's (D-132).
+ */
+export function sourceRows(registry: RegistrySource[], read: { id: string; method: string }[], showings: { cinemaId: string; sourceId: string }[] = []): SourceRow[] {
   const used = new Set(read.filter((source) => source.method !== "fixture").map((source) => source.id));
-  return registry
-    .filter((source) => source.status !== "do-not-use" && (source.cinemaIds?.length ?? 0) > 0)
-    .map((source): SourceRow => {
-      const asked = source.permission?.askedAt && !source.permission.repliedAt ? source.permission.askedAt : null;
-      const status: SourceStatus = used.has(source.id) ? { kind: "used" } : asked ? { kind: "asked", on: asked } : { kind: "unused" };
-      return { id: source.id, name: source.name, url: source.homepage ?? null, cinemas: source.cinemaIds!.length, status };
-    })
-    .sort((a, b) => b.cinemas - a.cinemas);
+  const fed = new Map<string, Set<string>>();
+  for (const { cinemaId, sourceId } of showings) fed.set(sourceId, (fed.get(sourceId) ?? new Set()).add(cinemaId));
+  const rows = new Map<string, { row: SourceRow; cinemas: Set<string>; lead: number }>();
+  for (const source of registry) {
+    if (source.status === "do-not-use" || (source.cinemaIds?.length ?? 0) === 0) continue;
+    const key = siteOf(source.homepage) ?? source.id;
+    const inUse = used.has(source.id);
+    const asked = source.permission?.askedAt && !source.permission.repliedAt ? source.permission.askedAt : null;
+    const status: SourceStatus = inUse ? { kind: "used" } : asked ? { kind: "asked", on: asked } : { kind: "unused" };
+    const cinemas = inUse && fed.has(source.id) ? fed.get(source.id)! : new Set(source.cinemaIds);
+    const lead = inUse ? (fed.get(source.id)?.size ?? 0) + 1 : 0;
+    const row: SourceRow = { id: source.id, name: source.name, url: source.homepage ?? null, cinemas: cinemas.size, status };
+    const had = rows.get(key);
+    if (!had) {
+      rows.set(key, { row, cinemas: new Set(cinemas), lead });
+      continue;
+    }
+    // In use wins over not; within one site, the cinemas counted are those of the sources in use.
+    const hadUsed = had.row.status.kind === "used";
+    if (inUse && !hadUsed) had.cinemas = new Set(cinemas);
+    else if (inUse === hadUsed) for (const cinema of cinemas) had.cinemas.add(cinema);
+    if (lead > had.lead) {
+      had.row = { ...row, url: had.row.url ?? row.url };
+      had.lead = lead;
+    }
+    if (inUse) had.row.status = { kind: "used" };
+  }
+  return [...rows.values()].map(({ row, cinemas }) => ({ ...row, cinemas: cinemas.size })).sort((a, b) => b.cinemas - a.cinemas);
 }
 
 /** How a city's cinemas are read in the built times (D-122). */
