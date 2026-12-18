@@ -3,7 +3,7 @@ import { expect, test } from "./test";
 
 // About and 404 as Figma draws them (Figma 208:9122 About, 208:9467 404; build unit 11).
 
-type Registry = { sources: { id: string; name: string; status: string; cinemaIds?: string[]; permission?: { askedAt?: string | null; repliedAt?: string | null } }[] };
+type Registry = { sources: { id: string; name: string; status: string; homepage?: string | null; cinemaIds?: string[]; permission?: { askedAt?: string | null; repliedAt?: string | null } }[] };
 const registry = JSON.parse(readFileSync("data/sources.json", "utf8")) as Registry;
 
 test("About: how it works, every source with cinemas and its real status, TMDB, and takedown (Figma)", async ({ page }) => {
@@ -15,7 +15,12 @@ test("About: how it works, every source with cinemas and its real status, TMDB, 
 
   const listed = registry.sources.filter((s) => s.status !== "do-not-use" && (s.cinemaIds?.length ?? 0) > 0).sort((a, b) => b.cinemaIds!.length - a.cinemaIds!.length);
   const rows = page.getByTestId("about.sources").locator("tbody tr");
-  await expect(rows).toHaveCount(listed.length);
+  // One row per site: Filmhouse's pages and its hand check share a row; Veezi's shared host doesn't merge chains (D-209).
+  const site = (s: Registry["sources"][number]) => {
+    const host = s.homepage && URL.canParse(s.homepage) ? new URL(s.homepage).hostname.replace(/^www\./, "") : null;
+    return host && host !== "ticketing.eu.veezi.com" ? host : s.id;
+  };
+  await expect(rows).toHaveCount(new Set(listed.map(site)).size);
   // Lagocine said yes on 11 Nov, so it is no longer "asked"; on the sample build it isn't in use (D-132).
   await expect(rows.first()).toHaveText(new RegExp(`^Lagocine\\s*${listed[0]!.cinemaIds!.length}\\s*Not used yet$`));
   // Each source is credited with a link to its own site, in a new tab (D-132).
