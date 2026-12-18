@@ -62,15 +62,18 @@ export function ShowingSheet({ data, row, open, now, areaName, near, city, onPic
         <>
           <Book data={data} row={row} now={now} />
           <OptionRow icon="calendar-plus" tone="soft" title="Add to calendar" desc={calendarLine(row.at, film.runtimeMin)} href={showingCal(film.id, cinema.id, row.at)} testId="showing.calendar" />
-          <OptionRow
-            icon="clock"
-            tone="soft"
-            title="Keep a countdown"
-            desc="Shows on Starting soon until it begins."
-            selected={kept.includes(countdownId(film.id, cinema.id, row.at))}
-            onClick={() => toggleCountdown(countdownId(film.id, cinema.id, row.at), now)}
-            testId="showing.keep"
-          />
+          {/* No countdown to a time that is sold out: there is nothing to go to. */}
+          {!row.sold && (
+            <OptionRow
+              icon="clock"
+              tone="soft"
+              title="Keep a countdown"
+              desc="Shows on Starting soon until it begins."
+              selected={kept.includes(countdownId(film.id, cinema.id, row.at))}
+              onClick={() => toggleCountdown(countdownId(film.id, cinema.id, row.at), now)}
+              testId="showing.keep"
+            />
+          )}
           <OptionRow icon="share-up" tone="soft" title="Share this showing" desc={was("showing") ? "Link copied." : "A link that opens on this exact time."} onClick={() => void share("showing")} testId="showing.share" />
         </>
       ) : (
@@ -92,10 +95,11 @@ function Book({ data, row, now }: { data: ListData; row: ListRow; now: string })
   const book: BookCase =
     fresh.band === "sample"
       ? { kind: "sample", chain: cinema.chain }
-      : !fresh.bookable
-        ? { kind: "old", chain: cinema.chain, site: cinema.website !== null }
-        : row.sold
-          ? { kind: "sold", chain: cinema.chain, seen: fresh.text, link: (bookAt ?? cinema.website) !== null }
+      : // A time the cinema marked sold out stays sold out however old the read (D-204).
+        row.sold
+        ? { kind: "sold", chain: cinema.chain, seen: fresh.text, link: (bookAt ?? cinema.website) !== null }
+        : !fresh.bookable
+          ? { kind: "old", chain: cinema.chain, site: cinema.website !== null }
           : bookAt
             ? { kind: "book", chain: cinema.chain }
             : { kind: "door", chain: cinema.chain, address: cinema.address && shortAddress(cinema.address) };

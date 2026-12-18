@@ -46,6 +46,22 @@ test("a sold-out time wears the sticker, keeps its tap, and its sheet says so an
   await expect(book).toContainText("Sold out at EbonyLife");
   await expect(book).toContainText("Tickets sometimes come back, so this opens their page.");
   await expect(book).toHaveAttribute("href", "https://ebonylifecinemas.com/movies/x");
+  // No countdown to a sold-out time.
+  await expect(page.getByTestId("showing.sheet").getByTestId("showing.keep")).toHaveCount(0);
+});
+
+test("a sold-out time read days ago still says sold out, not that the times are old", async ({ page, request }) => {
+  const all = await dataFile(request, "lagos");
+  const now = await sampleTime(request, "10:00");
+  const rows = today(all, now).filter((s) => s.cinemaId === "ebonylife-vi");
+  const sold = rows[0]!;
+  await asLiveWithSoldOut(page, "/lagos/cinema/ebonylife-vi", new Date(now.getTime() - 3 * 24 * 3_600_000), sold.startsAt);
+  await freeze(page, now);
+  await page.goto("/lagos/cinema/ebonylife-vi");
+  await page.getByTestId(`time.${sold.filmId}.${sold.startsAt}`).click();
+  const book = page.getByTestId("showing.sheet").getByTestId("showing.book");
+  await expect(book).toContainText("Sold out at EbonyLife");
+  await expect(book).not.toContainText("These times are old");
 });
 
 test("on Starting soon a sold-out card says Sold out where Book goes", async ({ page, request }) => {
