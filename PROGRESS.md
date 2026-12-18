@@ -2,6 +2,15 @@
 
 Build log for the one-week plan (`docs/PLAN.md`). Newest entry first. Each entry: **Changed**, **Checked** (with real numbers), **Not verified**, **Next**.
 
+## 18 Dec 2026 (afternoon, Lagos) — every booking link audited, the audit's problems fixed (D-209)
+
+- **Asked:** Chime: "vet all the whole sinima sites again and confirm that every single link is actually working", then "fix every single thing".
+- **Audit:** report in the project's files (sinima-audit-2026-12-18): every page, sheet, Book link and .ics on sinima.com.ng, Lagos and Abuja.
+- **Changed:** Filmhouse 18–24 Dec checked by hand again (522 times, 72 sold out); Genesis sold-out buttons and https links; Blue Pictures weekday-only times; sold-out sheet; city picker no longer waits forever; Silverbird and Filmworld Book to their Veezi pages; scraper notes out of addresses; About one row per site; THC Book on each film's page; Genesis Dune joined to Dune: Part Three; three all-caps titles; film headline counts the picked day; walk-in sinimas link to their own site. data/live rebuilt twice without fetching.
+- **Checked:** unit 86 files, 1121 pass; lint; typecheck; build. Live site checked after the push (see the task report).
+- **Not verified:** e2e here (Playwright's browser download is blocked in this workspace; CI runs it). THC links show after the next refresh. Page budget: lagos.html 231.0 KB, Cinemas 230.0, the Doomsday page 229.5, over the 229 KB limit (more days of Filmhouse times); CI's budget step fails until Chime picks a new limit or the data shrinks.
+- **Next:** Ozone and Sky Book still opens their general showtimes page (their sites refuse our reader, D-127); Genesis booknow pages 59610, 94879 and 86256 fail on Genesis's side.
+
 ## 10 Dec 2026 (evening, Lagos) — Nova, Ozone and Viva checked by hand (D-206)
 
 - **Asked:** Chime: "everything that can be read by hand, read it by hand. Just make sure all the cinemas are on this site."

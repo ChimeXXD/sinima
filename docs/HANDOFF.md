@@ -1,6 +1,12 @@
 # Handoff: read this first when you pick the project back up
 
-## Now: session of 10 Dec 2026 (Lagos, midday to evening): every link, sold out, every cinema selling Doomsday and Dune (latest)
+## Now: session of 18 Dec 2026 (afternoon, Lagos): link audit and its fixes (latest)
+
+- Chime asked for every link to be checked, then "fix every single thing". What was done is in PROGRESS.md (18 Dec) and D-209.
+- To show a new hand check or a data change at once without fetching, rebuild data/live from the hand checks (D-200 route, as on 10 Dec below); other sources keep their last read.
+- Open: the page budget (229 KB) is passed by 1 to 2 KB on lagos.html, Cinemas and the Doomsday page; Chime decides whether to raise it. Ozone and Sky Book is generic. Three Genesis booking pages fail on Genesis's side.
+
+## Earlier: session of 10 Dec 2026 (Lagos, midday to evening): every link, sold out, every cinema selling Doomsday and Dune
 
 **Where we stopped, exactly:** all of it is live (Vercel success on `e5cc39d`; checked by curl on sinima.com.ng). Doomsday is on sale at 15 cinemas (7 Filmhouses, Nova Lagos, Ozone, Silverbird Ikeja, Viva Ikeja, Filmworld; Abuja: Nova Abuja, Silverbird Jabi and SEC), Dune at 13; 64 times wear the Sold out sticker. Nothing is running. The next scheduled refresh is 06:17 Lagos on 11 Dec; it reads the hand-checked files itself, so they stay.
 
@@ -23,7 +29,7 @@ Run a script that calls `refreshLive` with every reader except the hand-checked 
 - **Editing a built page's data without its HTML** (capture scripts) makes React re-render and drops the theme; real builds are fine.
 - **Lagocine allows 3 runs a day**, and nothing in code enforces it: never dispatch an extra refresh.
 
-## Earlier: sessions of 24 Nov (late afternoon) to 25 Nov 2026 (15:30, Lagos): Lagocine's robots.txt, presale days, Filmhouse checked by hand (latest)
+## Earlier: sessions of 24 Nov (late afternoon) to 25 Nov 2026 (15:30, Lagos): Lagocine's robots.txt, presale days, Filmhouse checked by hand
 
 **Where we stopped, exactly:** Filmhouse's later days are live. Dune and Doomsday show seven day tiles, Opens Fri 18 to Thu 24 Dec, and The Four shows 11–17 Dec, with every Lagos Filmhouse's times. This was checked by curl on sinima.com.ng after `70ff801` (Vercel success). The code is `35e1f9e` (D-200) and the data push is `70ff801`. Nothing is running. The next scheduled refresh is 16:17 Lagos; it reads `data/filmhouse-checked.json` itself, so it keeps the hand-checked times.
 
