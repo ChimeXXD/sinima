@@ -55,3 +55,6 @@ export function noFilms(input: { day: Day; live: boolean; date: string }): strin
 
 /** The toast after Save (Figma: Saved). */
 export const SAVED_TOAST = "Saved to Your sinimas. Only on this phone.";
+
+/** A walk-in sinima's link to its own site: "Grand's site", "Blue Pictures' site". */
+export const ownSite = (chain: string) => `${chain}${chain.endsWith("s") ? "'" : "'s"} site`;

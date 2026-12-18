@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SAVED_TOAST, dayOption, earlierLine, filmsNote, filmsTitle, noFilms, notListedYet, ticketsFooter } from "@/lib/wording/cinemaPage";
+import { SAVED_TOAST, dayOption, earlierLine, filmsNote, filmsTitle, noFilms, notListedYet, ownSite, ticketsFooter } from "@/lib/wording/cinemaPage";
 
 // Words on a cinema's page (Figma Cinema 202:7192). The sample clock is 5:30 PM Fri 13 Nov.
 
@@ -82,5 +82,12 @@ describe("noFilms", () => {
 
   it("on a later day, names its weekday (D-146)", () => {
     expect(noFilms({ day: 2, live: true, date: "2026-11-15T11:00:00Z" })).toBe("No times listed for Sunday yet.");
+  });
+});
+
+describe("ownSite", () => {
+  it("adds the right possessive", () => {
+    expect(ownSite("Grand")).toBe("Grand's site");
+    expect(ownSite("Blue Pictures")).toBe("Blue Pictures' site");
   });
 });

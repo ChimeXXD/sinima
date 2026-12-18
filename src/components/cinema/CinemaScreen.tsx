@@ -23,7 +23,7 @@ import { dayDates, formatsOf } from "@/lib/data/programme";
 import { laterName, nextDayName, pageBanner, type ListData } from "@/lib/data/select";
 import { toggleSaved, useSaved } from "@/lib/saved";
 import { useNow } from "@/lib/time/useNow";
-import { SAVED_TOAST, dayOption, earlierLine, filmsNote, filmsTitle, noFilms, notListedYet, ticketsFooter } from "@/lib/wording/cinemaPage";
+import { SAVED_TOAST, dayOption, earlierLine, filmsNote, filmsTitle, noFilms, notListedYet, ownSite, ticketsFooter } from "@/lib/wording/cinemaPage";
 import { featuredFor, featuredTimes } from "@/lib/wording/featured";
 import { bookOption } from "@/lib/wording/filmPage";
 import { rowWarning } from "@/lib/wording/freshness";
@@ -135,7 +135,7 @@ export function CinemaScreen({ data, id, area, city, bg }: { data: ListData; id:
             </button>
             {cinema.website && (
               <Button href={cinema.website} testId="cinema.book">
-                {cinema.online ? bookOption({ kind: "book", chain: cinema.chain }).title : `${cinema.chain}'s site`}
+                {cinema.online ? bookOption({ kind: "book", chain: cinema.chain }).title : ownSite(cinema.chain)}
               </Button>
             )}
           </div>
