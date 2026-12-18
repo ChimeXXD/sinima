@@ -15,6 +15,7 @@ const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ROW_DATE = /^([A-Za-z]+), ([A-Za-z]+) (\d{1,2})(?:st|nd|rd|th)?$/;
 const NO_SHOWTIMES = "Genesis film page: no showtimes found. Has the page layout changed?";
 const VIP = /\(\s*VIP\s*\)|\bVIP\b/gi;
+const SOLD_OUT = /\bsold\s*out\b/i;
 /** The most film pages one run reads (D-122): about 26 films were on at the four locations on 17 Nov 2026. */
 export const MAX_FILM_PAGES = 30;
 
@@ -33,9 +34,19 @@ function time(text: string) {
   return found;
 }
 
+/** Genesis's own link, on https: its pages link some films over plain http (Ceddi Plaza, 18 Dec 2026). */
+const secure = (href: string | undefined) => clean(href)?.replace(/^http:\/\/genesiscinemas\.com\//, "https://genesiscinemas.com/") ?? null;
+
+/**
+ * A sold-out time on Genesis's pages is a button with no link that says "Sold out" and shows no
+ * time (Ceddi Plaza's VIP Doomsday, 18 Dec 2026). With no time to show it is left out; before,
+ * it stopped the whole Genesis read.
+ */
+const soldOutWithoutLink = (href: string | undefined, text: string) => clean(href) === null && SOLD_OUT.test(clean(text) ?? "");
+
 /** The location a booking link is for ("lekki-purple"); throws for a link that is not a Genesis booking page. */
 function siteOf(href: string | undefined): { url: string; site: string } {
-  const url = clean(href) ?? "";
+  const url = secure(href) ?? "";
   const found = BOOKING.exec(url);
   if (!found) throw new Error(`Genesis page: "${url}" is not a Genesis booking page.`);
   return { url, site: found[1] as string };
@@ -64,10 +75,11 @@ export function parseGenesisLocation(html: string, options: { cinemaId: string }
     const listed = clean(heading.text());
     if (!listed) throw new Error("Genesis location page: a film has no title.");
     const { title, format } = genesisTitle(listed);
-    const filmUrl = clean(heading.find("a").attr("href"));
+    const filmUrl = secure(heading.find("a").attr("href"));
     if (filmUrl !== null && !FILM_PAGE.test(filmUrl)) throw new Error(`Genesis location page: "${filmUrl}" is not a Genesis film page.`);
     if (filmUrl !== null) films.push({ title: listed, url: filmUrl });
     $(row).find(".neworderpf a.perfbtn").each((_, link) => {
+      if (soldOutWithoutLink($(link).attr("href"), $(link).text())) return;
       const { url, site } = siteOf($(link).attr("href"));
       sites.add(site);
       showings.push({ cinemaId: options.cinemaId, filmTitle: title, rating: rating($(row).find(".certificate").first().text()), startsAt: showStart(date, time($(link).text())), format: linkFormat(format, $(link).text()), bookingUrl: url });
@@ -101,6 +113,7 @@ export function parseGenesisFilm(html: string, options: { readOn: Day; cinemaByS
       if (!found || month === 0) throw new Error(`Genesis film page: cannot read the date "${text}"`);
       const date = dateNearest({ month, day: Number(found[3]), weekday: found[1] as string }, options.readOn);
       $(row).find("a.perfbtn").each((_, link) => {
+        if (soldOutWithoutLink($(link).attr("href"), $(link).text())) return;
         const { url, site } = siteOf($(link).attr("href"));
         if (!Object.hasOwn(options.cinemaBySite, site)) return;
         showings.push({ cinemaId: options.cinemaBySite[site] as string, filmTitle: title, rating: filmRating, startsAt: showStart(date, time($(link).text())), format: linkFormat(format, $(link).text()), bookingUrl: url });

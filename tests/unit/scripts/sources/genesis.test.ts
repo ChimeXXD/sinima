@@ -60,6 +60,23 @@ describe("parseGenesisLocation", () => {
     expect(clayface?.startsAt).toBe("2026-11-17T23:20:00Z"); // 00:20 on the 18th in Lagos
   });
 
+  it("leaves out a sold-out time with no link and no time, and still fails on any other link-less time", () => {
+    // Ceddi Plaza's VIP Doomsday, 18 Dec 2026: a button with no link that says "Sold out VIP".
+    const soldOut = fixture("2026-11-17-ceddi-plaza.html").replace('<a class="perfbtn 1.1" href="https://genesiscinemas.com/ceddi-plaza-abuja/booknow/85525">11:30  VIP</a>', '<a class="perfbtn 1.1"><span>Sold out</span> VIP</a>');
+    const ceddi = parseGenesisLocation(soldOut, { cinemaId: "genesis-ceddi-plaza" });
+    expect(ceddi.showings).toHaveLength(20);
+    expect(ceddi.showings.some((s) => s.filmTitle === "FIVE FIGURINES" && s.format === "VIP")).toBe(false);
+    const bare = fixture("2026-11-17-ceddi-plaza.html").replace(' href="https://genesiscinemas.com/ceddi-plaza-abuja/booknow/85525"', "");
+    expect(() => parseGenesisLocation(bare, { cinemaId: "genesis-ceddi-plaza" })).toThrow('Genesis page: "" is not a Genesis booking page.');
+  });
+
+  it("reads Genesis's own links given over plain http as https", () => {
+    const plain = fixture("2026-11-17-ceddi-plaza.html").replaceAll("https://genesiscinemas.com/", "http://genesiscinemas.com/");
+    const ceddi = parseGenesisLocation(plain, { cinemaId: "genesis-ceddi-plaza" });
+    expect(ceddi.films[0]?.url).toBe(SPIDER_MAN);
+    expect(ceddi.showings[0]?.bookingUrl).toBe("https://genesiscinemas.com/ceddi-plaza-abuja/booknow/85464");
+  });
+
   it("fails loudly on a changed layout, a time it can't read, or another location's booking link", () => {
     expect(() => parseGenesisLocation("<html></html>", { cinemaId: "genesis-festac" })).toThrow("Genesis location page: no date or no programme found. Has the page layout changed?");
     expect(() => parseGenesisLocation(fixture("2026-11-17-lekki-purple.html").replace(">10:00  <", ">10.00<"), { cinemaId: "genesis-purple-lekki" })).toThrow('Genesis page: cannot read the time "10.00"');
@@ -76,6 +93,13 @@ describe("parseGenesisFilm", () => {
     expect(page.showings.filter((s) => s.cinemaId === "genesis-festac").map((s) => s.startsAt)).toEqual(["2026-11-17T20:50:00Z", "2026-11-18T20:50:00Z", "2026-11-19T20:50:00Z"]);
     expect(page.showings[0]).toMatchObject({ filmTitle: "STREET FIGHTER", rating: "15", format: null });
     for (const s of page.showings) expect(s.bookingUrl).toMatch(new RegExp(`^https://genesiscinemas\\.com/${Object.entries(SITES).find(([, id]) => id === s.cinemaId)![0]}/booknow/\\d+$`));
+  });
+
+  it("leaves out a sold-out time with no link, as the location page does", () => {
+    const html = fixture("2026-11-17-film-spiderman-brand-new-day.html");
+    const before = parseGenesisFilm(html, { readOn: nov17, cinemaBySite: SITES }).showings.length;
+    const soldOut = html.replace('href="https://genesiscinemas.com/ceddi-plaza-abuja/booknow/85464">09:15', ">Sold out");
+    expect(parseGenesisFilm(soldOut, { readOn: nov17, cinemaBySite: SITES }).showings).toHaveLength(before - 1);
   });
 
   // The location page reads VIP from a time's own text too; the film page must agree, or the
