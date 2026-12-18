@@ -133,9 +133,9 @@ export function CinemaScreen({ data, id, area, city, bg }: { data: ListData; id:
               {saved ? "Saved" : "Save"}
               <span className={s.hidden}> {cinema.name} on Your sinimas</span>
             </button>
-            {cinema.online && cinema.website && (
+            {cinema.website && (
               <Button href={cinema.website} testId="cinema.book">
-                {bookOption({ kind: "book", chain: cinema.chain }).title}
+                {cinema.online ? bookOption({ kind: "book", chain: cinema.chain }).title : `${cinema.chain}'s site`}
               </Button>
             )}
           </div>
@@ -154,7 +154,7 @@ export function CinemaScreen({ data, id, area, city, bg }: { data: ListData; id:
                 <span className={s.today} data-testid="films.today">
                   {today}
                 </span>
-                <span data-testid="films.not-listed">{notListedYet(cinema.chain, dates[1])}</span>
+                {films.total > 0 && <span data-testid="films.not-listed">{notListedYet(cinema.chain, dates[1])}</span>}
               </p>
             ) : (
               <DayRow

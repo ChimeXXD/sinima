@@ -122,12 +122,16 @@ test("a time opens the showing sheet; sample times can't be booked; Escape gives
   await expect(chip).toBeFocused();
 });
 
-test("a cinema that sells only at the door has no Book button, and its footer says so", async ({ page, request }) => {
+test("a cinema that sells only at the door has no Book button, only its own site, and its footer says so", async ({ page, request }) => {
   const all = await dataFile(request, "lagos");
-  const door = (all.cinemas as (DataFile["cinemas"][number] & { bookingHost: string | null })[]).find((c) => !c.bookingHost && all.showings.some((s) => s.cinemaId === c.id));
+  const door = (all.cinemas as (DataFile["cinemas"][number] & { bookingHost: string | null; website: string | null })[]).find((c) => !c.bookingHost && all.showings.some((s) => s.cinemaId === c.id));
   test.skip(!door, "every listed sinima sells online");
   await page.goto(`/lagos/cinema/${door!.id}`);
-  await expect(page.getByTestId("cinema.book")).toHaveCount(0);
+  const site = page.getByTestId("cinema.book");
+  if (door!.website) {
+    await expect(site).toHaveAttribute("href", door!.website);
+    await expect(site).not.toContainText("Book");
+  } else await expect(site).toHaveCount(0);
   await expect(page.getByTestId("footer.tickets")).toHaveText(`${door!.name} sells the tickets at the sinima. Sinima only shows the times.`);
 });
 
