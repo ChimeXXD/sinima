@@ -78,6 +78,8 @@ describe("matchFilms", () => {
       "the-hunger-games-sunrise-on": "the-hunger-games-sunrise-on-the-reaping",
       "secret-lives-of-baba-segis-wives": "the-secret-lives-of-baba-segis-wives",
       "the-secret-life-of-baba-segis-wife": "the-secret-lives-of-baba-segis-wives",
+      // 18 Dec 2026: Genesis's "DUNE PART 3".
+      "dune-part-3": "dune-part-three",
     });
     const { films } = matchFilms(["Ramayana", "Ramayana: Rise of a Legend"], file.aliases);
     expect([...films.values()]).toEqual([{ id: "ramayana", title: "Ramayana" }, { id: "ramayana", title: "Ramayana" }]);
