@@ -61,23 +61,32 @@ export function WhereScreen({ lines, bg }: { /** Each city card's areas, from th
     if (!("geolocation" in navigator)) return void setTimeout(fallback);
     // A permission prompt left unanswered never calls back, and the browser's own timeout only
     // starts once it is allowed: this one covers the prompt too.
-    setTimeout(fallback, 15_000);
+    // Eight seconds, not fifteen: the page has nothing else to do while it waits (audit, 18 Dec 2026).
+    setTimeout(fallback, 8_000);
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const found = cityFromPosition(coords.latitude, coords.longitude);
         answer(found ? { kind: "found", city: found } : { kind: "fallback" });
       },
       fallback,
-      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 600_000 },
+      { enableHighAccuracy: false, timeout: 6_000, maximumAge: 600_000 },
     );
   }, []);
   // Asked as the page opens (D-65).
   // Not when a city is kept: the script at the top of the page is already opening it.
+  // If the page shows anyway (back from the city, or a page kept in the browser's cache), the kept
+  // city is picked so Continue works; before, the page sat on "finding your city…" for good.
   useEffect(() => {
+    let kept: string | null = null;
     try {
-      if (isCity(localStorage.getItem(CITY_KEY))) return;
+      kept = localStorage.getItem(CITY_KEY);
     } catch {
       // storage switched off: nothing is kept, so ask
+    }
+    if (isCity(kept)) {
+      const city = kept;
+      const later = setTimeout(() => setState({ kind: "picked", city }));
+      return () => clearTimeout(later);
     }
     return ask();
   }, [ask]);
