@@ -77,7 +77,9 @@ export function FilmScreen({ data, areas, city, bg, coming, timesOn = [] }: { da
   const on = dayWords(day, current.date, live).on;
   const today = cinemasOn(data.rows, 0, now);
   const formats = [...new Set(data.rows.map((r) => formatLabel(r.format)).filter((label): label is string => label !== null))];
-  const where = today.cinemas > 0 ? { cinemas: today.cinemas, city: cityName, on: dayWords(0, dates[0], live).on } : { cinemas: cinemasOn(data.rows, 1, now).cinemas, city: cityName, on: dayWords(1, dates[1], live).on };
+  // On a later day the line counts that day's sinimas, so it agrees with the tile picked.
+  const picked = day > 0 && days.status === "ready" ? cinemasOn(view.rows, day, now) : null;
+  const where = picked && picked.cinemas > 0 ? { cinemas: picked.cinemas, city: cityName, on } : today.cinemas > 0 ? { cinemas: today.cinemas, city: cityName, on: dayWords(0, dates[0], live).on } : { cinemas: cinemasOn(data.rows, 1, now).cinemas, city: cityName, on: dayWords(1, dates[1], live).on };
   const facts = filmFacts(film, formats, where);
   const trailer = film.trailer ? trailerLink(film.title, film.trailer) : null;
   const groups = areaGroups(view.rows, day, now, live, (cinema) => view.cinemas[cinema]!.area, home, days.anchor);
