@@ -7,6 +7,16 @@ import { clock12, lagosDay, showStart } from "./dates.ts";
 import { clean, type ParsedPage, type RawShowing, type Reader } from "./raw.ts";
 
 const HEADING = "Movies Now Showing";
+const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+/** A time the page limits to some weekdays: "10:00am ( Fridays & Tuesdays)" (18 Dec 2026). */
+const QUALIFIED = /([^\s&,/()]+)\s*\(([^)]*)\)/g;
+const WEEKDAY = /\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*/gi;
+
+/** The weekdays a "( Fridays & Tuesdays)" names, as 0 (Sunday) to 6, or null when it names none. */
+function weekdaysIn(text: string): Set<number> | null {
+  const named = [...text.matchAll(WEEKDAY)].map((found) => WEEKDAYS.indexOf((found[1] as string).toLowerCase()));
+  return named.length === 0 ? null : new Set(named);
+}
 
 export function parseBluePictures(html: string, options: { cinemaId: string; now: string }): ParsedPage {
   const $ = cheerio.load(html);
@@ -15,13 +25,26 @@ export function parseBluePictures(html: string, options: { cinemaId: string; now
   if (items.length === 0) throw new Error(`Blue Pictures page: no "${HEADING}" list found. Has the page layout changed?`);
 
   const today = lagosDay(options.now);
+  const weekday = new Date(Date.UTC(today.year, today.month - 1, today.day)).getUTCDay();
   const showings: RawShowing[] = [];
   items.each((_, item) => {
     const filmTitle = clean($(item).find(".movie-title").text());
     if (!filmTitle) throw new Error("Blue Pictures page: a film has no title.");
     const text = clean($(item).find(".running-time").text()) ?? "";
-    const times = text.split(/\s*(?:&|,|\/|\band\b)\s*/i).map(clock12);
-    if (times.length === 0 || times.some((time) => time === null)) throw new Error(`Blue Pictures page: cannot read the times "${text}" for "${filmTitle}"`);
+    // A time with its weekdays in brackets is today's only on those days; any other bracket is not read.
+    let unreadable = false;
+    const kept: string[] = [];
+    const rest = text.replace(QUALIFIED, (_, time: string, days: string) => {
+      const on = weekdaysIn(days);
+      if (on === null) unreadable = true;
+      else if (on.has(weekday)) kept.push(time);
+      return " & ";
+    });
+    const pieces = [...kept, ...rest.split(/\s*(?:&|,|\/|\band\b)\s*/i).filter((piece) => piece.trim() !== "")];
+    const times = pieces.map(clock12);
+    // Every time it gives is for other weekdays: nothing today.
+    if (!unreadable && pieces.length === 0 && rest !== text) return;
+    if (unreadable || times.length === 0 || times.some((time) => time === null)) throw new Error(`Blue Pictures page: cannot read the times "${text}" for "${filmTitle}"`);
     for (const time of times) showings.push({ cinemaId: options.cinemaId, filmTitle, rating: null, startsAt: showStart(today, time!), format: null, bookingUrl: null });
   });
   return { showings, builtAt: null };

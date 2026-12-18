@@ -29,6 +29,16 @@ describe("parseBluePictures", () => {
     expect(parse(html.replace("12:00pm", "12:30am")).find((s) => s.filmTitle === "Wire Transfer")?.startsAt).toBe("2026-11-17T23:30:00Z");
   });
 
+  it("keeps a time limited to some weekdays only on those days (\"10:00am ( Fridays & Tuesdays)\", 18 Dec 2026)", () => {
+    const limited = html.replace("12:00pm", "10:00am ( Fridays & Tuesdays) & 3:00pm");
+    const wire = (now: string) => parse(limited, now).filter((s) => s.filmTitle === "Wire Transfer").map((s) => s.startsAt);
+    expect(wire(NOW)).toEqual(["2026-11-17T09:00:00Z", "2026-11-17T14:00:00Z"]); // Tue 17 Nov
+    expect(wire("2026-11-18T08:00:00Z")).toEqual(["2026-11-18T14:00:00Z"]); // Wed 18 Nov
+    const only = html.replace("12:00pm", "10:00am ( Fridays & Tuesdays)");
+    expect(parse(only, "2026-11-18T08:00:00Z").filter((s) => s.filmTitle === "Wire Transfer")).toEqual([]);
+    expect(() => parse(html.replace("12:00pm", "10:00am (matinee)"))).toThrow('cannot read the times "10:00am (matinee)" for "Wire Transfer"');
+  });
+
   it("fails loudly on a changed layout or times it can't read", () => {
     expect(() => parse("<html></html>")).toThrow('Blue Pictures page: no "Movies Now Showing" list found. Has the page layout changed?');
     expect(() => parse(html.replace("12:00pm", "noon"))).toThrow('Blue Pictures page: cannot read the times "noon" for "Wire Transfer"');
