@@ -545,6 +545,30 @@
         336497
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
+    },
+    "the-angry-birds-movie-3": {
+      "tmdbId": 1300926,
+      "tmdbTitle": "The Angry Birds Movie 3",
+      "runtimeMin": 96,
+      "posterPath": "/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+      "trailerKey": "FjYzudbOzlY",
+      "keywordIds": [
+        2041,
+        3986,
+        3970,
+        5905,
+        9663,
+        18035,
+        41645,
+        200918,
+        208349,
+        240242,
+        251576,
+        278823,
+        322268,
+        333328
+      ],
+      "checkedAt": "2026-12-19T05:29:57Z"
     }
   }
 }
