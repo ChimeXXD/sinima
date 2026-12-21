@@ -158,18 +158,6 @@
       ],
       "checkedAt": "2026-12-17T15:22:12Z"
     },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": 99,
-      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
-      "trailerKey": null,
-      "keywordIds": [
-        9673,
-        9872
-      ],
-      "checkedAt": "2026-12-13T15:29:24Z"
-    },
     "the-angry-birds-movie-3": {
       "tmdbId": 1300926,
       "tmdbTitle": "The Angry Birds Movie 3",
@@ -569,6 +557,18 @@
         336497
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
+    },
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": 99,
+      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
+      "trailerKey": null,
+      "keywordIds": [
+        9673,
+        9872
+      ],
+      "checkedAt": "2026-12-21T05:29:38Z"
     }
   }
 }
