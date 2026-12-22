@@ -269,6 +269,23 @@
       ],
       "checkedAt": "2026-12-19T15:29:19Z"
     },
+    "violent-night-2": {
+      "tmdbId": 1078446,
+      "tmdbTitle": "Violent Night 2",
+      "runtimeMin": 110,
+      "posterPath": "/t0zYMWVgI04TaPfKRmsDWzHkwJ2.jpg",
+      "trailerKey": "FmM2giDwLAE",
+      "keywordIds": [
+        65,
+        1991,
+        10123,
+        2035,
+        9663,
+        207317,
+        322496
+      ],
+      "checkedAt": "2026-12-21T15:29:43Z"
+    },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
       "tmdbTitle": "Alahun: The Weaver",
@@ -552,23 +569,6 @@
         336497
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
-    },
-    "violent-night-2": {
-      "tmdbId": 1078446,
-      "tmdbTitle": "Violent Night 2",
-      "runtimeMin": 110,
-      "posterPath": "/t0zYMWVgI04TaPfKRmsDWzHkwJ2.jpg",
-      "trailerKey": "FmM2giDwLAE",
-      "keywordIds": [
-        65,
-        1991,
-        10123,
-        2035,
-        9663,
-        207317,
-        322496
-      ],
-      "checkedAt": "2026-12-21T15:29:43Z"
     }
   }
 }
