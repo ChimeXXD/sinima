@@ -516,15 +516,6 @@
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
     },
-    "the-cleaner": {
-      "tmdbId": 1609727,
-      "tmdbTitle": "The Cleaner",
-      "runtimeMin": null,
-      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-15T05:31:29Z"
-    },
     "verity": {
       "tmdbId": 1283515,
       "tmdbTitle": "Verity",
@@ -569,6 +560,15 @@
         336497
       ],
       "checkedAt": "2026-12-15T11:31:09Z"
+    },
+    "the-cleaner": {
+      "tmdbId": 1609727,
+      "tmdbTitle": "The Cleaner",
+      "runtimeMin": null,
+      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-22T11:29:30Z"
     }
   }
 }
