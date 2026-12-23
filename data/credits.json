@@ -548,6 +548,15 @@
         336497
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "king": {
+      "tmdbId": 1145110,
+      "tmdbTitle": "King",
+      "runtimeMin": 198,
+      "posterPath": "/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+      "trailerKey": "6AEju7_sZxg",
+      "keywordIds": [],
+      "checkedAt": "2026-12-23T15:29:02Z"
     }
   }
 }
