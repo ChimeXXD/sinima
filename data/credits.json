@@ -146,6 +146,15 @@
       ],
       "checkedAt": "2026-12-17T15:22:12Z"
     },
+    "king": {
+      "tmdbId": 1145110,
+      "tmdbTitle": "King",
+      "runtimeMin": 198,
+      "posterPath": "/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+      "trailerKey": "6AEju7_sZxg",
+      "keywordIds": [],
+      "checkedAt": "2026-12-23T15:29:02Z"
+    },
     "loving-itohan": {
       "tmdbId": 1862576,
       "tmdbTitle": "Loving Itohan",
@@ -218,26 +227,6 @@
       "trailerKey": null,
       "keywordIds": [],
       "checkedAt": "2026-12-18T05:27:57Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-17T05:27:29Z"
     },
     "the-secret-lives-of-baba-segis-wives": {
       "tmdbId": 1744003,
@@ -549,14 +538,17 @@
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
-    "king": {
-      "tmdbId": 1145110,
-      "tmdbTitle": "King",
-      "runtimeMin": 198,
-      "posterPath": "/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-      "trailerKey": "6AEju7_sZxg",
-      "keywordIds": [],
-      "checkedAt": "2026-12-23T15:29:02Z"
+    "arnie-and-barney": {
+      "tmdbId": 1365598,
+      "tmdbTitle": "Arnie & Barney",
+      "runtimeMin": 77,
+      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
+      "trailerKey": "vbhTyM5E9QE",
+      "keywordIds": [
+        3126,
+        15285
+      ],
+      "checkedAt": "2026-12-24T05:28:58Z"
     }
   }
 }
