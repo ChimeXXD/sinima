@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "about": "Written by scripts/tmdb.ts. TMDB ids, runtimes and keyword ids for the films showing, keyed by film id. Kept at most 6 months (D-31). This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "tmdb": {
-    "agbara-nla-the-return": {
-      "tmdbId": 1792115,
-      "tmdbTitle": "Agbara Nla: The Return",
-      "runtimeMin": 155,
-      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
-      "trailerKey": "sTJ3ZKxIePQ",
-      "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "avengers-doomsday": {
-      "tmdbId": 1003596,
-      "tmdbTitle": "Avengers: Doomsday",
-      "runtimeMin": 152,
-      "posterPath": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-      "trailerKey": "Wb8Tq_HD4E8",
-      "keywordIds": [
-        9715,
-        9717,
-        9663,
-        155030,
-        180547,
-        302711,
-        336874
-      ],
-      "checkedAt": "2026-12-17T15:22:12Z"
-    },
     "dear-ajayi": {
       "tmdbId": 1709982,
       "tmdbTitle": "Dear Ajayi",
@@ -37,26 +11,6 @@
       "keywordIds": [],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
-    "dune-part-three": {
-      "tmdbId": 1170608,
-      "tmdbTitle": "Dune: Part Three",
-      "runtimeMin": 151,
-      "posterPath": "/glt0v4I89rMWstDNCaFXc5SNyO1.jpg",
-      "trailerKey": "uJqaGLmZpGo",
-      "keywordIds": [
-        818,
-        7534,
-        9663,
-        9882,
-        13194,
-        18034,
-        161176,
-        195114,
-        295922,
-        298532
-      ],
-      "checkedAt": "2026-12-17T15:22:12Z"
-    },
     "five-figurines": {
       "tmdbId": 1755500,
       "tmdbTitle": "Five Figurines",
@@ -64,43 +18,6 @@
       "posterPath": "/ydKldgOQxCR9QjRFImAOjB1DMLI.jpg",
       "trailerKey": null,
       "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "ghost-soldier": {
-      "tmdbId": 1562642,
-      "tmdbTitle": "Ghost Soldier",
-      "runtimeMin": 90,
-      "posterPath": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
-      "trailerKey": "UKaWzMf9Ybc",
-      "keywordIds": [
-        11259,
-        13116,
-        179867,
-        181112,
-        185994,
-        214910,
-        223539,
-        297751,
-        337188,
-        361421
-      ],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "how-to-rob-a-bank": {
-      "tmdbId": 1437511,
-      "tmdbTitle": "How to Rob a Bank",
-      "runtimeMin": 126,
-      "posterPath": "/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
-      "trailerKey": "MVvWKh336m4",
-      "keywordIds": [
-        10051,
-        15363,
-        196917,
-        230061,
-        247799,
-        309270,
-        370881
-      ],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
     "isakaba-the-returns": {
@@ -112,24 +29,6 @@
       "keywordIds": [],
       "checkedAt": "2026-12-18T05:27:57Z"
     },
-    "jumanji-open-world": {
-      "tmdbId": 1260649,
-      "tmdbTitle": "Jumanji: Open World",
-      "runtimeMin": 121,
-      "posterPath": "/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
-      "trailerKey": "nIw1O3zvOfE",
-      "keywordIds": [
-        818,
-        282,
-        1442,
-        9663,
-        10787,
-        10794,
-        33721,
-        207317
-      ],
-      "checkedAt": "2026-12-17T15:22:12Z"
-    },
     "king": {
       "tmdbId": 1145110,
       "tmdbTitle": "King",
@@ -138,18 +37,6 @@
       "trailerKey": "6AEju7_sZxg",
       "keywordIds": [],
       "checkedAt": "2026-12-23T15:29:02Z"
-    },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": 99,
-      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
-      "trailerKey": null,
-      "keywordIds": [
-        9673,
-        9872
-      ],
-      "checkedAt": "2026-12-21T05:29:38Z"
     },
     "the-angry-birds-movie-3": {
       "tmdbId": 1300926,
@@ -230,22 +117,14 @@
       ],
       "checkedAt": "2026-12-19T15:29:19Z"
     },
-    "violent-night-2": {
-      "tmdbId": 1078446,
-      "tmdbTitle": "Violent Night 2",
-      "runtimeMin": 110,
-      "posterPath": "/t0zYMWVgI04TaPfKRmsDWzHkwJ2.jpg",
-      "trailerKey": "FmM2giDwLAE",
-      "keywordIds": [
-        65,
-        1991,
-        10123,
-        2035,
-        9663,
-        207317,
-        322496
-      ],
-      "checkedAt": "2026-12-21T15:29:43Z"
+    "agbara-nla-the-return": {
+      "tmdbId": 1792115,
+      "tmdbTitle": "Agbara Nla: The Return",
+      "runtimeMin": 155,
+      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
+      "trailerKey": "sTJ3ZKxIePQ",
+      "keywordIds": [],
+      "checkedAt": "2026-12-22T15:29:26Z"
     },
     "alahun-the-weaver": {
       "tmdbId": 1755101,
@@ -331,6 +210,26 @@
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
+    "ghost-soldier": {
+      "tmdbId": 1562642,
+      "tmdbTitle": "Ghost Soldier",
+      "runtimeMin": 90,
+      "posterPath": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "trailerKey": "UKaWzMf9Ybc",
+      "keywordIds": [
+        11259,
+        13116,
+        179867,
+        181112,
+        185994,
+        214910,
+        223539,
+        297751,
+        337188,
+        361421
+      ],
+      "checkedAt": "2026-12-22T15:29:26Z"
+    },
     "heart-of-the-beast": {
       "tmdbId": 1263337,
       "tmdbTitle": "Heart of the Beast",
@@ -349,6 +248,35 @@
         372834
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "how-to-rob-a-bank": {
+      "tmdbId": 1437511,
+      "tmdbTitle": "How to Rob a Bank",
+      "runtimeMin": 126,
+      "posterPath": "/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
+      "trailerKey": "MVvWKh336m4",
+      "keywordIds": [
+        10051,
+        15363,
+        196917,
+        230061,
+        247799,
+        309270,
+        370881
+      ],
+      "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": 99,
+      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
+      "trailerKey": null,
+      "keywordIds": [
+        9673,
+        9872
+      ],
+      "checkedAt": "2026-12-21T05:29:38Z"
     },
     "other-mommy": {
       "tmdbId": 1400837,
@@ -533,6 +461,68 @@
         336497
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "avengers-doomsday": {
+      "tmdbId": 1003596,
+      "tmdbTitle": "Avengers: Doomsday",
+      "runtimeMin": 152,
+      "posterPath": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+      "trailerKey": "Wb8Tq_HD4E8",
+      "keywordIds": [
+        2858,
+        9715,
+        1852,
+        9717,
+        9663,
+        10150,
+        155030,
+        180547,
+        239155,
+        299714,
+        302711,
+        336874
+      ],
+      "checkedAt": "2026-12-24T15:29:21Z"
+    },
+    "dune-part-three": {
+      "tmdbId": 1170608,
+      "tmdbTitle": "Dune: Part Three",
+      "runtimeMin": 151,
+      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+      "trailerKey": "uJqaGLmZpGo",
+      "keywordIds": [
+        818,
+        7534,
+        9663,
+        9882,
+        13194,
+        18034,
+        161176,
+        195114,
+        295922,
+        298532
+      ],
+      "checkedAt": "2026-12-24T15:29:21Z"
+    },
+    "jumanji-open-world": {
+      "tmdbId": 1260649,
+      "tmdbTitle": "Jumanji: Open World",
+      "runtimeMin": 121,
+      "posterPath": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+      "trailerKey": "SLiWA0DIMQw",
+      "keywordIds": [
+        818,
+        282,
+        1442,
+        9663,
+        10787,
+        10794,
+        33721,
+        207317,
+        361118,
+        368262
+      ],
+      "checkedAt": "2026-12-24T15:29:21Z"
     }
   }
 }
