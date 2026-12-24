@@ -86,22 +86,6 @@
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
-    "hershey": {
-      "tmdbId": 1461490,
-      "tmdbTitle": "Hershey",
-      "runtimeMin": 108,
-      "posterPath": "/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-      "trailerKey": "NsHJw58wWRg",
-      "keywordIds": [
-        715,
-        5683,
-        9672,
-        340972,
-        343974,
-        390701
-      ],
-      "checkedAt": "2026-12-18T05:27:57Z"
-    },
     "how-to-rob-a-bank": {
       "tmdbId": 1437511,
       "tmdbTitle": "How to Rob a Bank",
@@ -271,6 +255,18 @@
       "trailerKey": "dnicUk2Ym7k",
       "keywordIds": [],
       "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "arnie-and-barney": {
+      "tmdbId": 1365598,
+      "tmdbTitle": "Arnie & Barney",
+      "runtimeMin": 77,
+      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
+      "trailerKey": "vbhTyM5E9QE",
+      "keywordIds": [
+        3126,
+        15285
+      ],
+      "checkedAt": "2026-12-24T05:28:58Z"
     },
     "clayface": {
       "tmdbId": 1400940,
@@ -537,18 +533,6 @@
         336497
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "arnie-and-barney": {
-      "tmdbId": 1365598,
-      "tmdbTitle": "Arnie & Barney",
-      "runtimeMin": 77,
-      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
-      "trailerKey": "vbhTyM5E9QE",
-      "keywordIds": [
-        3126,
-        15285
-      ],
-      "checkedAt": "2026-12-24T05:28:58Z"
     }
   }
 }
