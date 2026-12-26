@@ -114,34 +114,6 @@
       ],
       "checkedAt": "2026-12-26T05:31:37Z"
     },
-    "the-cat-in-the-hat": {
-      "tmdbId": 1117898,
-      "tmdbTitle": "The Cat in the Hat",
-      "runtimeMin": 108,
-      "posterPath": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
-      "trailerKey": "tkZpcypT8Z4",
-      "keywordIds": [
-        380,
-        818,
-        2656,
-        977,
-        15101,
-        40846,
-        188745,
-        188748,
-        204905,
-        286995,
-        288816,
-        309974,
-        317964,
-        320420,
-        324713,
-        325809,
-        325844,
-        386609
-      ],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
     "the-four-no-one-fights-alone": {
       "tmdbId": 1753884,
       "tmdbTitle": "The Four: No One Fights Alone",
@@ -466,6 +438,34 @@
         281585,
         285633,
         325783
+      ],
+      "checkedAt": "2026-12-22T15:29:26Z"
+    },
+    "the-cat-in-the-hat": {
+      "tmdbId": 1117898,
+      "tmdbTitle": "The Cat in the Hat",
+      "runtimeMin": 108,
+      "posterPath": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+      "trailerKey": "tkZpcypT8Z4",
+      "keywordIds": [
+        380,
+        818,
+        2656,
+        977,
+        15101,
+        40846,
+        188745,
+        188748,
+        204905,
+        286995,
+        288816,
+        309974,
+        317964,
+        320420,
+        324713,
+        325809,
+        325844,
+        386609
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
     },
