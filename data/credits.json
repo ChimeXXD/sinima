@@ -119,14 +119,17 @@
       ],
       "checkedAt": "2026-12-24T15:29:21Z"
     },
-    "king": {
-      "tmdbId": 1145110,
-      "tmdbTitle": "King",
-      "runtimeMin": 198,
-      "posterPath": "/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-      "trailerKey": "6AEju7_sZxg",
-      "keywordIds": [],
-      "checkedAt": "2026-12-23T15:29:02Z"
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": 99,
+      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
+      "trailerKey": null,
+      "keywordIds": [
+        9673,
+        9872
+      ],
+      "checkedAt": "2026-12-28T05:31:03Z"
     },
     "the-angry-birds-movie-3": {
       "tmdbId": 1300926,
@@ -531,18 +534,6 @@
         336497
       ],
       "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": 99,
-      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
-      "trailerKey": null,
-      "keywordIds": [
-        9673,
-        9872
-      ],
-      "checkedAt": "2026-12-28T05:31:03Z"
     }
   }
 }
