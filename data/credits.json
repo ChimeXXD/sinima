@@ -44,15 +44,6 @@
       ],
       "checkedAt": "2026-12-24T15:29:21Z"
     },
-    "five-figurines": {
-      "tmdbId": 1755500,
-      "tmdbTitle": "Five Figurines",
-      "runtimeMin": 120,
-      "posterPath": "/ydKldgOQxCR9QjRFImAOjB1DMLI.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
     "isakaba-the-returns": {
       "tmdbId": 1855282,
       "tmdbTitle": "Issakaba returns",
@@ -133,24 +124,6 @@
       ],
       "checkedAt": "2026-12-27T05:30:36Z"
     },
-    "agbara-nla-the-return": {
-      "tmdbId": 1792115,
-      "tmdbTitle": "Agbara Nla: The Return",
-      "runtimeMin": 155,
-      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
-      "trailerKey": "sTJ3ZKxIePQ",
-      "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "alahun-the-weaver": {
-      "tmdbId": 1755101,
-      "tmdbTitle": "Alahun: The Weaver",
-      "runtimeMin": 120,
-      "posterPath": "/8R361wK5IXN4pYws7PQTposlJgF.jpg",
-      "trailerKey": "dnicUk2Ym7k",
-      "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
     "arnie-and-barney": {
       "tmdbId": 1365598,
       "tmdbTitle": "Arnie & Barney",
@@ -162,6 +135,74 @@
         15285
       ],
       "checkedAt": "2026-12-24T05:28:58Z"
+    },
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": 99,
+      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
+      "trailerKey": null,
+      "keywordIds": [
+        9673,
+        9872
+      ],
+      "checkedAt": "2026-12-28T05:31:03Z"
+    },
+    "the-cleaner": {
+      "tmdbId": 1609727,
+      "tmdbTitle": "The Cleaner",
+      "runtimeMin": 11,
+      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T11:36:51Z"
+    },
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
+      "keywordIds": [
+        818,
+        4565,
+        4458,
+        3104,
+        9663,
+        9675,
+        246466,
+        286995,
+        293198,
+        372064
+      ],
+      "checkedAt": "2026-12-25T05:30:16Z"
+    },
+    "five-figurines": {
+      "tmdbId": 1755500,
+      "tmdbTitle": "Five Figurines",
+      "runtimeMin": 120,
+      "posterPath": "/ydKldgOQxCR9QjRFImAOjB1DMLI.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T15:31:49Z"
+    },
+    "agbara-nla-the-return": {
+      "tmdbId": 1792115,
+      "tmdbTitle": "Agbara Nla: The Return",
+      "runtimeMin": 155,
+      "posterPath": "/ea2IOcZnkRJfwZUmTJBqbvgQAgF.jpg",
+      "trailerKey": "sTJ3ZKxIePQ",
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T15:31:49Z"
+    },
+    "alahun-the-weaver": {
+      "tmdbId": 1755101,
+      "tmdbTitle": "Alahun: The Weaver",
+      "runtimeMin": 120,
+      "posterPath": "/8R361wK5IXN4pYws7PQTposlJgF.jpg",
+      "trailerKey": "dnicUk2Ym7k",
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "clayface": {
       "tmdbId": 1400940,
@@ -176,8 +217,10 @@
         9717,
         9748,
         10614,
+        9826,
         11578,
         10048,
+        12375,
         12396,
         156801,
         157676,
@@ -188,7 +231,7 @@
         283085,
         312528
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "dear-ajayi": {
       "tmdbId": 1709982,
@@ -197,7 +240,7 @@
       "posterPath": "/alRqFPXa5G9FHBvA9DWf5HYtCVS.jpg",
       "trailerKey": "AZGMQnJEyFM",
       "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "forgotten-island": {
       "tmdbId": 1465063,
@@ -233,7 +276,7 @@
         381928,
         381930
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "ghost-soldier": {
       "tmdbId": 1562642,
@@ -249,11 +292,13 @@
         185994,
         214910,
         223539,
+        281585,
         297751,
+        325837,
         337188,
         361421
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "heart-of-the-beast": {
       "tmdbId": 1263337,
@@ -269,16 +314,18 @@
         190899,
         239821,
         249530,
+        325769,
+        325806,
         336497,
         372834
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "how-to-rob-a-bank": {
       "tmdbId": 1437511,
       "tmdbTitle": "How to Rob a Bank",
       "runtimeMin": 126,
-      "posterPath": "/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
+      "posterPath": "/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
       "trailerKey": "MVvWKh336m4",
       "keywordIds": [
         10051,
@@ -289,19 +336,7 @@
         309270,
         370881
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": 99,
-      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
-      "trailerKey": null,
-      "keywordIds": [
-        9673,
-        9872
-      ],
-      "checkedAt": "2026-12-28T05:31:03Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "other-mommy": {
       "tmdbId": 1400837,
@@ -319,13 +354,15 @@
         33711,
         159939,
         181109,
+        199524,
         240303,
         240315,
         256183,
         272553,
-        295907
+        295907,
+        325763
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "phoenix-fury": {
       "tmdbId": 1532702,
@@ -334,7 +371,7 @@
       "posterPath": "/g6orCbnrC5xcuLIqiKhHHVhlxnq.jpg",
       "trailerKey": "n1H5zThWiyQ",
       "keywordIds": [],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "ramayana": {
       "tmdbId": 656908,
@@ -354,7 +391,7 @@
         375250,
         377433
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "resident-evil": {
       "tmdbId": 1423191,
@@ -363,6 +400,7 @@
       "posterPath": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
       "trailerKey": "mNd1gb19A-c",
       "keywordIds": [
+        1442,
         4884,
         9744,
         10349,
@@ -374,12 +412,12 @@
         186565,
         188839,
         188957,
+        251667,
         283085,
-        325765,
         360949,
         388461
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "spider-man-brand-new-day": {
       "tmdbId": 969681,
@@ -408,7 +446,7 @@
         193946,
         233300
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "street-fighter": {
       "tmdbId": 1153576,
@@ -431,7 +469,7 @@
         285633,
         325783
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "the-cat-in-the-hat": {
       "tmdbId": 1117898,
@@ -459,27 +497,7 @@
         325844,
         386609
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-25T05:30:16Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "verity": {
       "tmdbId": 1283515,
@@ -493,9 +511,10 @@
         155251,
         180724,
         207767,
-        210726
+        210726,
+        325844
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     },
     "whalefall": {
       "tmdbId": 1255833,
@@ -524,16 +543,7 @@
         326009,
         336497
       ],
-      "checkedAt": "2026-12-22T15:29:26Z"
-    },
-    "the-cleaner": {
-      "tmdbId": 1609727,
-      "tmdbTitle": "The Cleaner",
-      "runtimeMin": 11,
-      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-29T11:36:51Z"
+      "checkedAt": "2026-12-29T15:31:49Z"
     }
   }
 }
