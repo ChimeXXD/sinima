@@ -44,6 +44,15 @@
       ],
       "checkedAt": "2026-12-24T15:29:21Z"
     },
+    "five-figurines": {
+      "tmdbId": 1755500,
+      "tmdbTitle": "Five Figurines",
+      "runtimeMin": 120,
+      "posterPath": "/ydKldgOQxCR9QjRFImAOjB1DMLI.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T15:31:49Z"
+    },
     "isakaba-the-returns": {
       "tmdbId": 1855282,
       "tmdbTitle": "Issakaba returns",
@@ -124,68 +133,6 @@
       ],
       "checkedAt": "2026-12-27T05:30:36Z"
     },
-    "arnie-and-barney": {
-      "tmdbId": 1365598,
-      "tmdbTitle": "Arnie & Barney",
-      "runtimeMin": 77,
-      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
-      "trailerKey": "vbhTyM5E9QE",
-      "keywordIds": [
-        3126,
-        15285
-      ],
-      "checkedAt": "2026-12-24T05:28:58Z"
-    },
-    "loving-itohan": {
-      "tmdbId": 1862576,
-      "tmdbTitle": "Loving Itohan",
-      "runtimeMin": 99,
-      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
-      "trailerKey": null,
-      "keywordIds": [
-        9673,
-        9872
-      ],
-      "checkedAt": "2026-12-28T05:31:03Z"
-    },
-    "the-cleaner": {
-      "tmdbId": 1609727,
-      "tmdbTitle": "The Cleaner",
-      "runtimeMin": 11,
-      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-29T11:36:51Z"
-    },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-25T05:30:16Z"
-    },
-    "five-figurines": {
-      "tmdbId": 1755500,
-      "tmdbTitle": "Five Figurines",
-      "runtimeMin": 120,
-      "posterPath": "/ydKldgOQxCR9QjRFImAOjB1DMLI.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-29T15:31:49Z"
-    },
     "agbara-nla-the-return": {
       "tmdbId": 1792115,
       "tmdbTitle": "Agbara Nla: The Return",
@@ -203,6 +150,18 @@
       "trailerKey": "dnicUk2Ym7k",
       "keywordIds": [],
       "checkedAt": "2026-12-29T15:31:49Z"
+    },
+    "arnie-and-barney": {
+      "tmdbId": 1365598,
+      "tmdbTitle": "Arnie & Barney",
+      "runtimeMin": 77,
+      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
+      "trailerKey": "vbhTyM5E9QE",
+      "keywordIds": [
+        3126,
+        15285
+      ],
+      "checkedAt": "2026-12-24T05:28:58Z"
     },
     "clayface": {
       "tmdbId": 1400940,
@@ -337,6 +296,18 @@
         370881
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
+    },
+    "loving-itohan": {
+      "tmdbId": 1862576,
+      "tmdbTitle": "Loving Itohan",
+      "runtimeMin": 99,
+      "posterPath": "/tnVNgDJMc7KK7PsdLYQf8T1PqYX.jpg",
+      "trailerKey": null,
+      "keywordIds": [
+        9673,
+        9872
+      ],
+      "checkedAt": "2026-12-28T05:31:03Z"
     },
     "other-mommy": {
       "tmdbId": 1400837,
@@ -498,6 +469,35 @@
         386609
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
+    },
+    "the-cleaner": {
+      "tmdbId": 1609727,
+      "tmdbTitle": "The Cleaner",
+      "runtimeMin": 11,
+      "posterPath": "/bE5CLSPD010b7msGq1wXvRjerxT.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-29T11:36:51Z"
+    },
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
+      "keywordIds": [
+        818,
+        4565,
+        4458,
+        3104,
+        9663,
+        9675,
+        246466,
+        286995,
+        293198,
+        372064
+      ],
+      "checkedAt": "2026-12-25T05:30:16Z"
     },
     "verity": {
       "tmdbId": 1283515,
