@@ -151,6 +151,18 @@
       "keywordIds": [],
       "checkedAt": "2026-12-29T15:31:49Z"
     },
+    "arnie-and-barney": {
+      "tmdbId": 1365598,
+      "tmdbTitle": "Arnie & Barney",
+      "runtimeMin": 77,
+      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
+      "trailerKey": "vbhTyM5E9QE",
+      "keywordIds": [
+        3126,
+        15285
+      ],
+      "checkedAt": "2026-12-31T11:27:53Z"
+    },
     "clayface": {
       "tmdbId": 1400940,
       "tmdbTitle": "Clayface",
@@ -533,17 +545,14 @@
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
     },
-    "arnie-and-barney": {
-      "tmdbId": 1365598,
-      "tmdbTitle": "Arnie & Barney",
-      "runtimeMin": 77,
-      "posterPath": "/5PmDs2QlPas0xGgxxZM793y0XIP.jpg",
-      "trailerKey": "vbhTyM5E9QE",
-      "keywordIds": [
-        3126,
-        15285
-      ],
-      "checkedAt": "2026-12-31T11:27:53Z"
+    "segilola-the-villain": {
+      "tmdbId": 1745454,
+      "tmdbTitle": "Segilola: The Villain",
+      "runtimeMin": 117,
+      "posterPath": "/ubyXpBTfgC6JttjrN2YzJUaOtQ.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2026-12-31T15:28:11Z"
     }
   }
 }
