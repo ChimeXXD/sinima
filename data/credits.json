@@ -2,48 +2,6 @@
   "schemaVersion": 1,
   "about": "Written by scripts/tmdb.ts. TMDB ids, runtimes and keyword ids for the films showing, keyed by film id. Kept at most 6 months (D-31). This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "tmdb": {
-    "avengers-doomsday": {
-      "tmdbId": 1003596,
-      "tmdbTitle": "Avengers: Doomsday",
-      "runtimeMin": 152,
-      "posterPath": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
-      "trailerKey": "Wb8Tq_HD4E8",
-      "keywordIds": [
-        2858,
-        9715,
-        1852,
-        9717,
-        9663,
-        10150,
-        155030,
-        180547,
-        239155,
-        299714,
-        302711,
-        336874
-      ],
-      "checkedAt": "2026-12-24T15:29:21Z"
-    },
-    "dune-part-three": {
-      "tmdbId": 1170608,
-      "tmdbTitle": "Dune: Part Three",
-      "runtimeMin": 151,
-      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
-      "trailerKey": "uJqaGLmZpGo",
-      "keywordIds": [
-        818,
-        7534,
-        9663,
-        9882,
-        13194,
-        18034,
-        161176,
-        195114,
-        295922,
-        298532
-      ],
-      "checkedAt": "2026-12-24T15:29:21Z"
-    },
     "five-figurines": {
       "tmdbId": 1755500,
       "tmdbTitle": "Five Figurines",
@@ -61,26 +19,6 @@
       "trailerKey": null,
       "keywordIds": [],
       "checkedAt": "2026-12-25T05:30:16Z"
-    },
-    "jumanji-open-world": {
-      "tmdbId": 1260649,
-      "tmdbTitle": "Jumanji: Open World",
-      "runtimeMin": 121,
-      "posterPath": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-      "trailerKey": "SLiWA0DIMQw",
-      "keywordIds": [
-        818,
-        282,
-        1442,
-        9663,
-        10787,
-        10794,
-        33721,
-        207317,
-        361118,
-        368262
-      ],
-      "checkedAt": "2026-12-24T15:29:21Z"
     },
     "the-angry-birds-movie-3": {
       "tmdbId": 1300926,
@@ -545,14 +483,71 @@
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
     },
-    "segilola-the-villain": {
-      "tmdbId": 1745454,
-      "tmdbTitle": "Segilola: The Villain",
-      "runtimeMin": 117,
-      "posterPath": "/ubyXpBTfgC6JttjrN2YzJUaOtQ.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-31T15:28:11Z"
+    "avengers-doomsday": {
+      "tmdbId": 1003596,
+      "tmdbTitle": "Avengers: Doomsday",
+      "runtimeMin": 152,
+      "posterPath": "/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+      "trailerKey": "Wb8Tq_HD4E8",
+      "keywordIds": [
+        616,
+        2858,
+        9715,
+        1852,
+        9717,
+        9663,
+        10150,
+        9748,
+        155030,
+        179430,
+        179431,
+        180547,
+        239155,
+        299714,
+        302711,
+        336874
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
+    },
+    "dune-part-three": {
+      "tmdbId": 1170608,
+      "tmdbTitle": "Dune: Part Three",
+      "runtimeMin": 151,
+      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+      "trailerKey": "uJqaGLmZpGo",
+      "keywordIds": [
+        818,
+        7534,
+        9663,
+        9882,
+        13194,
+        18034,
+        161176,
+        195114,
+        295922,
+        298532
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
+    },
+    "jumanji-open-world": {
+      "tmdbId": 1260649,
+      "tmdbTitle": "Jumanji: Open World",
+      "runtimeMin": 121,
+      "posterPath": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+      "trailerKey": "SLiWA0DIMQw",
+      "keywordIds": [
+        818,
+        282,
+        1442,
+        9663,
+        10787,
+        10794,
+        33721,
+        207317,
+        361118,
+        368262
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
     }
   }
 }
