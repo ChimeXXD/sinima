@@ -2,6 +2,52 @@
   "schemaVersion": 1,
   "about": "Written by scripts/tmdb.ts. TMDB ids, runtimes and keyword ids for the films showing, keyed by film id. Kept at most 6 months (D-31). This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "tmdb": {
+    "avengers-doomsday": {
+      "tmdbId": 1003596,
+      "tmdbTitle": "Avengers: Doomsday",
+      "runtimeMin": 152,
+      "posterPath": "/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+      "trailerKey": "Wb8Tq_HD4E8",
+      "keywordIds": [
+        616,
+        2858,
+        9715,
+        1852,
+        9717,
+        9663,
+        10150,
+        9748,
+        155030,
+        179430,
+        179431,
+        180547,
+        239155,
+        299714,
+        302711,
+        336874
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
+    },
+    "dune-part-three": {
+      "tmdbId": 1170608,
+      "tmdbTitle": "Dune: Part Three",
+      "runtimeMin": 151,
+      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+      "trailerKey": "uJqaGLmZpGo",
+      "keywordIds": [
+        818,
+        7534,
+        9663,
+        9882,
+        13194,
+        18034,
+        161176,
+        195114,
+        295922,
+        298532
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
+    },
     "five-figurines": {
       "tmdbId": 1755500,
       "tmdbTitle": "Five Figurines",
@@ -11,14 +57,25 @@
       "keywordIds": [],
       "checkedAt": "2026-12-29T15:31:49Z"
     },
-    "isakaba-the-returns": {
-      "tmdbId": 1855282,
-      "tmdbTitle": "Issakaba returns",
-      "runtimeMin": 145,
-      "posterPath": "/sGQLRJVoraqKATxh5C7tRMrImhA.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-25T05:30:16Z"
+    "jumanji-open-world": {
+      "tmdbId": 1260649,
+      "tmdbTitle": "Jumanji: Open World",
+      "runtimeMin": 121,
+      "posterPath": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+      "trailerKey": "SLiWA0DIMQw",
+      "keywordIds": [
+        818,
+        282,
+        1442,
+        9663,
+        10787,
+        10794,
+        33721,
+        207317,
+        361118,
+        368262
+      ],
+      "checkedAt": "2027-01-01T05:28:43Z"
     },
     "the-angry-birds-movie-3": {
       "tmdbId": 1300926,
@@ -42,15 +99,6 @@
         333328
       ],
       "checkedAt": "2026-12-26T05:31:37Z"
-    },
-    "the-four-no-one-fights-alone": {
-      "tmdbId": 1753884,
-      "tmdbTitle": "The Four: No One Fights Alone",
-      "runtimeMin": 135,
-      "posterPath": "/wrbg0vWOZNuGT1E6PLSdzFkHlte.jpg",
-      "trailerKey": null,
-      "keywordIds": [],
-      "checkedAt": "2026-12-25T05:30:16Z"
     },
     "the-secret-lives-of-baba-segis-wives": {
       "tmdbId": 1744003,
@@ -417,26 +465,6 @@
       "keywordIds": [],
       "checkedAt": "2026-12-29T11:36:51Z"
     },
-    "the-hunger-games-sunrise-on-the-reaping": {
-      "tmdbId": 1300968,
-      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
-      "runtimeMin": 159,
-      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-      "trailerKey": "Dr060OLTodE",
-      "keywordIds": [
-        818,
-        4565,
-        4458,
-        3104,
-        9663,
-        9675,
-        246466,
-        286995,
-        293198,
-        372064
-      ],
-      "checkedAt": "2026-12-25T05:30:16Z"
-    },
     "verity": {
       "tmdbId": 1283515,
       "tmdbTitle": "Verity",
@@ -483,71 +511,34 @@
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
     },
-    "avengers-doomsday": {
-      "tmdbId": 1003596,
-      "tmdbTitle": "Avengers: Doomsday",
-      "runtimeMin": 152,
-      "posterPath": "/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
-      "trailerKey": "Wb8Tq_HD4E8",
-      "keywordIds": [
-        616,
-        2858,
-        9715,
-        1852,
-        9717,
-        9663,
-        10150,
-        9748,
-        155030,
-        179430,
-        179431,
-        180547,
-        239155,
-        299714,
-        302711,
-        336874
-      ],
-      "checkedAt": "2027-01-01T05:28:43Z"
+    "the-four-no-one-fights-alone": {
+      "tmdbId": 1753884,
+      "tmdbTitle": "The Four: No One Fights Alone",
+      "runtimeMin": 135,
+      "posterPath": "/wrbg0vWOZNuGT1E6PLSdzFkHlte.jpg",
+      "trailerKey": null,
+      "keywordIds": [],
+      "checkedAt": "2027-01-01T11:28:11Z"
     },
-    "dune-part-three": {
-      "tmdbId": 1170608,
-      "tmdbTitle": "Dune: Part Three",
-      "runtimeMin": 151,
-      "posterPath": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
-      "trailerKey": "uJqaGLmZpGo",
+    "the-hunger-games-sunrise-on-the-reaping": {
+      "tmdbId": 1300968,
+      "tmdbTitle": "The Hunger Games: Sunrise on the Reaping",
+      "runtimeMin": 159,
+      "posterPath": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "trailerKey": "Dr060OLTodE",
       "keywordIds": [
         818,
-        7534,
+        4565,
+        4458,
+        3104,
         9663,
-        9882,
-        13194,
-        18034,
-        161176,
-        195114,
-        295922,
-        298532
+        9675,
+        246466,
+        286995,
+        293198,
+        372064
       ],
-      "checkedAt": "2027-01-01T05:28:43Z"
-    },
-    "jumanji-open-world": {
-      "tmdbId": 1260649,
-      "tmdbTitle": "Jumanji: Open World",
-      "runtimeMin": 121,
-      "posterPath": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-      "trailerKey": "SLiWA0DIMQw",
-      "keywordIds": [
-        818,
-        282,
-        1442,
-        9663,
-        10787,
-        10794,
-        33721,
-        207317,
-        361118,
-        368262
-      ],
-      "checkedAt": "2027-01-01T05:28:43Z"
+      "checkedAt": "2027-01-01T11:28:11Z"
     }
   }
 }
