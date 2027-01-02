@@ -77,6 +77,31 @@
       ],
       "checkedAt": "2027-01-01T05:28:43Z"
     },
+    "the-angry-birds-movie-3": {
+      "tmdbId": 1300926,
+      "tmdbTitle": "The Angry Birds Movie 3",
+      "runtimeMin": 98,
+      "posterPath": "/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+      "trailerKey": "FjYzudbOzlY",
+      "keywordIds": [
+        2041,
+        3986,
+        3970,
+        5905,
+        9663,
+        18035,
+        41645,
+        208349,
+        240242,
+        251576,
+        278823,
+        322268,
+        325765,
+        325814,
+        333328
+      ],
+      "checkedAt": "2027-01-02T11:28:54Z"
+    },
     "the-four-no-one-fights-alone": {
       "tmdbId": 1753884,
       "tmdbTitle": "The Four: No One Fights Alone",
@@ -516,31 +541,6 @@
         336497
       ],
       "checkedAt": "2026-12-29T15:31:49Z"
-    },
-    "the-angry-birds-movie-3": {
-      "tmdbId": 1300926,
-      "tmdbTitle": "The Angry Birds Movie 3",
-      "runtimeMin": 98,
-      "posterPath": "/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
-      "trailerKey": "FjYzudbOzlY",
-      "keywordIds": [
-        2041,
-        3986,
-        3970,
-        5905,
-        9663,
-        18035,
-        41645,
-        208349,
-        240242,
-        251576,
-        278823,
-        322268,
-        325765,
-        325814,
-        333328
-      ],
-      "checkedAt": "2027-01-02T11:28:54Z"
     }
   }
 }
